@@ -37,6 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/2d-animasyon', 
     '/neler-yaptik', 
     '/kurumsal-web-tasarim-fiyatlari',
+    '/ucretsiz-web-sitesi',
     '/avukatlar-icin-web-sitesi-fiyatlari',
     '/e-ticaret-sitesi-fiyatlari', 
     '/blog',

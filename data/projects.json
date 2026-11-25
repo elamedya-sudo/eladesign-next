@@ -1,4 +1,25 @@
 [
+  {
+    "id": 54,
+    "title": "Yargı Dünyası",
+    "slug": "yargi-dunyasi",
+    "category": "Özel Yazılım",
+    "client": "Zigana Yayıncılık",
+    "liveUrl": "https://www.yargidunyasi.com.tr/",
+    "completionDate": "2026-11",
+    "image": "/projeler/ref-yargidunyasi.webp",
+    "description": "110.000'den fazla Yargıtay, Danıştay ve Uyuşmazlık Mahkemesi kararını milisaniyeler içinde tarayan, KVKK uyumlu ve PayTR abonelik sistemli LegalTech platformu.",
+    "shortDescription": "110.000'den fazla Yargıtay, Danıştay ve Uyuşmazlık Mahkemesi kararını milisaniyeler içinde tarayan, KVKK uyumlu ve PayTR abonelik sistemli LegalTech platformu.",
+    "technologies": [
+      "PHP 8",
+      "MySQL FULLTEXT",
+      "Tailwind CSS",
+      "PayTR 3D Secure",
+      "Özel Abonelik Sistemi",
+      "KVKK Maskeleme Motoru"
+    ],
+    "content": "<p><strong>📌 Projeye Genel Bakış: 110.000+ Kararlık Dijital Hukuk Kütüphanesi</strong></p><p>Hukuk dünyasında doğru emsal karara saniyeler içinde ulaşmak, bir davanın seyrini doğrudan belirler. Zigana Yayıncılık bünyesindeki <strong>Yargı Dünyası</strong> için; avukatların, hakimlerin, savcıların ve akademisyenlerin Yargıtay, Danıştay ve Uyuşmazlık Mahkemesi kararlarına kesintisiz erişebileceği, baştan sona terzi işi bir <strong>LegalTech (Hukuk Teknolojileri)</strong> platformu inşa ettik.</p><hr class=\"my-8 border-slate-700\" /><h3>⚡ Milisaniyelik Arama Mühendisliği: FULLTEXT ve 3 Kademeli Akıllı Eşleşme</h3><p>110.800'ü aşkın uzun hukuk metni üzerinde klasik veritabanı aramaları sunucuyu kilitler ve kelime ortalarından alakasız sonuçlar üretir. Bu darboğazı aşmak için veritabanı ve sorgu katmanında özel bir arama motoru geliştirdik:</p><ul><li><strong>MySQL FULLTEXT &amp; Deferred Join Mimarisi:</strong> Devasa metin sütunlarını disk sıralamasına sokmadan önce hafif indeks katmanında filtreleyerek 100.000+ karar arasında milisaniyelik yanıt sürelerine ulaştık.</li><li><strong>Kelime Başlangıcı Hassasiyeti ve Akıllı Mevzuat Tanıma:</strong> <em>Aval veren</em> aramasında <em>davalı</em> veya <em>işveren</em> gibi hatalı eşleşmeleri tamamen eleyen, <em>İİK m 67</em> veya <em>TCK 81</em> gibi kanun maddelerini doğrudan ayırt eden akıllı sorgu motoru kodlandı.</li><li><strong>3 Kademeli Türkçe Dil Desteği:</strong> Birebir tam ifade, tüm kelimeler ve uzun cümleler için Türkçe ek/kök esnetme kademeleri ile sıfır sonuç problemini ortadan kaldırdık. Aranan ifadeler hem özet kartlarında hem tam metin içinde sarı bağlam vurgulaması ve eşleşmeye atlama aracıyla işaretlendi.</li></ul><hr class=\"my-8 border-slate-700\" /><h3>🛡️ KVKK Uyumlu Karar İşleme ve Kurumsal Okuma Deneyimi</h3><p>Yüksek yargı kararlarının hukuka ve kişisel verilerin korunması ilkelerine uygun sunulması için özel bir içerik ayrıştırma motoru yazıldı.</p><ul><li><strong>Otomatik Kişisel Veri Maskeleme:</strong> Karar metinlerindeki taraf ve künye bilgileri otomatik ayrıştırılarak KVKK standartlarında maskelendi.</li><li><strong>Bölünmüş Ekran (Split-View) &amp; Filigranlı Yazdırma:</strong> Kullanıcıların arama listesini kaybetmeden sağ panelde karar detayını inceleyebildiği, Gold üyelerin ise kurumsal filigranlı resmi yazdırma ve PDF çıktısı alabildiği akıcı bir arayüz tasarlandı.</li><li><strong>Mobil Öncelikli Daire Filtreleme:</strong> Adliyede veya duruşma arasında telefondan kullanım için katlanabilir merci/daire çekmecesi ve anlık canlı arama (AJAX) deneyimi geliştirildi.</li></ul><hr class=\"my-8 border-slate-700\" /><h3>💳 PayTR 3D Secure, Havale/EFT ve Dinamik Abonelik Altyapısı</h3><p>Platform, yalnızca bir arama motoru değil, kendi kendini yöneten eksiksiz bir abonelik ve gelir modeli olarak kurgulandı:</p><ul><li><strong>Esnek Paket &amp; Süre Yönetimi:</strong> 3 aylık ve 1 yıllık Gold üyelik paketleri, mevcut aboneliğin üstüne gün ekleme, bitiş tarihi dolduğunda otomatik yetki güncelleme ve kullanıcı profilinde canlı kalan gün sayacı geliştirildi.</li><li><strong>Çift Kanallı Ödeme Sistemi:</strong> PayTR 3D Secure iFrame entegrasyonu ile anında aktivasyonun yanı sıra, IBAN ile Havale/EFT ödeme bildirimi ve yönetim panelinden tek tıkla onaylama akışı kuruldu.</li><li><strong>Elatek Yönetim Paneli &amp; Güvenlik:</strong> Kullanıcı işlem logları, rol bazlı erişim kontrolü, SMTP bildirim altyapısı, bakım modu ve yayınevinin matbu dergi/kitap satış mağazasıyla çift yönlü entegrasyon tek merkezden yönetilebilir hale getirildi.</li></ul><hr class=\"my-8 border-slate-700\" /><h3>📊 Rakamlarla Başarı</h3><ul><li><strong>110.800+ İndeksli Karar:</strong> Yargıtay, Danıştay ve Uyuşmazlık Mahkemesi arşivinde kesintisiz, milisaniyelik tam metin arama performansı.</li><li><strong>Tam Otomasyonlu Abonelik:</strong> PayTR callback ve otomatik süre takibi ile manuel müdahaleye gerek kalmadan 7/24 çalışan üyelik sistemi.</li><li><strong>Sıfır Hatalı Eşleşme:</strong> Türkçe karakter, şapkalı harf ve kelime başlangıcı kurallarıyla yüksek isabetli hukuki araştırma deneyimi.</li></ul>"
+  },
   { 
     "id": 1, 
     "title": "Vicom Energy", 

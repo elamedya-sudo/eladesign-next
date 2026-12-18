@@ -1,6 +1,6 @@
 import Link from "next/link";
 import postsData from "@/data/posts.json";
-import projectsData from "@/data/projects.json";
+import { getProjects } from "@/sanity/lib/projects";
 
 export const metadata = {
   title: "Site Haritası | Ela Design",
@@ -10,7 +10,8 @@ export const metadata = {
   }
 };
 
-export default function SitemapPage() {
+export default async function SitemapPage() {
+  const projectsData = await getProjects();
   const brandColor = "#933c81";
 
   // Statik Ana Sayfalar ve Hizmetler

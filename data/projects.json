@@ -18,99 +18,285 @@
       "Özel Abonelik Sistemi",
       "KVKK Maskeleme Motoru"
     ],
-    "content": "<p><strong>📌 Projeye Genel Bakış: Kapsamlı Dijital Hukuk Kütüphanesi</strong></p><p>Hukuk dünyasında doğru emsal karara hızlı ve güvenilir bir şekilde ulaşmak, bir davanın seyrini doğrudan belirler. Zigana Yayıncılık bünyesindeki <strong>Yargı Dünyası</strong> için; avukatların, hakimlerin, savcıların ve akademisyenlerin Yargıtay, Danıştay ve Uyuşmazlık Mahkemesi kararlarına kesintisiz erişebileceği, baştan sona terzi işi bir <strong>LegalTech (Hukuk Teknolojileri)</strong> platformu inşa ettik.</p><hr class=\"my-8 border-slate-700\" /><h3>⚡ Yüksek Performanslı Arama Mühendisliği: FULLTEXT ve Çok Kademeli Akıllı Eşleşme</h3><p>Geniş hacimli ve uzun hukuk metinleri üzerinde klasik veritabanı aramaları performans sorunlarına ve kelime ortalarından alakasız sonuçların üretilmesine neden olabilir. Bu darboğazı aşmak için veritabanı ve sorgu katmanında özel bir arama motoru geliştirdik:</p><ul><li><strong>MySQL FULLTEXT &amp; Deferred Join Mimarisi:</strong> Devasa metin sütunlarını disk sıralamasına sokmadan önce hafif indeks katmanında filtreleyerek geniş kapsamlı karar arşivinde yüksek performanslı yanıt sürelerine ulaştık.</li><li><strong>Kelime Başlangıcı Hassasiyeti ve Akıllı Mevzuat Tanıma:</strong> <em>Aval veren</em> aramasında <em>davalı</em> veya <em>işveren</em> gibi hatalı eşleşmeleri filtreleyen, kanun ve madde referanslarını doğrudan ayırt eden akıllı sorgu motoru kodlandı.</li><li><strong>Çok Kademeli Türkçe Dil Desteği:</strong> Birebir tam ifade, tüm kelimeler ve uzun cümleler için Türkçe ek/kök esnetme kademeleri ile arama sonuçlarının kapsamını ve isabet oranını artırdık. Aranan ifadeler hem özet kartlarında hem tam metin içinde sarı bağlam vurgulaması ve eşleşmeye atlama aracıyla işaretlendi.</li></ul><hr class=\"my-8 border-slate-700\" /><h3>🛡️ KVKK Uyumlu Karar İşleme ve Kurumsal Okuma Deneyimi</h3><p>Yüksek yargı kararlarının hukuka ve kişisel verilerin korunması ilkelerine uygun sunulması için özel bir içerik ayrıştırma motoru yazıldı.</p><ul><li><strong>Otomatik Kişisel Veri Maskeleme:</strong> Karar metinlerindeki taraf ve künye bilgileri otomatik ayrıştırılarak KVKK standartlarında maskelendi.</li><li><strong>Bölünmüş Ekran (Split-View) &amp; Filigranlı Yazdırma:</strong> Kullanıcıların arama listesini kaybetmeden sağ panelde karar detayını inceleyebildiği, Gold üyelerin ise kurumsal filigranlı resmi yazdırma ve PDF çıktısı alabildiği akıcı bir arayüz tasarlandı.</li><li><strong>Mobil Öncelikli Daire Filtreleme:</strong> Adliyede veya duruşma arasında telefondan kullanım için katlanabilir merci/daire çekmecesi ve anlık canlı arama (AJAX) deneyimi geliştirildi.</li></ul><hr class=\"my-8 border-slate-700\" /><h3>💳 PayTR 3D Secure, Havale/EFT ve Dinamik Abonelik Altyapısı</h3><p>Platform, yalnızca bir arama motoru değil, kendi kendini yöneten eksiksiz bir abonelik ve gelir modeli olarak kurgulandı:</p><ul><li><strong>Esnek Paket &amp; Süre Yönetimi:</strong> Farklı süre seçeneklerine sahip Gold üyelik paketleri, mevcut aboneliğin üzerine süre ekleme, bitiş tarihi dolduğunda otomatik yetki güncelleme ve kullanıcı profilinde dinamik abonelik süresi takibi geliştirildi.</li><li><strong>Çok Kanallı Ödeme Sistemi:</strong> PayTR 3D Secure iFrame entegrasyonu ile anında aktivasyonun yanı sıra, IBAN ile Havale/EFT ödeme bildirimi ve yönetim panelinden kolay onaylama akışı kuruldu.</li><li><strong>Elatek Yönetim Paneli &amp; Güvenlik:</strong> Kullanıcı işlem logları, rol bazlı erişim kontrolü, SMTP bildirim altyapısı, bakım modu ve yayınevinin matbu dergi/kitap satış mağazasıyla çift yönlü entegrasyon tek merkezden yönetilebilir hale getirildi.</li></ul><hr class=\"my-8 border-slate-700\" /><h3>📊 Proje Kazanımları ve Teknolojik Başarılar</h3><ul><li><strong>Geniş Kapsamlı İndeksli Karar Arşivi:</strong> Yargıtay, Danıştay ve Uyuşmazlık Mahkemesi arşivinde kesintisiz, yüksek performanslı tam metin arama deneyimi.</li><li><strong>Tam Otomasyonlu Abonelik:</strong> PayTR callback ve otomatik süre takibi ile manuel müdahaleye gerek kalmadan kesintisiz çalışan üyelik sistemi.</li><li><strong>Yüksek Hassasiyetli Akıllı Eşleşme:</strong> Türkçe karakter, şapkalı harf ve kelime başlangıcı kurallarıyla yüksek isabetli hukuki araştırma deneyimi.</li></ul>"
+    "content": "<p><strong>📌 Projeye Genel Bakış: Kapsamlı Dijital Hukuk Kütüphanesi</strong></p><p>Hukuk dünyasında doğru emsal karara hızlı ve güvenilir bir şekilde ulaşmak, bir davanın seyrini doğrudan belirler. Zigana Yayıncılık bünyesindeki <strong>Yargı Dünyası</strong> için; avukatların, hakimlerin, savcıların ve akademisyenlerin Yargıtay, Danıştay ve Uyuşmazlık Mahkemesi kararlarına kesintisiz erişebileceği, baştan sona terzi işi bir <strong>LegalTech (Hukuk Teknolojileri)</strong> platformu inşa ettik.</p><hr class=\"my-8 border-slate-700\" /><h3>⚡ Yüksek Performanslı Arama Mühendisliği: FULLTEXT ve Çok Kademeli Akıllı Eşleşme</h3><p>Geniş hacimli ve uzun hukuk metinleri üzerinde klasik veritabanı aramaları performans sorunlarına ve kelime ortalarından alakasız sonuçların üretilmesine neden olabilir. Bu darboğazı aşmak için veritabanı ve sorgu katmanında özel bir arama motoru geliştirdik:</p><ul><li><strong>MySQL FULLTEXT &amp; Deferred Join Mimarisi:</strong> Devasa metin sütunlarını disk sıralamasına sokmadan önce hafif indeks katmanında filtreleyerek geniş kapsamlı karar arşivinde yüksek performanslı yanıt sürelerine ulaştık.</li><li><strong>Kelime Başlangıcı Hassasiyeti ve Akıllı Mevzuat Tanıma:</strong> <em>Aval veren</em> aramasında <em>davalı</em> veya <em>işveren</em> gibi hatalı eşleşmeleri filtreleyen, kanun ve madde referanslarını doğrudan ayırt eden akıllı sorgu motoru kodlandı.</li><li><strong>Çok Kademeli Türkçe Dil Desteği:</strong> Birebir tam ifade, tüm kelimeler ve uzun cümleler için Türkçe ek/kök esnetme kademeleri ile arama sonuçlarının kapsamını ve isabet oranını artırdık. Aranan ifadeler hem özet kartlarında hem tam metin içinde sarı bağlam vurgulaması ve eşleşmeye atlama aracıyla işaretlendi.</li></ul><hr class=\"my-8 border-slate-700\" /><h3>🛡️ KVKK Uyumlu Karar İşleme ve Kurumsal Okuma Deneyimi</h3><p>Yüksek yargı kararlarının hukuka ve kişisel verilerin korunması ilkelerine uygun sunulması için özel bir içerik ayrıştırma motoru yazıldı.</p><ul><li><strong>Otomatik Kişisel Veri Maskeleme:</strong> Karar metinlerindeki taraf ve künye bilgileri otomatik ayrıştırılarak KVKK standartlarında maskelendi.</li><li><strong>Bölünmüş Ekran (Split-View) &amp; Filigranlı Yazdırma:</strong> Kullanıcıların arama listesini kaybetmeden sağ panelde karar detayını inceleyebildiği, Gold üyelerin ise kurumsal filigranlı resmi yazdırma ve PDF çıktısı alabildiği akıcı bir arayüz tasarlandı.</li><li><strong>Mobil Öncelikli Daire Filtreleme:</strong> Adliyede veya duruşma arasında telefondan kullanım için katlanabilir merci/daire çekmecesi ve anlık canlı arama (AJAX) deneyimi geliştirildi.</li></ul><hr class=\"my-8 border-slate-700\" /><h3>💳 PayTR 3D Secure, Havale/EFT ve Dinamik Abonelik Altyapısı</h3><p>Platform, yalnızca bir arama motoru değil, kendi kendini yöneten eksiksiz bir abonelik ve gelir modeli olarak kurgulandı:</p><ul><li><strong>Esnek Paket &amp; Süre Yönetimi:</strong> Farklı süre seçeneklerine sahip Gold üyelik paketleri, mevcut aboneliğin üzerine süre ekleme, bitiş tarihi dolduğunda otomatik yetki güncelleme ve kullanıcı profilinde dinamik abonelik süresi takibi geliştirildi.</li><li><strong>Çok Kanallı Ödeme Sistemi:</strong> PayTR 3D Secure iFrame entegrasyonu ile anında aktivasyonun yanı sıra, IBAN ile Havale/EFT ödeme bildirimi ve yönetim panelinden kolay onaylama akışı kuruldu.</li><li><strong>Elatek Yönetim Paneli &amp; Güvenlik:</strong> Kullanıcı işlem logları, rol bazlı erişim kontrolü, SMTP bildirim altyapısı, bakım modu ve yayınevinin matbu dergi/kitap satış mağazasıyla çift yönlü entegrasyon tek merkezden yönetilebilir hale getirildi.</li></ul><hr class=\"my-8 border-slate-700\" /><h3>📊 Proje Kazanımları ve Teknolojik Başarılar</h3><ul><li><strong>Geniş Kapsamlı İndeksli Karar Arşivi:</strong> Yargıtay, Danıştay ve Uyuşmazlık Mahkemesi arşivinde kesintisiz, yüksek performanslı tam metin arama deneyimi.</li><li><strong>Tam Otomasyonlu Abonelik:</strong> PayTR callback ve otomatik süre takibi ile manuel müdahaleye gerek kalmadan kesintisiz çalışan üyelik sistemi.</li><li><strong>Yüksek Hassasiyetli Akıllı Eşleşme:</strong> Türkçe karakter, şapkalı harf ve kelime başlangıcı kurallarıyla yüksek isabetli hukuki araştırma deneyimi.</li></ul>",
+    "industry": "Hukuk",
+    "services": [
+      "Özel Yazılım"
+    ]
   },
-  { 
-    "id": 1, 
-    "title": "Vicom Energy", 
-    "category": "Endüstriyel", 
-    "slug": "vicom", 
+  {
+    "id": 1,
+    "title": "Vicom Energy",
+    "category": "Endüstriyel",
+    "slug": "vicom",
     "image": "/projeler/ref-vicom.png",
     "liveUrl": "https://www.vicomenergy.com",
     "description": "Endüstriyel enerji devinin tüm dijital operasyonunu sıfırdan Next.js mimarisine taşıdık.",
-    "content": "<h3>🔥 Projenin Zorluğu neydi?</h3><p>Eski sistem çok yavaştı ve kurumsal kimliği yansıtmıyordu. Küresel müşteriler siteye girerken yüklenme sürelerinden şikayetçiydi.</p><h3>🛠️ Mühendislik Çözümümüz</h3><p>Next.js'in SSR (Server-Side Rendering) gücünü kullanarak sayfaları milisaniyeler içinde açılır hale getirdik. SEO skorlarını %100'e sabitledik.</p><h3>📈 Elde Edilen Sonuç</h3><ul><li>Organik trafikte %140 artış</li><li>Mobil dönüşüm oranlarında rekor büyüme</li></ul>"
+    "content": "<h3>🔥 Projenin Zorluğu neydi?</h3><p>Eski sistem çok yavaştı ve kurumsal kimliği yansıtmıyordu. Küresel müşteriler siteye girerken yüklenme sürelerinden şikayetçiydi.</p><h3>🛠️ Mühendislik Çözümümüz</h3><p>Next.js'in SSR (Server-Side Rendering) gücünü kullanarak sayfaları milisaniyeler içinde açılır hale getirdik. SEO skorlarını %100'e sabitledik.</p><h3>📈 Elde Edilen Sonuç</h3><ul><li>Organik trafikte %140 artış</li><li>Mobil dönüşüm oranlarında rekor büyüme</li></ul>",
+    "client": "Vicom Energy Services Ltd",
+    "firstLaunchYear": "2021",
+    "technologies": [
+      "Next.js"
+    ],
+    "industry": "Enerji",
+    "services": [
+      "Kurumsal Web"
+    ]
   },
-  { 
-    "id": 2, 
-    "title": "DWT Türkiye", 
-    "category": "E-Ticaret", 
-    "slug": "dwt-turkiye", 
+  {
+    "id": 2,
+    "title": "DWT Türkiye",
+    "category": "E-Ticaret",
+    "slug": "dwt-turkiye",
     "image": "/projeler/ref-dwt-turkiye.png",
     "liveUrl": "https://www.dwt-turkiye.com/",
     "description": "Alman endüstri devinin Türkiye operasyonu için tersine mühendislikle (reverse engineering) geliştirilen Headless e-ticaret platformu.",
-    "content": "<p><strong>📌 Projeye Genel Bakış ve Kriz Durumu</strong></p>\n<p>Almanya merkezli Dwt Pipetools firmasının Türkiye pazarındaki dijital yüzü olacak platform için, global standartlarda ve orijinal tasarıma %100 sadık kalınarak bir e-ticaret sistemi kurulması gerekiyordu. Ancak global altyapı sağlayıcılarının kaynak kod erişimine izin vermemesi büyük bir teknik darboğaz yarattı.</p>\n\n<hr class=\"my-8 border-slate-700\" />\n\n<h3>🛠️ Tersine Mühendislik (Reverse Engineering) ve Veri Göçü</h3>\n<p>Kaynak kod ve veritabanı erişimi olmadan, yüzlerce endüstriyel ürün, karmaşık teknik spesifikasyonlar ve kategoriler özel bir mühendislik (scraping/data extraction) yöntemiyle orijinal siteden eksiksiz olarak dışarı aktarıldı. Sektörel teknik terimler barındıran bu devasa veri seti, çözüm ortağımız olan yeminli tercüme ajansıyla çift aşamalı kontrolden geçirilerek kusursuz bir şekilde Türkçeleştirildi.</p>\n\n<h3>🚀 Headless Mimari ve Kusursuz Görsel Uyum</h3>\n<p>Yeni platform, arka planda güçlü bir <strong>WooCommerce</strong> ürün yönetim sistemi, ön yüzde ise ışık hızında çalışan <strong>Next.js (Headless)</strong> mimarisiyle sıfırdan inşa edildi. Orijinal sitenin kurumsal kimliği ve kullanıcı deneyimi (UI/UX) %99 oranında kopyalanarak Türkiye pazarına özel, çok daha hızlı ve modern bir altyapı sunuldu.</p>\n\n<hr class=\"my-8 border-slate-700\" />\n\n<h3>📊 Rakamlarla Başarı</h3>\n<ul>\n<li><strong>Sıfır Veri Kaybı:</strong> Erişime kapalı olan yüzlerce endüstriyel ürün ve veri, özel mühendislik çözümleriyle eksiksiz kurtarıldı.</li>\n<li><strong>Global Lokalizasyon:</strong> Çift aşamalı çeviri ve Headless entegrasyon ile Türkiye operasyonuna hazır, yerelleştirilmiş global bir e-ticaret vitrini yaratıldı.</li>\n<li><strong>Gelişmiş Performans:</strong> Orijinal global siteden çok daha yüksek sayfa yükleme (LCP) hızları ve SEO skorları elde edildi.</li>\n</ul>"
+    "content": "<p><strong>📌 Projeye Genel Bakış ve Kriz Durumu</strong></p>\n<p>Almanya merkezli Dwt Pipetools firmasının Türkiye pazarındaki dijital yüzü olacak platform için, global standartlarda ve orijinal tasarıma %100 sadık kalınarak bir e-ticaret sistemi kurulması gerekiyordu. Ancak global altyapı sağlayıcılarının kaynak kod erişimine izin vermemesi büyük bir teknik darboğaz yarattı.</p>\n\n<hr class=\"my-8 border-slate-700\" />\n\n<h3>🛠️ Tersine Mühendislik (Reverse Engineering) ve Veri Göçü</h3>\n<p>Kaynak kod ve veritabanı erişimi olmadan, yüzlerce endüstriyel ürün, karmaşık teknik spesifikasyonlar ve kategoriler özel bir mühendislik (scraping/data extraction) yöntemiyle orijinal siteden eksiksiz olarak dışarı aktarıldı. Sektörel teknik terimler barındıran bu devasa veri seti, çözüm ortağımız olan yeminli tercüme ajansıyla çift aşamalı kontrolden geçirilerek kusursuz bir şekilde Türkçeleştirildi.</p>\n\n<h3>🚀 Headless Mimari ve Kusursuz Görsel Uyum</h3>\n<p>Yeni platform, arka planda güçlü bir <strong>WooCommerce</strong> ürün yönetim sistemi, ön yüzde ise ışık hızında çalışan <strong>Next.js (Headless)</strong> mimarisiyle sıfırdan inşa edildi. Orijinal sitenin kurumsal kimliği ve kullanıcı deneyimi (UI/UX) %99 oranında kopyalanarak Türkiye pazarına özel, çok daha hızlı ve modern bir altyapı sunuldu.</p>\n\n<hr class=\"my-8 border-slate-700\" />\n\n<h3>📊 Rakamlarla Başarı</h3>\n<ul>\n<li><strong>Sıfır Veri Kaybı:</strong> Erişime kapalı olan yüzlerce endüstriyel ürün ve veri, özel mühendislik çözümleriyle eksiksiz kurtarıldı.</li>\n<li><strong>Global Lokalizasyon:</strong> Çift aşamalı çeviri ve Headless entegrasyon ile Türkiye operasyonuna hazır, yerelleştirilmiş global bir e-ticaret vitrini yaratıldı.</li>\n<li><strong>Gelişmiş Performans:</strong> Orijinal global siteden çok daha yüksek sayfa yükleme (LCP) hızları ve SEO skorları elde edildi.</li>\n</ul>",
+    "client": "ZMA Yapı",
+    "firstLaunchYear": "2023",
+    "technologies": [
+      "Next.js",
+      "WooCommerce"
+    ],
+    "languages": [
+      "Türkçe"
+    ],
+    "industry": "Endüstriyel ürünler",
+    "services": [
+      "E-Ticaret"
+    ]
   },
-  { 
-    "id": 3, 
-    "title": "İnokstek", 
-    "category": "Endüstriyel", 
-    "slug": "inokstek", 
+  {
+    "id": 3,
+    "title": "İnokstek",
+    "category": "Endüstriyel",
+    "slug": "inokstek",
     "image": "/projeler/ref-inokstek.png",
     "liveUrl": "https://www.inokstek.com/",
     "description": "İzmir merkezli endüstriyel makine üreticisi için kullanım alanlarına göre kurgulanmış, B2B odaklı modern kurumsal web platformu.",
-    "content": "<p><strong>📌 Projeye Genel Bakış</strong></p>\n<p>İzmir'in önde gelen makine üreticilerinden İnokstek ile uzun yıllara dayanan teknoloji partnerliğimizin bir sonucu olarak, markanın dijital vitrinini baştan aşağı yeniledik. Klasik bir kurumsal tanıtım sitesinin ötesine geçerek, markanın devasa üretim kapasitesini interaktif bir dijital kataloğa dönüştürdük.</p>\n\n<hr class=\"my-8 border-slate-700\" />\n\n<h3>🛠️ B2B Odaklı Ürün ve Kategori Mimarisi</h3>\n<p>Platform, standart sayfalar yerine B2B (İşletmeden İşletmeye) müşteri deneyimine uygun, özel bir ürün mimarisiyle kurgulandı. Makineler ve çözümler, karmaşık listeler yerine doğrudan \"Endüstriyel Kullanım Alanlarına\" (Gıda, Kimya, İlaç vb.) göre sınıflandırılarak, potansiyel müşterilerin aradıkları spesifik çözüme saniyeler içinde ulaşması sağlandı.</p>\n\n<h3>🚀 Teknik SEO ve Kurumsal Kimlik Entegrasyonu</h3>\n<p>Tüm ürün detay sayfaları, endüstriyel arama terimlerine uygun teknik SEO altyapısıyla kodlandı. Sitenin ön yüzü, İnokstek'in kurumsal ağırlığını ve sektörel güvenilirliğini yansıtacak modern, minimalist ve yüksek performanslı bir kullanıcı arayüzü (UI) ile tasarlandı.</p>"
+    "content": "<p><strong>📌 Projeye Genel Bakış</strong></p>\n<p>İzmir'in önde gelen makine üreticilerinden İnokstek ile uzun yıllara dayanan teknoloji partnerliğimizin bir sonucu olarak, markanın dijital vitrinini baştan aşağı yeniledik. Klasik bir kurumsal tanıtım sitesinin ötesine geçerek, markanın devasa üretim kapasitesini interaktif bir dijital kataloğa dönüştürdük.</p>\n\n<hr class=\"my-8 border-slate-700\" />\n\n<h3>🛠️ B2B Odaklı Ürün ve Kategori Mimarisi</h3>\n<p>Platform, standart sayfalar yerine B2B (İşletmeden İşletmeye) müşteri deneyimine uygun, özel bir ürün mimarisiyle kurgulandı. Makineler ve çözümler, karmaşık listeler yerine doğrudan \"Endüstriyel Kullanım Alanlarına\" (Gıda, Kimya, İlaç vb.) göre sınıflandırılarak, potansiyel müşterilerin aradıkları spesifik çözüme saniyeler içinde ulaşması sağlandı.</p>\n\n<h3>🚀 Teknik SEO ve Kurumsal Kimlik Entegrasyonu</h3>\n<p>Tüm ürün detay sayfaları, endüstriyel arama terimlerine uygun teknik SEO altyapısıyla kodlandı. Sitenin ön yüzü, İnokstek'in kurumsal ağırlığını ve sektörel güvenilirliğini yansıtacak modern, minimalist ve yüksek performanslı bir kullanıcı arayüzü (UI) ile tasarlandı.</p>",
+    "client": "İnokstek A.Ş.",
+    "completionDate": "2025",
+    "technologies": [
+      "WordPress",
+      "WooCommerce"
+    ],
+    "languages": [
+      "Çok dilli (otomatik çeviri)"
+    ],
+    "industry": "Sanayi ve üretim",
+    "services": [
+      "Kurumsal Web"
+    ]
   },
-  { "id": 4, "title": "Livyadent", "category": "Kurumsal Web", "slug": "livyadent", "image": "/projeler/ref-livyadent.png", "liveUrl": "https://www.livyadent.com/" },
   {
-  "id": 5,
-  "title": "Antalya EMDR Merkezi",
-  "slug": "antalya-emdr",
-  "category": "Özel Yazılım",
-  "client": "Antalya EMDR",
-  "liveUrl": "https://www.antalyaemdr.com.tr",
-  "completionDate": "2026-08",
-  "image": "/projeler/ref-antalyaemdr.webp",
-  "shortDescription": "Danışan güvenini ve dijital huzuru merkeze alan, Next.js ve Supabase mimarisiyle inşa edilmiş, ultra hızlı ve kuruma özel yönetim panelli klinik platformu.",
-  "technologies": [
-    "Next.js",
-    "React",
-    "Supabase",
-    "Tailwind CSS",
-    "Vercel Edge"
-  ],
-  "content": "<p><strong>📌 Projeye Genel Bakış: Dijitalde Güven İnşası</strong></p><p>Psikoloji ve terapi merkezleri için web sitesi sadece bir iletişim aracı değil, danışanla kurulan ilk güven bağıdır. Karmaşık, yavaş açılan ve hantal bir dijital deneyim, terapi arayışındaki bir danışanın stresini daha da artırır. Bu bilinçle, Antalya EMDR için sıradan bir web sitesi değil, <strong>Next.js</strong>'in milisaniyelik hızıyla çalışan, huzur veren ve güven aşılayan \"Başsız\" (Headless) bir dijital klinik deneyimi tasarladık.</p><img src=\"/projeler/antalyaemdr-front.webp\" alt=\"Antalya EMDR Ön Yüz Tasarımı\" class=\"w-full rounded-xl my-8 shadow-xl border border-slate-200 dark:border-slate-800\" /><hr class=\"my-8 border-slate-700\" /><h3>🛠️ Kaputun Altındaki Mühendislik: Supabase ve Terzi İşi Admin Paneli</h3><p>Bir kliniğin dijital operasyonlarını yönetmek, standart blog sistemlerinin (WordPress) yeteneklerinin ve hantallığının çok ötesindedir. Uzmanların makalelerini, terapi seans içeriklerini ve danışan bilgilendirmelerini güvenle yönetebilmesi için arka planda tamamen kuruma özel bir mimari inşa ettik.</p><ul><li><strong>Kusursuz İçerik Yönetimi:</strong> Veritabanı ve arka uç (backend) altyapısı olarak <strong>Supabase</strong> kullanıldı. Uzmanların teknik hiçbir koda veya eklentiye ihtiyaç duymadan içerik girebileceği, markaya özel bir yönetim paneli (Admin Panel) kodlandı.</li><li><strong>Yüksek Güvenlik ve Hız:</strong> Veriler Supabase'in sunduğu üst düzey güvenlik protokolleriyle korunurken, ön yüze aktarım Next.js mimarisiyle sıfır gecikmeyle (Zero-Latency) sağlandı.</li></ul><img src=\"/projeler/antalyaemdr-admin.webp\" alt=\"Antalya EMDR Özel Yönetim Paneli\" class=\"w-full rounded-xl my-8 shadow-xl border border-slate-200 dark:border-slate-800\" /><hr class=\"my-8 border-slate-700\" /><h3>🚀 Vercel Edge ile Sınırları Zorlayan Performans</h3><p>Projenin barındırma (hosting) ve dağıtım süreçleri doğrudan <strong>Vercel</strong> üzerinde konumlandırıldı. Bu sayede site, ziyaretçinin bulunduğu konuma en yakın sunucudan anında yanıt veriyor.</p><ul><li><strong>Yeni Nesil GEO Uyumluluğu:</strong> Yapay zeka arama motorlarının (GEO) ve Google'ın en sevdiği temiz HTML/React mimarisi sayesinde kusursuz organik görünürlük.</li><li><strong>Sıfır Kesinti:</strong> Vercel altyapısının getirdiği esneklikle, site trafiği ne kadar artarsa artsın performans kaybı yaşanmıyor.</li></ul><p><em>Sonuç olarak: Antalya EMDR, sadece modern bir tasarıma değil; arka planda kusursuz işleyen, güvenli ve rakiplerini teknolojik olarak fersah fersah geride bırakan devasa bir yazılım altyapısına kavuştu.</em></p>"
-},
-  { "id": 6, "title": "Artem", "category": "Kurumsal Web", "slug": "artem", "image": "/projeler/ref-artem.png", "liveUrl": "https://www.artem.com.tr/" },
-  { "id": 7, "title": "Hasan Sever İnşaat", "category": "İnşaat & Mimarlık", "slug": "hasan-sever", "image": "/projeler/ref-hasansever.png" },
-  { 
-    "id": 8, 
-    "title": "Tonermasters", 
-    "category": "E-Ticaret", 
-    "slug": "atm", 
+    "id": 4,
+    "title": "Livyadent",
+    "category": "Kurumsal Web",
+    "slug": "livyadent",
+    "image": "/projeler/ref-livyadent.png",
+    "liveUrl": "https://www.livyadent.com/",
+    "client": "Livyadent Ağız ve Diş Sağlığı",
+    "completionDate": "2026",
+    "technologies": [
+      "WordPress"
+    ],
+    "languages": [
+      "Türkçe",
+      "İngilizce (otomatik çeviri)"
+    ],
+    "industry": "Sağlık",
+    "description": "Ağız ve diş sağlığı polikliniği için geliştirilen kurumsal web sitesi.",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Antalya EMDR Merkezi",
+    "slug": "antalya-emdr",
+    "category": "Özel Yazılım",
+    "client": "Antalya EMDR",
+    "liveUrl": "https://www.antalyaemdr.com.tr",
+    "completionDate": "2026-08",
+    "image": "/projeler/ref-antalyaemdr.webp",
+    "shortDescription": "Danışan güvenini ve dijital huzuru merkeze alan, Next.js ve Supabase mimarisiyle inşa edilmiş, ultra hızlı ve kuruma özel yönetim panelli klinik platformu.",
+    "technologies": [
+      "Next.js",
+      "React",
+      "Supabase",
+      "Tailwind CSS",
+      "Vercel Edge"
+    ],
+    "content": "<p><strong>📌 Projeye Genel Bakış: Dijitalde Güven İnşası</strong></p><p>Psikoloji ve terapi merkezleri için web sitesi sadece bir iletişim aracı değil, danışanla kurulan ilk güven bağıdır. Karmaşık, yavaş açılan ve hantal bir dijital deneyim, terapi arayışındaki bir danışanın stresini daha da artırır. Bu bilinçle, Antalya EMDR için sıradan bir web sitesi değil, <strong>Next.js</strong>'in milisaniyelik hızıyla çalışan, huzur veren ve güven aşılayan \"Başsız\" (Headless) bir dijital klinik deneyimi tasarladık.</p><img src=\"/projeler/antalyaemdr-front.webp\" alt=\"Antalya EMDR Ön Yüz Tasarımı\" class=\"w-full rounded-xl my-8 shadow-xl border border-slate-200 dark:border-slate-800\" /><hr class=\"my-8 border-slate-700\" /><h3>🛠️ Kaputun Altındaki Mühendislik: Supabase ve Terzi İşi Admin Paneli</h3><p>Bir kliniğin dijital operasyonlarını yönetmek, standart blog sistemlerinin (WordPress) yeteneklerinin ve hantallığının çok ötesindedir. Uzmanların makalelerini, terapi seans içeriklerini ve danışan bilgilendirmelerini güvenle yönetebilmesi için arka planda tamamen kuruma özel bir mimari inşa ettik.</p><ul><li><strong>Kusursuz İçerik Yönetimi:</strong> Veritabanı ve arka uç (backend) altyapısı olarak <strong>Supabase</strong> kullanıldı. Uzmanların teknik hiçbir koda veya eklentiye ihtiyaç duymadan içerik girebileceği, markaya özel bir yönetim paneli (Admin Panel) kodlandı.</li><li><strong>Yüksek Güvenlik ve Hız:</strong> Veriler Supabase'in sunduğu üst düzey güvenlik protokolleriyle korunurken, ön yüze aktarım Next.js mimarisiyle sıfır gecikmeyle (Zero-Latency) sağlandı.</li></ul><img src=\"/projeler/antalyaemdr-admin.webp\" alt=\"Antalya EMDR Özel Yönetim Paneli\" class=\"w-full rounded-xl my-8 shadow-xl border border-slate-200 dark:border-slate-800\" /><hr class=\"my-8 border-slate-700\" /><h3>🚀 Vercel Edge ile Sınırları Zorlayan Performans</h3><p>Projenin barındırma (hosting) ve dağıtım süreçleri doğrudan <strong>Vercel</strong> üzerinde konumlandırıldı. Bu sayede site, ziyaretçinin bulunduğu konuma en yakın sunucudan anında yanıt veriyor.</p><ul><li><strong>Yeni Nesil GEO Uyumluluğu:</strong> Yapay zeka arama motorlarının (GEO) ve Google'ın en sevdiği temiz HTML/React mimarisi sayesinde kusursuz organik görünürlük.</li><li><strong>Sıfır Kesinti:</strong> Vercel altyapısının getirdiği esneklikle, site trafiği ne kadar artarsa artsın performans kaybı yaşanmıyor.</li></ul><p><em>Sonuç olarak: Antalya EMDR, sadece modern bir tasarıma değil; arka planda kusursuz işleyen, güvenli ve rakiplerini teknolojik olarak fersah fersah geride bırakan devasa bir yazılım altyapısına kavuştu.</em></p>",
+    "languages": [
+      "Türkçe"
+    ],
+    "industry": "Sağlık",
+    "services": [
+      "Özel Yazılım"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Artem",
+    "category": "Kurumsal Web",
+    "slug": "artem",
+    "image": "/projeler/ref-artem.png",
+    "liveUrl": "https://www.artem.com.tr/",
+    "client": "Deko Koltuk ve Dekorasyon San. ve Tic. A.Ş.",
+    "completionDate": "2026",
+    "technologies": [
+      "Next.js",
+      "Vercel",
+      "Supabase"
+    ],
+    "languages": [
+      "Türkçe",
+      "İngilizce (otomatik çeviri)"
+    ],
+    "industry": "Mobilya ve dekorasyon",
+    "features": [
+      "Özel yönetim paneli"
+    ],
+    "description": "Koltuk ve dekorasyon üreticisi için özel yönetim panelli kurumsal web platformu.",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Hasan Sever İnşaat",
+    "category": "İnşaat & Mimarlık",
+    "slug": "hasan-sever",
+    "image": "/projeler/ref-hasansever.png",
+    "client": "Hasan Sever A.Ş.",
+    "completionDate": "2018",
+    "technologies": [
+      "WordPress"
+    ],
+    "languages": [
+      "Türkçe",
+      "İngilizce (otomatik çeviri)"
+    ],
+    "industry": "İnşaat ve mimarlık",
+    "description": "İnşaat firmasının kurumsal kimliğini ve projelerini dijital ortamda sunan web sitesi.",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Tonermasters",
+    "category": "E-Ticaret",
+    "slug": "atm",
     "image": "/projeler/ref-atm.png",
     "liveUrl": "https://www.tonermasters.com.au/",
     "description": "Altyapısı çöken Avustralyalı e-ticaret devini 15 günde nasıl hayata döndürdük? WooCommerce göçü, Özel Toner Alarm CRM'i ve Bot kalkanı başarı hikayemiz.",
-    "content": "<p><strong>📌 Projeye Genel Bakış ve Kriz Durumu</strong></p>\n<p>Avustralya merkezli e-ticaret devi Tonermasters'ın Alman menşeili eski altyapısının çökmesiyle başlayan süreç, sıradan bir web tasarım işi değil, saniyelerin bile önemli olduğu devasa bir kurtarma ve dijital dönüşüm operasyonuydu.</p>\n<hr class=\"my-8 border-slate-700\" />\n<h3>🛠️ 15 Günlük Kritik Yazılım Göçü (Migration)</h3>\n<p>Eski altyapı iflas edip kaynak kodlara erişim kapandığında, elimizdeki dağınık veriyi titizlikle temizleyerek <strong>WooCommerce</strong> tabanlı modern bir altyapıya %100 uyumlu hale getirdik. Veri kaybı yaşanmadan 15 gün içinde tüm e-ticaret akışını yeniden başlattık.</p>\n<h3>🛡️ PayPal ve Bot Saldırılarına Karşı Siber Kalkan</h3>\n<p>Ödeme kapısını hedef alan ve dakikada 60 sahte sipariş üreten bot saldırılarına karşı <strong>Cloudflare Edge Network</strong> seviyesinde özel WAF kuralları yazdık ve saldırıyı anında %99.9 oranında engelledik.</p>\n<h3>⚙️ 'Toner Alarm' Sistemi & Özel CRM Otomasyonu</h3>\n<p>Geleneksel e-ticaretin ötesine geçerek, müşterinin satın alma geçmişini ve cihaz bilgisini analiz eden akıllı <strong>Toner Alarm CRM Modülü</strong>'nü geliştirdik. Toner tükenmeden müşteriye giden dinamik yenileme bildirimleri sayesinde müşteri sadakatini kusursuz bir otopilota bağladık.</p>\n<h3>📈 Veri Odaklı Performans Pazarlaması</h3>\n<p>Aylık 30.000 AUD bütçeli Google Ads hesabını veri odaklı yöneterek, tatil durgunluklarını algoritma ile öngördük ve markaya on binlerce dolarlık bütçe tasarrufu sağladık.</p>"
-  },
-  { "id": 9, "title": "USI İnşaat", "category": "İnşaat & Mimarlık", "slug": "usi", "image": "/projeler/ref-usi.png" },
-  { "id": 10, "title": "Soyalan Mimarlık", "category": "İnşaat & Mimarlık", "slug": "soyalan", "image": "/projeler/ref-soyalan.png" },
-  { 
-    "id": 11, 
-    "title": "Adoçim", 
-    "category": "Endüstriyel", 
-    "slug": "adocim", 
-    "image": "/projeler/ref-adocim.png",
-    "description": "Alan adı (domain) çatışmasının ardından uyguladığımız başarılı site yeniden inşası ve SEO kurtarma (recovery) projesi.",
-    "content": "<h3>Kriz ve Çözüm</h3><p>Markanın yaşadığı domain problemi sonrası arama motoru sıralamalarındaki dramatik düşüşe anında müdahale ettik. Sitenin mimarisini baştan aşağı kurarken, kaybolan SEO değerini titiz bir 'Recovery' operasyonu ile geri kazandırdık.</p>"
+    "content": "<p><strong>📌 Projeye Genel Bakış ve Kriz Durumu</strong></p>\n<p>Avustralya merkezli e-ticaret devi Tonermasters'ın Alman menşeili eski altyapısının çökmesiyle başlayan süreç, sıradan bir web tasarım işi değil, saniyelerin bile önemli olduğu devasa bir kurtarma ve dijital dönüşüm operasyonuydu.</p>\n<hr class=\"my-8 border-slate-700\" />\n<h3>🛠️ 15 Günlük Kritik Yazılım Göçü (Migration)</h3>\n<p>Eski altyapı iflas edip kaynak kodlara erişim kapandığında, elimizdeki dağınık veriyi titizlikle temizleyerek <strong>WooCommerce</strong> tabanlı modern bir altyapıya %100 uyumlu hale getirdik. Veri kaybı yaşanmadan 15 gün içinde tüm e-ticaret akışını yeniden başlattık.</p>\n<h3>🛡️ PayPal ve Bot Saldırılarına Karşı Siber Kalkan</h3>\n<p>Ödeme kapısını hedef alan ve dakikada 60 sahte sipariş üreten bot saldırılarına karşı <strong>Cloudflare Edge Network</strong> seviyesinde özel WAF kuralları yazdık ve saldırıyı anında %99.9 oranında engelledik.</p>\n<h3>⚙️ 'Toner Alarm' Sistemi & Özel CRM Otomasyonu</h3>\n<p>Geleneksel e-ticaretin ötesine geçerek, müşterinin satın alma geçmişini ve cihaz bilgisini analiz eden akıllı <strong>Toner Alarm CRM Modülü</strong>'nü geliştirdik. Toner tükenmeden müşteriye giden dinamik yenileme bildirimleri sayesinde müşteri sadakatini kusursuz bir otopilota bağladık.</p>\n<h3>📈 Veri Odaklı Performans Pazarlaması</h3>\n<p>Aylık 30.000 AUD bütçeli Google Ads hesabını veri odaklı yöneterek, tatil durgunluklarını algoritma ile öngördük ve markaya on binlerce dolarlık bütçe tasarrufu sağladık.</p>",
+    "client": "Australian Toner Masters",
+    "firstLaunchYear": "2021",
+    "technologies": [
+      "WooCommerce",
+      "PayPal",
+      "Cloudflare"
+    ],
+    "languages": [
+      "İngilizce"
+    ],
+    "industry": "Ofis ve baskı ürünleri",
+    "services": [
+      "E-Ticaret",
+      "Özel Yazılım"
+    ]
   },
   {
-  "id": 12,
-  "title": "Veluxe",
-  "slug": "veluxe",
-  "category": "E-Ticaret",
-  "client": "Veluxe Furniture",
-  "liveUrl": "https://www.veluxe.com.tr",
-  "completionDate": "2026-07",
-  "image": "/projeler/ref-veluxe.png",
-  "shortDescription": "Geleneksel WordPress hantallığından tamamen kurtarılan Veluxe, Next.js, React ve Supabase mimarisiyle %100 performans skoruna sahip premium bir dijital e-ticaret vitrine dönüştürüldü.",
-  "technologies": [
-    "Next.js",
-    "React",
-    "Supabase",
-    "Tailwind CSS",
-    "Custom Feed API"
-  ],
-  "content": "<p><strong>📌 Projeye Genel Bakış</strong></p><p>Kendi markamız olan Veluxe'ün dijital vitrini, geleneksel WordPress yapısının getirdiği performans kayıplarından ve hantallıktan tamamen kurtarılarak Next.js ve React altyapısıyla sıfırdan inşa edildi. Premium marka kimliğini yansıtan, modern ve ultra hızlı bir kullanıcı deneyimi (UX) tasarlandı.</p><hr class=\"my-8 border-slate-700\" /><h3>🛠️ Yapılan İyileştirmeler ve Özel Yazılım</h3><ul><li><strong>Kusursuz Veri Göçü (Migration):</strong> Eski sistemdeki tüm ürünler ve blog yazıları dışarı aktarılıp Next.js yapısına uygun şekilde derlendi. Ürün galerileri tüm cihazlara tam uyumlu hale getirildi ve ürünlere özel marka hikayeleri entegre edildi.</li><li><strong>Supabase Admin ve Akıllı Fiyatlandırma:</strong> Ürünler, bloglar ve kullanıcılar için özel bir yönetim paneli kodlandı. Hantal varyasyon sistemi kaldırılarak; hakiki deri, suni deri ve kumaş seçenekleri için fiyatların tek merkezden dinamik yönetildiği özel bir fiyatlandırma modülü kuruldu.</li><li><strong>Otomasyon ve Canlı Feed API:</strong> Google Merchant Center ve Facebook Katalog sistemleri için anlık fiyat ve stok bilgilerini besleyen özel bir API yazıldı. Eski sistemde yer alan tüm Merchant Center hataları giderildi.</li><li><strong>Görsel ve Takip Optimizasyonu:</strong> Tüm görseller Next.js kuralları ile otomatik olarak <strong>.avif</strong> formatına çevrildi. Google Analytics ve Search Console etiketleri, siteyi bir milisaniye bile yavaşlatmayacak asenkron tekniklerle bağlandı.</li></ul><hr class=\"my-8 border-slate-700\" /><h3>📊 Rakamlarla Başarı</h3><ul><li><strong>Performans Artışı:</strong> Mobil ve masaüstü PageSpeed metriklerinde 100/100 tam puana ulaşıldı.</li><li><strong>Teknik SEO Sağlığı:</strong> Ahrefs denetimlerinde %100 site sağlığı skoru elde edilerek kusursuz bir mimari oluşturuldu.</li><li><strong>Operasyonel Verimlilik:</strong> Vercel Speed Insights ve Analytics araçları kurularak kesintisiz veri takibi ve sıfır hata oranına ulaşıldı.</li></ul>"
+    "id": 9,
+    "title": "USI İnşaat",
+    "category": "İnşaat & Mimarlık",
+    "slug": "usi",
+    "image": "/projeler/ref-usi.png",
+    "client": "USI Construction Company",
+    "completionDate": "2019",
+    "technologies": [
+      "WordPress"
+    ],
+    "languages": [
+      "İngilizce"
+    ],
+    "industry": "İnşaat ve mimarlık",
+    "description": "Uluslararası inşaat şirketinin çalışmalarını tanıtan İngilizce kurumsal web sitesi.",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Soyalan Mimarlık",
+    "category": "İnşaat & Mimarlık",
+    "slug": "soyalan",
+    "image": "/projeler/ref-soyalan.png",
+    "client": "Ebru Soyalan",
+    "completionDate": "2020",
+    "technologies": [
+      "WordPress"
+    ],
+    "languages": [
+      "İngilizce"
+    ],
+    "industry": "İnşaat ve mimarlık",
+    "description": "Mimarlık çalışmalarının ve proje portföyünün sunulduğu kurumsal web sitesi.",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Adoçim",
+    "category": "Endüstriyel",
+    "slug": "adocim",
+    "image": "/projeler/ref-adocim.png",
+    "description": "Alan adı (domain) çatışmasının ardından uyguladığımız başarılı site yeniden inşası ve SEO kurtarma (recovery) projesi.",
+    "content": "<h3>Kriz ve Çözüm</h3><p>Markanın yaşadığı domain problemi sonrası arama motoru sıralamalarındaki dramatik düşüşe anında müdahale ettik. Sitenin mimarisini baştan aşağı kurarken, kaybolan SEO değerini titiz bir 'Recovery' operasyonu ile geri kazandırdık.</p>",
+    "client": "Adoçim Çimento Beton San. ve Tic. A.Ş",
+    "completionDate": "2024",
+    "technologies": [
+      "WordPress"
+    ],
+    "languages": [
+      "İngilizce"
+    ],
+    "industry": "Yapı malzemeleri",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Veluxe",
+    "slug": "veluxe",
+    "category": "E-Ticaret",
+    "client": "Veluxe Furniture",
+    "liveUrl": "https://www.veluxe.com.tr",
+    "completionDate": "2026-07",
+    "image": "/projeler/ref-veluxe.png",
+    "shortDescription": "Geleneksel WordPress hantallığından tamamen kurtarılan Veluxe, Next.js, React ve Supabase mimarisiyle %100 performans skoruna sahip premium bir dijital e-ticaret vitrine dönüştürüldü.",
+    "technologies": [
+      "Next.js",
+      "React",
+      "Supabase",
+      "Tailwind CSS",
+      "Custom Feed API"
+    ],
+    "content": "<p><strong>📌 Projeye Genel Bakış</strong></p><p>Kendi markamız olan Veluxe'ün dijital vitrini, geleneksel WordPress yapısının getirdiği performans kayıplarından ve hantallıktan tamamen kurtarılarak Next.js ve React altyapısıyla sıfırdan inşa edildi. Premium marka kimliğini yansıtan, modern ve ultra hızlı bir kullanıcı deneyimi (UX) tasarlandı.</p><hr class=\"my-8 border-slate-700\" /><h3>🛠️ Yapılan İyileştirmeler ve Özel Yazılım</h3><ul><li><strong>Kusursuz Veri Göçü (Migration):</strong> Eski sistemdeki tüm ürünler ve blog yazıları dışarı aktarılıp Next.js yapısına uygun şekilde derlendi. Ürün galerileri tüm cihazlara tam uyumlu hale getirildi ve ürünlere özel marka hikayeleri entegre edildi.</li><li><strong>Supabase Admin ve Akıllı Fiyatlandırma:</strong> Ürünler, bloglar ve kullanıcılar için özel bir yönetim paneli kodlandı. Hantal varyasyon sistemi kaldırılarak; hakiki deri, suni deri ve kumaş seçenekleri için fiyatların tek merkezden dinamik yönetildiği özel bir fiyatlandırma modülü kuruldu.</li><li><strong>Otomasyon ve Canlı Feed API:</strong> Google Merchant Center ve Facebook Katalog sistemleri için anlık fiyat ve stok bilgilerini besleyen özel bir API yazıldı. Eski sistemde yer alan tüm Merchant Center hataları giderildi.</li><li><strong>Görsel ve Takip Optimizasyonu:</strong> Tüm görseller Next.js kuralları ile otomatik olarak <strong>.avif</strong> formatına çevrildi. Google Analytics ve Search Console etiketleri, siteyi bir milisaniye bile yavaşlatmayacak asenkron tekniklerle bağlandı.</li></ul><hr class=\"my-8 border-slate-700\" /><h3>📊 Rakamlarla Başarı</h3><ul><li><strong>Performans Artışı:</strong> Mobil ve masaüstü PageSpeed metriklerinde 100/100 tam puana ulaşıldı.</li><li><strong>Teknik SEO Sağlığı:</strong> Ahrefs denetimlerinde %100 site sağlığı skoru elde edilerek kusursuz bir mimari oluşturuldu.</li><li><strong>Operasyonel Verimlilik:</strong> Vercel Speed Insights ve Analytics araçları kurularak kesintisiz veri takibi ve sıfır hata oranına ulaşıldı.</li></ul>",
+    "languages": [
+      "Türkçe"
+    ],
+    "industry": "Mobilya ve dekorasyon",
+    "services": [
+      "E-Ticaret",
+      "Özel Yazılım"
+    ]
   },
   {
     "id": 101,
@@ -122,57 +308,806 @@
     "completionDate": "2026-06",
     "image": "/projeler/aygun-tuce-atas-klinik.webp",
     "shortDescription": "Geleneksel sistemlerin hantal yapısını ortadan kaldırarak, baştan sona özel, yüksek performanslı ve interaktif bir klinik yönetim platformu inşa ettik.",
-    "technologies": [ "Next.js 15+", "React", "Supabase", "Tailwind CSS", "Vercel Edge" ],
-    "content": "<p><strong>📌 Projeye Genel Bakış</strong></p><p>Geleneksel içerik yönetim sistemlerinin getirdiği performans kayıplarını ve hantal yapıyı ortadan kaldırmak amacıyla, yüksek performanslı ve akıllı bir klinik yönetim platformu inşa edilmiştir.</p><hr class=\"my-8 border-slate-700\" /><h3>🛠️ Yapılan İyileştirmeler</h3><ul><li><strong>Hibrit Rendering (SSR & ISR):</strong> Sayfaların anında yüklenmesi amacıyla revalidate (60 saniye) mimarisi kuruldu.</li><li><strong>Görsel Optimizasyonu:</strong> Sitedeki tüm klinik görselleri Next.js ile modern WebP/AVIF formatlarına dönüştürüldü.</li><li><strong>Zengin Google Schema Matrisi:</strong> Arama motorlarının sitenin tam amacını anlaması için özel Schema şemaları enjekte edildi.</li><li><strong>İnteraktif Otomasyon:</strong> Dijital psikolojik testler ve ön anamnez formları geliştirilerek Supabase üzerinde güvenle arşivlendi ve Mail API entegrasyonu sağlandı.</li></ul><hr class=\"my-8 border-slate-700\" /><h3>📊 Rakamlarla Başarı</h3><ul><li><strong>Performans Artışı:</strong> Sayfa yüklenme hızı %85 oranında artırılarak 0.8 saniyenin altına indirildi.</li><li><strong>SEO Skoru:</strong> Google Lighthouse metriklerinde 100/100 tam puana ulaşıldı.</li><li><strong>Operasyonel Verimlilik:</strong> Form otomasyonu ile haftalık ortalama 12 saatlik zaman tasarrufu sağlandı.</li></ul>"
+    "technologies": [
+      "Next.js 15+",
+      "React",
+      "Supabase",
+      "Tailwind CSS",
+      "Vercel Edge"
+    ],
+    "content": "<p><strong>📌 Projeye Genel Bakış</strong></p><p>Geleneksel içerik yönetim sistemlerinin getirdiği performans kayıplarını ve hantal yapıyı ortadan kaldırmak amacıyla, yüksek performanslı ve akıllı bir klinik yönetim platformu inşa edilmiştir.</p><hr class=\"my-8 border-slate-700\" /><h3>🛠️ Yapılan İyileştirmeler</h3><ul><li><strong>Hibrit Rendering (SSR & ISR):</strong> Sayfaların anında yüklenmesi amacıyla revalidate (60 saniye) mimarisi kuruldu.</li><li><strong>Görsel Optimizasyonu:</strong> Sitedeki tüm klinik görselleri Next.js ile modern WebP/AVIF formatlarına dönüştürüldü.</li><li><strong>Zengin Google Schema Matrisi:</strong> Arama motorlarının sitenin tam amacını anlaması için özel Schema şemaları enjekte edildi.</li><li><strong>İnteraktif Otomasyon:</strong> Dijital psikolojik testler ve ön anamnez formları geliştirilerek Supabase üzerinde güvenle arşivlendi ve Mail API entegrasyonu sağlandı.</li></ul><hr class=\"my-8 border-slate-700\" /><h3>📊 Rakamlarla Başarı</h3><ul><li><strong>Performans Artışı:</strong> Sayfa yüklenme hızı %85 oranında artırılarak 0.8 saniyenin altına indirildi.</li><li><strong>SEO Skoru:</strong> Google Lighthouse metriklerinde 100/100 tam puana ulaşıldı.</li><li><strong>Operasyonel Verimlilik:</strong> Form otomasyonu ile haftalık ortalama 12 saatlik zaman tasarrufu sağlandı.</li></ul>",
+    "languages": [
+      "Türkçe"
+    ],
+    "industry": "Sağlık",
+    "services": [
+      "Özel Yazılım"
+    ]
   },
-  { "id": 13, "title": "ZMA Yapı", "category": "İnşaat & Mimarlık", "slug": "zma", "image": "/projeler/ref-zma.png", "liveUrl": "https://www.zmayapi.com/" },
-  { "id": 14, "title": "Ağlasun Belediyesi", "category": "Özel Yazılım", "slug": "aglasun", "image": "/projeler/ref-aglasun.png", "liveUrl": "https://www.aglasun.bel.tr/" },
-  { "id": 15, "title": "Exact Türkiye", "category": "E-Ticaret", "slug": "exact", "image": "/projeler/ref-exact.png", "liveUrl": "https://www.exactturkiye.com/" },
-  { "id": 16, "title": "Progecad", "category": "Özel Yazılım", "slug": "progecad", "image": "/projeler/ref-progecad.png", "liveUrl": "https://www.progecadturkiye.com/" },
-  { "id": 17, "title": "Genalyse", "category": "Kurumsal Web", "slug": "genalyse", "image": "/projeler/ref-genalyse.png", "liveUrl": "https://www.genalyse.com/" },
-  { "id": 18, "title": "Lemotti", "category": "E-Ticaret", "slug": "lemotti", "image": "/projeler/ref-lemotti.png", "liveUrl": "https://www.lemotti.com/" },
-  { "id": 19, "title": "Sertkaya Metal", "category": "Endüstriyel", "slug": "atasehir-hurda", "image": "/projeler/ref-atasehir-hurda.png", "liveUrl": "https://www.atasehirhurda.com/" },
-  { "id": 20, "title": "Pediatrik Onkoloji", "category": "Özel Yazılım", "slug": "pedonko", "image": "/projeler/ref-pedonko.png", "liveUrl": "https://www.pediatrikonkolojihemsireligi.org/" },
-  { "id": 21, "title": "Dailyboat", "category": "Özel Yazılım", "slug": "dailyboat", "image": "/projeler/ref-dailyboat.png", "liveUrl": "https://www.dailyboattrip.club/" },
-  { "id": 22, "title": "Elika Danışmanlık", "category": "Kurumsal Web", "slug": "elika", "image": "/projeler/ref-elika.png", "liveUrl": "https://www.elikapsikoloji.com/" },
-  { "id": 23, "title": "Karadağ Plastik", "category": "Endüstriyel", "slug": "karadag", "image": "/projeler/ref-karadag.png", "liveUrl": "https://www.karadagplasmak.com/" },
-  { "id": 24, "title": "ByEvrenMusti", "category": "E-Ticaret", "slug": "byevrenmusti", "image": "/projeler/ref-byevrenmusti.png", "liveUrl": "https://www.byevrenmusti.com/" },
-  { "id": 25, "title": "Polight", "category": "Kurumsal Web", "slug": "polight", "image": "/projeler/ref-polight.png", "liveUrl": "https://www.polight.com.tr/" },
-  { "id": 26, "title": "Daima Lift", "category": "Endüstriyel", "slug": "daima", "image": "/projeler/ref-daima.png", "liveUrl": "https://www.daima.at/" },
-  { "id": 27, "title": "Babyco", "category": "E-Ticaret", "slug": "baby", "image": "/projeler/ref-baby.png", "liveUrl": "https://bbbaby.co.il/" },
-  { "id": 28, "title": "Render Atölyesi", "category": "İnşaat & Mimarlık", "slug": "render", "image": "/projeler/ref-render.png", "liveUrl": "https://www.renderatolyesi.com/" },
-  { "id": 29, "title": "Lima İç Giyim", "category": "E-Ticaret", "slug": "lima", "image": "/projeler/ref-limalingerie.png", "liveUrl": "https://www.limalingerie.com/" },
-  { "id": 30, "title": "BCS Hidrojen", "category": "Endüstriyel", "slug": "bcs", "image": "/projeler/ref-bcs.png", "liveUrl": "https://bcshydrogen.com/" },
-  { "id": 31, "title": "İquanta Danışmanlık", "category": "Kurumsal Web", "slug": "iquanta", "image": "/projeler/ref-iquanta.png", "liveUrl": "https://www.iquanta.co.uk/" },
-  { "id": 32, "title": "Duygu Şahbudak", "category": "Kurumsal Web", "slug": "duygu", "image": "/projeler/ref-duygu.png", "liveUrl": "https://www.duygusahbudak.com/" },
-  { "id": 33, "title": "Ne Kolay", "category": "Kurumsal Web", "slug": "nekolay", "image": "/projeler/ref-nekolay.png", "liveUrl": "https://www.nekolayfilo.com/" },
-  { "id": 34, "title": "Galaxy Couture", "category": "E-Ticaret", "slug": "galaxy", "image": "/projeler/ref-galaxy.png", "liveUrl": "https://www.galaxycouture.fr/" },
-  { "id": 35, "title": "Bulut Makina", "category": "Endüstriyel", "slug": "bulut", "image": "/projeler/ref-bulut.png", "liveUrl": "https://www.bulutmakine.net/" },
-  { "id": 36, "title": "Cepoğlu İnşaat", "category": "İnşaat & Mimarlık", "slug": "cepoglu", "image": "/projeler/ref-cepoglu.png", "liveUrl": "https://www.cepoglu.com.tr/" },
-  { "id": 37, "title": "Cafe Koltuk", "category": "Kurumsal Web", "slug": "cafekoltuk", "image": "/projeler/ref-cafekoltuk.png", "liveUrl": "https://www.cafekoltuk.com/" },
-  { "id": 38, "title": "Dietbox TR", "category": "E-Ticaret", "slug": "dietbox", "image": "/projeler/ref-dietbox.png", "liveUrl": "https://www.dietboxtr.com/" },
-  { "id": 39, "title": "Asya Duş", "category": "Kurumsal Web", "slug": "asyadus", "image": "/projeler/ref-asyadus.png", "liveUrl": "#" },
-  { "id": 40, "title": "Bağdat Antika", "category": "Kurumsal Web", "slug": "bagdat", "image": "/projeler/ref-bagdat.png", "liveUrl": "https://www.bagdatantika.com/" },
-  { "id": 41, "title": "Ar Teknoloji", "category": "Kurumsal Web", "slug": "arteknoloji", "image": "/projeler/ref-arteknoloji.png", "liveUrl": "https://www.artechnologic.com/" },
-  { "id": 42, "title": "Server Turizm", "category": "Kurumsal Web", "slug": "server", "image": "/projeler/ref-server.png", "liveUrl": "https://www.serverturizm.com.tr/" },
-  { "id": 43, "title": "En Yakın Hurdacı", "category": "Endüstriyel", "slug": "enyakin", "image": "/projeler/ref-enyakin.png", "liveUrl": "https://www.enyakinhurdacim.com/" },
-  { "id": 44, "title": "Com İlaç", "category": "Kurumsal Web", "slug": "comilac", "image": "/projeler/ref-comilac.png", "liveUrl": "https://comilac.com.tr/" },
-  { "id": 45, "title": "Yakın Hurdacı", "category": "Endüstriyel", "slug": "yakin", "image": "/projeler/ref-yakin.png", "liveUrl": "https://www.yakinhurdaci.com.tr/" },
-  { "id": 46, "title": "Hurmax", "category": "Endüstriyel", "slug": "hurmax", "image": "/projeler/ref-hurmax.png", "liveUrl": "https://www.hurmax.com/" },
-  { "id": 47, "title": "Ambiance Style", "category": "Kurumsal Web", "slug": "ambiance", "image": "/projeler/ref-ambianve.png", "liveUrl": "https://www.ambiancestyle.com/" },
-  { "id": 48, "title": "Eyma Power", "category": "Endüstriyel", "slug": "eyma", "image": "/projeler/ref-eyma.png", "liveUrl": "https://www.eymapower.com/" },
-  { "id": 49, "title": "Baba G Polonya", "category": "E-Ticaret", "slug": "babag", "image": "/projeler/ref-babag.png", "liveUrl": "#" },
-  { "id": 50, "title": "ArtTechnology", "category": "Kurumsal Web", "slug": "artechnology", "image": "/projeler/ref-artechnology.png", "liveUrl": "#" },
-  { "id": 51, "title": "A-R Glass", "category": "Kurumsal Web", "slug": "arglass", "image": "/projeler/ref-arglass.png", "liveUrl": "https://www.a-rglass.com/" },
-  { "id": 52, "title": "Bitaş Teknik", "category": "Endüstriyel", "slug": "bitas", "image": "/projeler/ref-bitas.png", "liveUrl": "https://www.bitastech.com/" },
   {
-  "id": 53,
-  "title": "EPCON Çevre Sağlığı",
-  "category": "Kurumsal Web",
-  "slug": "epcon",
-  "image": "/projeler/ref-epcon.webp",
-  "liveUrl": "https://epcon.com.tr/",
-  "description": "WordPress altyapısından kurtarıp Next.js mimarisiyle yeniden inşa ettiğimiz, SEO ve GEO odaklı yüksek performanslı kurumsal web platformu.",
-  "content": "<p><strong>📌 Projeye Genel Bakış</strong></p><p>Türkiye'nin çevre sağlığı sektöründeki köklü markalarından EPCON, yıllar içinde büyüyen hizmet ağına rağmen dijital tarafta aynı hızda gelişememişti. WordPress altyapısı üzerinde çalışan eski web sitesi, markanın kurumsal gücünü yansıtmıyor, kullanıcıların ihtiyaç duyduğu hizmetlere hızlı ulaşmasını sağlayamıyor ve modern performans beklentilerini karşılayamıyordu.</p><hr class=\"my-8 border-slate-700\" /><h3>🚀 WordPress'ten Modern Next.js Mimarisi'ne Geçiş</h3><p>Projeye klasik bir tasarım yenilemesi olarak değil, tam kapsamlı bir dijital dönüşüm olarak yaklaştık. WordPress altyapısını tamamen geride bırakarak projeyi <strong>Next.js</strong> tabanlı modern bir mimari üzerine yeniden inşa ettik. Böylece çok daha hızlı, güvenli ve ölçeklenebilir bir altyapı oluşturduk.</p><h3>🧭 Bilgi Mimarisi ve Kullanıcı Deneyimi</h3><p>Site içerisindeki hizmet yapısı baştan sona yeniden planlandı. Ev ilaçlama, villa, apartman, fümigasyon, endüstriyel tesisler ve kurumsal çözümler ziyaretçilerin birkaç tıklamayla ulaşabileceği şekilde yeniden kurgulandı. Modern tipografi, güçlü CTA alanları ve mobil öncelikli tasarım sayesinde kullanıcı deneyimi tamamen yenilendi.</p><h3>🔍 SEO ve GEO Uyumlu İçerik Altyapısı</h3><p>Her hizmet sayfası yalnızca arama motorları için değil, ChatGPT, Gemini ve diğer üretken yapay zekâ sistemlerinin içeriği daha doğru yorumlayabileceği şekilde yeniden yapılandırıldı. FAQ blokları, semantik başlık yapısı, dahili bağlantılar ve zengin içerik modeliyle uzun vadeli organik görünürlük hedeflendi.</p><h3>🌍 Headless Çoklu Dil Deneyimi</h3><p>Standart çeviri eklentilerinin oluşturduğu performans kayıpları yerine, kullanıcı deneyimini bozmayan modern ve hafif bir çoklu dil altyapısı geliştirildi. Böylece uluslararası ziyaretçiler için kesintisiz bir deneyim sağlandı.</p><hr class=\"my-8 border-slate-700\" /><h3>📊 Dijital Dönüşümün Sonucu</h3><ul><li><strong>Modern Kurumsal Kimlik:</strong> Marka algısını güçlendiren yeni nesil kullanıcı deneyimi oluşturuldu.</li><li><strong>Yüksek Performans:</strong> WordPress'in eklenti bağımlı yapısı yerine Next.js ile çok daha hızlı sayfa geçişleri sağlandı.</li><li><strong>SEO & GEO Hazır:</strong> Arama motorları ve üretken yapay zekâ platformları için optimize edilmiş içerik mimarisi kuruldu.</li><li><strong>Ölçeklenebilir Altyapı:</strong> Yeni hizmetler, içerikler ve dijital çözümler performans kaybı yaşamadan kolayca genişletilebilir hale getirildi.</li><li><strong>Geleceğe Hazır Teknoloji:</strong> Yapay zekâ destekli servislerin ve yeni dijital çözümlerin entegre edilebileceği modern bir mühendislik altyapısı oluşturuldu.</li></ul>"
-}
+    "id": 13,
+    "title": "ZMA Yapı",
+    "category": "İnşaat & Mimarlık",
+    "slug": "zma",
+    "image": "/projeler/ref-zma.png",
+    "liveUrl": "https://www.zmayapi.com/",
+    "client": "ZMA Yapı Mimarlık",
+    "completionDate": "2023",
+    "technologies": [
+      "WordPress"
+    ],
+    "languages": [
+      "Türkçe"
+    ],
+    "industry": "İnşaat ve mimarlık",
+    "description": "Yapı ve mimarlık hizmetleri sunan firma için kurumsal web tasarım projesi.",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Ağlasun Belediyesi",
+    "category": "Özel Yazılım",
+    "slug": "aglasun",
+    "image": "/projeler/ref-aglasun.png",
+    "liveUrl": "https://www.aglasun.bel.tr/",
+    "client": "Ağlasun Belediyesi",
+    "completionDate": "2020",
+    "technologies": [
+      "WordPress"
+    ],
+    "languages": [
+      "Türkçe"
+    ],
+    "industry": "Kamu",
+    "description": "Ağlasun Belediyesi için geliştirilen kurumsal web sitesi.",
+    "services": [
+      "Özel Yazılım"
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Exact Türkiye",
+    "category": "E-Ticaret",
+    "slug": "exact",
+    "image": "/projeler/ref-exact.png",
+    "liveUrl": "https://www.exactturkiye.com/",
+    "client": "ZMA Yapı Mimarlık",
+    "completionDate": "2020",
+    "technologies": [
+      "WordPress",
+      "WooCommerce"
+    ],
+    "languages": [
+      "Türkçe"
+    ],
+    "industry": "Endüstriyel ürünler",
+    "description": "İthal endüstriyel ürünlerin tanıtım ve satışına yönelik e-ticaret sitesi.",
+    "services": [
+      "E-Ticaret"
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Progecad",
+    "category": "Özel Yazılım",
+    "slug": "progecad",
+    "image": "/projeler/ref-progecad.png",
+    "liveUrl": "https://www.progecadturkiye.com/",
+    "client": "BTB Teknoloji",
+    "completionDate": "2021",
+    "technologies": [
+      "WordPress",
+      "WooCommerce"
+    ],
+    "languages": [
+      "Türkçe"
+    ],
+    "industry": "Yazılım ve teknoloji",
+    "features": [
+      "CAD yazılımı tanıtım ve satış altyapısı"
+    ],
+    "description": "CAD yazılımının Türkiye pazarına yönelik tanıtım ve satış platformu.",
+    "services": [
+      "Özel Yazılım",
+      "E-Ticaret"
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Genalyse",
+    "category": "Kurumsal Web",
+    "slug": "genalyse",
+    "image": "/projeler/ref-genalyse.png",
+    "liveUrl": "https://www.genalyse.com/",
+    "client": "Dr. Altan Kara",
+    "completionDate": "2025",
+    "technologies": [
+      "WordPress"
+    ],
+    "languages": [
+      "İngilizce"
+    ],
+    "industry": "Biyoteknoloji",
+    "description": "Genomik analiz alanındaki çalışmaları tanıtan İngilizce web sitesi.",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 18,
+    "title": "Lemotti",
+    "category": "E-Ticaret",
+    "slug": "lemotti",
+    "image": "/projeler/ref-lemotti.png",
+    "liveUrl": "https://www.lemotti.com/",
+    "client": "Lemotti Home",
+    "completionDate": "2024",
+    "technologies": [
+      "WordPress",
+      "WooCommerce"
+    ],
+    "languages": [
+      "Türkçe"
+    ],
+    "industry": "Mobilya ve dekorasyon",
+    "description": "Deri koltuk üreticisinin ürünlerini online satışa sunan e-ticaret sitesi.",
+    "services": [
+      "E-Ticaret"
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Sertkaya Metal",
+    "category": "Endüstriyel",
+    "slug": "atasehir-hurda",
+    "image": "/projeler/ref-atasehir-hurda.png",
+    "liveUrl": "https://www.atasehirhurda.com/",
+    "client": "Sertkaya Metal Hurda Geri Dönüşüm",
+    "completionDate": "2025",
+    "technologies": [
+      "WordPress"
+    ],
+    "languages": [
+      "Türkçe"
+    ],
+    "industry": "Geri dönüşüm",
+    "description": "Metal hurda ve geri dönüşüm hizmetlerini tanıtan kurumsal web sitesi.",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Pediatrik Onkoloji",
+    "category": "Özel Yazılım",
+    "slug": "pedonko",
+    "image": "/projeler/ref-pedonko.png",
+    "liveUrl": "https://www.pediatrikonkolojihemsireligi.org/",
+    "client": "Koç Üniversitesi",
+    "completionDate": "2025",
+    "technologies": [
+      "WordPress"
+    ],
+    "languages": [
+      "Çok dilli (otomatik çeviri)"
+    ],
+    "industry": "Sağlık ve eğitim",
+    "features": [
+      "Online eğitim modülü",
+      "Sertifika programı"
+    ],
+    "description": "Pediatrik onkoloji hemşireliği eğitimine yönelik online eğitim ve sertifika platformu.",
+    "services": [
+      "Özel Yazılım"
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Dailyboat",
+    "category": "Özel Yazılım",
+    "slug": "dailyboat",
+    "image": "/projeler/ref-dailyboat.png",
+    "liveUrl": "https://www.dailyboattrip.club/",
+    "client": "Daily Boat Trip Club",
+    "completionDate": "2023",
+    "technologies": [
+      "WordPress",
+      "WooCommerce"
+    ],
+    "languages": [
+      "İngilizce"
+    ],
+    "industry": "Turizm",
+    "description": "Tekne ve yat turlarının tanıtımı için geliştirilen web platformu.",
+    "services": [
+      "Özel Yazılım"
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Elika Danışmanlık",
+    "category": "Kurumsal Web",
+    "slug": "elika",
+    "image": "/projeler/ref-elika.png",
+    "liveUrl": "https://www.elikapsikoloji.com/",
+    "client": "Elika Psikoloji",
+    "completionDate": "2022",
+    "technologies": [
+      "PHP",
+      "MySQL"
+    ],
+    "languages": [
+      "Türkçe",
+      "İngilizce"
+    ],
+    "industry": "Sağlık",
+    "features": [
+      "Özel yönetim paneli"
+    ],
+    "description": "Psikoloji kliniği için özel yönetim panelli, iki dilde web sitesi.",
+    "services": [
+      "Kurumsal Web",
+      "Özel Yazılım"
+    ]
+  },
+  {
+    "id": 23,
+    "title": "Karadağ Plastik",
+    "category": "Endüstriyel",
+    "slug": "karadag",
+    "image": "/projeler/ref-karadag.png",
+    "liveUrl": "https://www.karadagplasmak.com/",
+    "client": "Karadağ Plasmak Plastik Makina San. ve Tic. Ltd. Şti.",
+    "completionDate": "2019",
+    "technologies": [
+      "WordPress",
+      "WooCommerce"
+    ],
+    "languages": [
+      "Türkçe",
+      "İngilizce"
+    ],
+    "industry": "Sanayi ve üretim",
+    "description": "Plastik enjeksiyon makinelerinin tanıtımı için geliştirilen kurumsal web sitesi.",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 24,
+    "title": "ByEvrenMusti",
+    "category": "E-Ticaret",
+    "slug": "byevrenmusti",
+    "image": "/projeler/ref-byevrenmusti.png",
+    "liveUrl": "https://www.byevrenmusti.com/",
+    "client": "Evren Musti",
+    "completionDate": "2024",
+    "technologies": [
+      "WordPress",
+      "WooCommerce"
+    ],
+    "languages": [
+      "Çok dilli (otomatik çeviri)"
+    ],
+    "industry": "Takı ve aksesuar",
+    "description": "Takı ürünlerinin online satışına yönelik e-ticaret sitesi.",
+    "services": [
+      "E-Ticaret"
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Polight",
+    "category": "Kurumsal Web",
+    "slug": "polight",
+    "image": "/projeler/ref-polight.png",
+    "liveUrl": "https://www.polight.com.tr/",
+    "client": "Özlem Aydınlatma",
+    "completionDate": "2024",
+    "technologies": [
+      "WordPress",
+      "WooCommerce"
+    ],
+    "languages": [
+      "Türkçe",
+      "İngilizce"
+    ],
+    "industry": "Aydınlatma",
+    "description": "Aydınlatma ve endüstriyel ürünlerin tanıtımı için geliştirilen kurumsal web sitesi.",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 26,
+    "title": "Daima Lift",
+    "category": "Endüstriyel",
+    "slug": "daima",
+    "image": "/projeler/ref-daima.png",
+    "liveUrl": "https://www.daima.at/"
+  },
+  {
+    "id": 27,
+    "title": "Babyco",
+    "category": "E-Ticaret",
+    "slug": "baby",
+    "image": "/projeler/ref-baby.png",
+    "liveUrl": "https://bbbaby.co.il/",
+    "client": "Baby Car",
+    "completionDate": "2024",
+    "technologies": [
+      "WordPress",
+      "WooCommerce"
+    ],
+    "industry": "Bebek ürünleri",
+    "description": "Bebek ürünlerinin online satışına yönelik İbranice e-ticaret sitesi.",
+    "services": [
+      "E-Ticaret"
+    ]
+  },
+  {
+    "id": 28,
+    "title": "Render Atölyesi",
+    "category": "İnşaat & Mimarlık",
+    "slug": "render",
+    "image": "/projeler/ref-render.png",
+    "liveUrl": "https://www.renderatolyesi.com/",
+    "client": "Render Atölyesi Mimarlık San. Tic. Ltd. Şti.",
+    "completionDate": "2019",
+    "technologies": [
+      "WordPress",
+      "WooCommerce"
+    ],
+    "languages": [
+      "Türkçe"
+    ],
+    "industry": "İnşaat ve mimarlık",
+    "description": "Mimari görselleştirme ve tasarım çalışmalarını sunan web sitesi.",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 29,
+    "title": "Lima İç Giyim",
+    "category": "E-Ticaret",
+    "slug": "lima",
+    "image": "/projeler/ref-limalingerie.png",
+    "liveUrl": "https://www.limalingerie.com/",
+    "client": "LİMA İÇ GİYİM SANAYİ VE TİCARET A.Ş",
+    "completionDate": "2021",
+    "technologies": [
+      "WordPress",
+      "WooCommerce"
+    ],
+    "languages": [
+      "Türkçe",
+      "İngilizce",
+      "Almanca"
+    ],
+    "industry": "Tekstil",
+    "description": "İç giyim, mayo ve giyim ürünlerinin sunulduğu çok dilli web platformu.",
+    "services": [
+      "E-Ticaret"
+    ]
+  },
+  {
+    "id": 30,
+    "title": "BCS Hidrojen",
+    "category": "Endüstriyel",
+    "slug": "bcs",
+    "image": "/projeler/ref-bcs.png",
+    "liveUrl": "https://bcshydrogen.com/"
+  },
+  {
+    "id": 31,
+    "title": "İquanta Danışmanlık",
+    "category": "Kurumsal Web",
+    "slug": "iquanta",
+    "image": "/projeler/ref-iquanta.png",
+    "liveUrl": "https://www.iquanta.co.uk/",
+    "client": "I-Quanta Consultancy",
+    "completionDate": "2024",
+    "technologies": [
+      "WordPress"
+    ],
+    "languages": [
+      "İngilizce"
+    ],
+    "industry": "Finans",
+    "description": "İngiltere merkezli finans danışmanlığı şirketi için İngilizce web sitesi.",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 32,
+    "title": "Duygu Şahbudak",
+    "category": "Kurumsal Web",
+    "slug": "duygu",
+    "image": "/projeler/ref-duygu.png",
+    "liveUrl": "https://www.duygusahbudak.com/",
+    "client": "Duygu Şahbudak Menajerlik Ajansı",
+    "completionDate": "2023",
+    "technologies": [
+      "WordPress"
+    ],
+    "languages": [
+      "Türkçe"
+    ],
+    "industry": "Menajerlik",
+    "description": "Menajerlik ajansının hizmetlerini tanıtan kurumsal web sitesi.",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 33,
+    "title": "Ne Kolay",
+    "category": "Kurumsal Web",
+    "slug": "nekolay",
+    "image": "/projeler/ref-nekolay.png",
+    "liveUrl": "https://www.nekolayfilo.com/",
+    "client": "NeKolay Araç Kiralama",
+    "completionDate": "2021",
+    "technologies": [
+      "WordPress"
+    ],
+    "languages": [
+      "Türkçe"
+    ],
+    "industry": "Araç kiralama",
+    "features": [
+      "Araç kiralama modülü",
+      "Online rezervasyon",
+      "Online ödeme",
+      "Filtreleme sistemi"
+    ],
+    "description": "Araç kiralama, online rezervasyon ve ödeme altyapılı web platformu.",
+    "services": [
+      "Kurumsal Web",
+      "Özel Yazılım"
+    ]
+  },
+  {
+    "id": 34,
+    "title": "Galaxy Couture",
+    "category": "E-Ticaret",
+    "slug": "galaxy",
+    "image": "/projeler/ref-galaxy.png",
+    "liveUrl": "https://www.galaxycouture.fr/",
+    "client": "Galaxy Couture Company",
+    "completionDate": "2022",
+    "technologies": [
+      "WordPress",
+      "WooCommerce"
+    ],
+    "languages": [
+      "Fransızca"
+    ],
+    "industry": "Moda",
+    "features": [
+      "Online satış",
+      "Online rezervasyon"
+    ],
+    "description": "Gelinlik ve butik terzilik hizmetleri için online satış ve rezervasyon sitesi.",
+    "services": [
+      "E-Ticaret"
+    ]
+  },
+  {
+    "id": 35,
+    "title": "Bulut Makina",
+    "category": "Endüstriyel",
+    "slug": "bulut",
+    "image": "/projeler/ref-bulut.png",
+    "liveUrl": "https://www.bulutmakine.net/",
+    "client": "Bulut Makina Mühendislik",
+    "completionDate": "2022",
+    "technologies": [
+      "WordPress",
+      "WooCommerce"
+    ],
+    "languages": [
+      "Türkçe"
+    ],
+    "industry": "Sanayi ve üretim",
+    "description": "Makine üretimi ve satışına yönelik kurumsal ürün platformu.",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 36,
+    "title": "Cepoğlu İnşaat",
+    "category": "İnşaat & Mimarlık",
+    "slug": "cepoglu",
+    "image": "/projeler/ref-cepoglu.png",
+    "liveUrl": "https://www.cepoglu.com.tr/",
+    "client": "Çepoğlu İnşaat",
+    "completionDate": "2021",
+    "technologies": [
+      "WordPress"
+    ],
+    "languages": [
+      "Türkçe"
+    ],
+    "industry": "İnşaat ve mimarlık",
+    "description": "İnşaat şirketinin hizmetlerini ve projelerini tanıtan kurumsal web sitesi.",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 37,
+    "title": "Cafe Koltuk",
+    "category": "Kurumsal Web",
+    "slug": "cafekoltuk",
+    "image": "/projeler/ref-cafekoltuk.png",
+    "liveUrl": "https://www.cafekoltuk.com/",
+    "client": "Cafe Sedir Berjer",
+    "completionDate": "2021",
+    "technologies": [
+      "WordPress"
+    ],
+    "languages": [
+      "Türkçe"
+    ],
+    "industry": "Mobilya ve dekorasyon",
+    "description": "Cafe ve restoran mobilyalarının sunulduğu kurumsal web sitesi.",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 38,
+    "title": "DietBox TR",
+    "category": "E-Ticaret",
+    "slug": "dietbox",
+    "image": "/projeler/ref-dietbox.png",
+    "liveUrl": "https://www.dietboxtr.com/",
+    "client": "DietBox TR",
+    "industry": "Gıda ve yemek hizmetleri",
+    "services": [
+      "E-Ticaret",
+      "Özel Yazılım",
+      "Entegrasyon ve Otomasyon"
+    ],
+    "firstLaunchYear": "2021",
+    "completionDate": "2026-12",
+    "featured": true,
+    "featuredOrder": 2,
+    "imagePending": true,
+    "description": "Adrese teslim yemek paketleri için geliştirilen özel e-ticaret ve operasyon yönetim platformu.",
+    "shortDescription": "Dinamik paket fiyatlandırması, teslimat planlaması, müşteri paneli ve operasyon yönetimini bir araya getiren özel yazılım platformu.",
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "PayTR"
+    ],
+    "features": [
+      "Dinamik paket ve teslimat fiyatlandırması",
+      "Paket başlangıç ve teslimat takvimi",
+      "Müşteri paneli ve sipariş takibi",
+      "Sevkiyat listeleri ve operasyon yönetimi",
+      "Online ödeme altyapısı"
+    ],
+    "content": "<h3>Projenin gelişimi</h3><p>2021 yılında WordPress ve WooCommerce altyapısıyla hayata geçirilen DietBox TR projesi, 2026 yılında işletmenin büyüyen ihtiyaçlarına yönelik özel yazılımla yeniden geliştirildi.</p><h3>Akıllı paket ve fiyatlandırma sistemi</h3><p>Müşterinin seçtiği yemek paketi, gün sayısı ve teslimat bölgesi üzerinden fiyatlandırmayı yöneten yapı geliştirildi. Teslimat bölgelerine özel lojistik ücretleri ve teslimat planları tek bir sipariş akışında birleştirildi.</p><h3>Operasyon ve teslimat yönetimi</h3><p>Paket takvimleri, özel menüler, sipariş değişiklikleri ve sevkiyat listelerinin yönetimi için işletmeye özel iş akışları oluşturuldu. Operasyon ekibinin sipariş ve teslimat bilgilerini düzenli biçimde takip edebilmesi sağlandı.</p><h3>Müşteri deneyimi ve ödeme altyapısı</h3><p>Müşterilerin siparişlerini görüntüleyebildiği bir hesap alanı ve PayTR ödeme entegrasyonu geliştirildi. Mobil öncelikli arayüz, paket seçiminden ödeme adımına kadar tutarlı bir kullanıcı deneyimi sunacak şekilde kurgulandı.</p>"
+  },
+  {
+    "id": 39,
+    "title": "Asya Duş",
+    "category": "Kurumsal Web",
+    "slug": "asyadus",
+    "image": "/projeler/ref-asyadus.png",
+    "liveUrl": "#"
+  },
+  {
+    "id": 40,
+    "title": "Bağdat Antika",
+    "category": "Kurumsal Web",
+    "slug": "bagdat",
+    "image": "/projeler/ref-bagdat.png",
+    "liveUrl": "https://www.bagdatantika.com/"
+  },
+  {
+    "id": 41,
+    "title": "Ar Teknoloji",
+    "category": "Kurumsal Web",
+    "slug": "arteknoloji",
+    "image": "/projeler/ref-arteknoloji.png",
+    "liveUrl": "https://www.artechnologic.com/",
+    "client": "AR Technology Bilişim Sanayi Ticaret Limited Şirketi",
+    "completionDate": "2024",
+    "technologies": [
+      "WordPress",
+      "WooCommerce"
+    ],
+    "languages": [
+      "Çok dilli (otomatik çeviri)"
+    ],
+    "industry": "Teknoloji",
+    "description": "Teknoloji ve mühendislik ürünlerinin tanıtımına yönelik çok dilli web sitesi.",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 42,
+    "title": "Server Turizm",
+    "category": "Kurumsal Web",
+    "slug": "server",
+    "image": "/projeler/ref-server.png",
+    "liveUrl": "https://www.serverturizm.com.tr/"
+  },
+  {
+    "id": 43,
+    "title": "En Yakın Hurdacı",
+    "category": "Endüstriyel",
+    "slug": "enyakin",
+    "image": "/projeler/ref-enyakin.png",
+    "liveUrl": "https://www.enyakinhurdacim.com/",
+    "client": "En Yakın Hurdacı",
+    "completionDate": "2026",
+    "technologies": [
+      "Next.js",
+      "Vercel",
+      "Supabase"
+    ],
+    "languages": [
+      "Türkçe"
+    ],
+    "industry": "Geri dönüşüm",
+    "features": [
+      "Özel yönetim paneli"
+    ],
+    "description": "Geri dönüşüm hizmetleri için özel yönetim panelli web sitesi.",
+    "services": [
+      "Kurumsal Web",
+      "Özel Yazılım"
+    ]
+  },
+  {
+    "id": 44,
+    "title": "Com İlaç",
+    "category": "Kurumsal Web",
+    "slug": "comilac",
+    "image": "/projeler/ref-comilac.png",
+    "liveUrl": "https://comilac.com.tr/"
+  },
+  {
+    "id": 45,
+    "title": "Yakın Hurdacı",
+    "category": "Endüstriyel",
+    "slug": "yakin",
+    "image": "/projeler/ref-yakin.png",
+    "liveUrl": "https://www.yakinhurdaci.com.tr/"
+  },
+  {
+    "id": 46,
+    "title": "Hurmax",
+    "category": "Endüstriyel",
+    "slug": "hurmax",
+    "image": "/projeler/ref-hurmax.png",
+    "liveUrl": "https://www.hurmax.com/"
+  },
+  {
+    "id": 47,
+    "title": "Ambiance Style",
+    "category": "Kurumsal Web",
+    "slug": "ambiance",
+    "image": "/projeler/ref-ambianve.png",
+    "liveUrl": "https://www.ambiancestyle.com/",
+    "client": "Ambiance Style Company",
+    "completionDate": "2020",
+    "technologies": [
+      "WordPress",
+      "WooCommerce"
+    ],
+    "languages": [
+      "İngilizce"
+    ],
+    "industry": "Yapı malzemeleri",
+    "description": "Kapı, pencere ve yapı malzemelerinin sunulduğu İngilizce web platformu.",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 48,
+    "title": "Eyma Power",
+    "category": "Endüstriyel",
+    "slug": "eyma",
+    "image": "/projeler/ref-eyma.png",
+    "liveUrl": "https://www.eymapower.com/",
+    "client": "EYMA POWER ELEKTRİK SANAYİ TİCARET ANONİM ŞİRKETİ",
+    "completionDate": "2024",
+    "technologies": [
+      "WordPress",
+      "WooCommerce"
+    ],
+    "languages": [
+      "Türkçe"
+    ],
+    "industry": "Elektrik ve mühendislik",
+    "description": "Elektrik mühendisliği ve test ürünlerinin tanıtımına yönelik kurumsal web sitesi.",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 49,
+    "title": "Baba G Polonya",
+    "category": "E-Ticaret",
+    "slug": "babag",
+    "image": "/projeler/ref-babag.png",
+    "liveUrl": "#"
+  },
+  {
+    "id": 50,
+    "title": "ArtTechnology",
+    "category": "Kurumsal Web",
+    "slug": "artechnology",
+    "image": "/projeler/ref-artechnology.png",
+    "liveUrl": "#"
+  },
+  {
+    "id": 51,
+    "title": "A-R Glass",
+    "category": "Kurumsal Web",
+    "slug": "arglass",
+    "image": "/projeler/ref-arglass.png",
+    "liveUrl": "https://www.a-rglass.com/"
+  },
+  {
+    "id": 52,
+    "title": "Bitaş Teknik",
+    "category": "Endüstriyel",
+    "slug": "bitas",
+    "image": "/projeler/ref-bitas.png",
+    "liveUrl": "https://www.bitastech.com/",
+    "client": "BİTAŞ Teknik Yapı",
+    "completionDate": "2024",
+    "technologies": [
+      "WordPress",
+      "WooCommerce"
+    ],
+    "languages": [
+      "Çok dilli (otomatik çeviri)"
+    ],
+    "industry": "Yapı malzemeleri",
+    "description": "İthal döşeme ürünlerinin sunulduğu çok dilli kurumsal web sitesi.",
+    "services": [
+      "Kurumsal Web"
+    ]
+  },
+  {
+    "id": 53,
+    "title": "EPCON Çevre Sağlığı",
+    "category": "Kurumsal Web",
+    "slug": "epcon",
+    "image": "/projeler/ref-epcon.webp",
+    "liveUrl": "https://epcon.com.tr/",
+    "description": "WordPress altyapısından kurtarıp Next.js mimarisiyle yeniden inşa ettiğimiz, SEO ve GEO odaklı yüksek performanslı kurumsal web platformu.",
+    "content": "<p><strong>📌 Projeye Genel Bakış</strong></p><p>Türkiye'nin çevre sağlığı sektöründeki köklü markalarından EPCON, yıllar içinde büyüyen hizmet ağına rağmen dijital tarafta aynı hızda gelişememişti. WordPress altyapısı üzerinde çalışan eski web sitesi, markanın kurumsal gücünü yansıtmıyor, kullanıcıların ihtiyaç duyduğu hizmetlere hızlı ulaşmasını sağlayamıyor ve modern performans beklentilerini karşılayamıyordu.</p><hr class=\"my-8 border-slate-700\" /><h3>🚀 WordPress'ten Modern Next.js Mimarisi'ne Geçiş</h3><p>Projeye klasik bir tasarım yenilemesi olarak değil, tam kapsamlı bir dijital dönüşüm olarak yaklaştık. WordPress altyapısını tamamen geride bırakarak projeyi <strong>Next.js</strong> tabanlı modern bir mimari üzerine yeniden inşa ettik. Böylece çok daha hızlı, güvenli ve ölçeklenebilir bir altyapı oluşturduk.</p><h3>🧭 Bilgi Mimarisi ve Kullanıcı Deneyimi</h3><p>Site içerisindeki hizmet yapısı baştan sona yeniden planlandı. Ev ilaçlama, villa, apartman, fümigasyon, endüstriyel tesisler ve kurumsal çözümler ziyaretçilerin birkaç tıklamayla ulaşabileceği şekilde yeniden kurgulandı. Modern tipografi, güçlü CTA alanları ve mobil öncelikli tasarım sayesinde kullanıcı deneyimi tamamen yenilendi.</p><h3>🔍 SEO ve GEO Uyumlu İçerik Altyapısı</h3><p>Her hizmet sayfası yalnızca arama motorları için değil, ChatGPT, Gemini ve diğer üretken yapay zekâ sistemlerinin içeriği daha doğru yorumlayabileceği şekilde yeniden yapılandırıldı. FAQ blokları, semantik başlık yapısı, dahili bağlantılar ve zengin içerik modeliyle uzun vadeli organik görünürlük hedeflendi.</p><h3>🌍 Headless Çoklu Dil Deneyimi</h3><p>Standart çeviri eklentilerinin oluşturduğu performans kayıpları yerine, kullanıcı deneyimini bozmayan modern ve hafif bir çoklu dil altyapısı geliştirildi. Böylece uluslararası ziyaretçiler için kesintisiz bir deneyim sağlandı.</p><hr class=\"my-8 border-slate-700\" /><h3>📊 Dijital Dönüşümün Sonucu</h3><ul><li><strong>Modern Kurumsal Kimlik:</strong> Marka algısını güçlendiren yeni nesil kullanıcı deneyimi oluşturuldu.</li><li><strong>Yüksek Performans:</strong> WordPress'in eklenti bağımlı yapısı yerine Next.js ile çok daha hızlı sayfa geçişleri sağlandı.</li><li><strong>SEO & GEO Hazır:</strong> Arama motorları ve üretken yapay zekâ platformları için optimize edilmiş içerik mimarisi kuruldu.</li><li><strong>Ölçeklenebilir Altyapı:</strong> Yeni hizmetler, içerikler ve dijital çözümler performans kaybı yaşamadan kolayca genişletilebilir hale getirildi.</li><li><strong>Geleceğe Hazır Teknoloji:</strong> Yapay zekâ destekli servislerin ve yeni dijital çözümlerin entegre edilebileceği modern bir mühendislik altyapısı oluşturuldu.</li></ul>",
+    "client": "EPCON Çevre Sağlığı Sistemleri San. ve Tic. Ltd. Şti.",
+    "completionDate": "2026",
+    "technologies": [
+      "Next.js",
+      "Vercel",
+      "Sanity"
+    ],
+    "languages": [
+      "Çok dilli (otomatik çeviri)"
+    ],
+    "industry": "Çevre sağlığı",
+    "services": [
+      "Kurumsal Web"
+    ]
+  }
 ]

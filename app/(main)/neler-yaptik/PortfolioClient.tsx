@@ -1,164 +1,199 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useMemo, useState } from "react";
+import ProjectImage from "@/components/ProjectImage";
 import Link from "next/link";
-import Image from "next/image";
-import projects from "@/data/projects.json"; 
+import type { Project } from "@/sanity/lib/projects";
+const categories = ["Tümü", "Kurumsal Web", "E-Ticaret", "Özel Yazılım", "Endüstriyel", "İnşaat & Mimarlık"];
 
-export default function PortfolioClient() {
-  const brandColor = "#933c81";
+// Geçici vitrin seçimi. Proje kayıtları ve slug'lar değişmez.
 
-  const [filter, setFilter] = useState("Tümü");
-  const [visibleCount, setVisibleCount] = useState(6);
-  const [autoLoadCount, setAutoLoadCount] = useState(0); // Otomatik yüklemeyi sınırlandırmak için
-  const loaderRef = useRef(null); // Sayfa sonu sensörü
+const initialCount = 12;
+const categoryOf = (project: Project) =>
+  project.category === "Özel Web Yazılım" ? "Özel Yazılım" : project.category;
 
-  const categories = ["Tümü", "Kurumsal Web", "E-Ticaret", "Endüstriyel", "İnşaat & Mimarlık", "Özel Yazılım"];
+const normalize = (value: string) =>
+  value.toLocaleLowerCase("tr-TR")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/ı/g, "i")
+    .trim();
 
-  // Seçili kategoriye göre filtreleme mantığı
-  const filteredProjects = filter === "Tümü" 
-    ? projects 
-    : projects.filter((project: any) => project.category === filter);
+function matchesCategory(project: Project, category: string) {
+  return category === "Tümü" || categoryOf(project) === category ||
+    (project.services ?? []).includes(category) || project.industry === category;
+}
 
-  // Ekranda kaç adet gösterileceğinin sınırı
-  const displayedProjects = filteredProjects.slice(0, visibleCount);
-  const hasMore = visibleCount < filteredProjects.length;
-
-  // Filtre değişince her şeyi sıfırla
-  const handleCategoryChange = (category: string) => {
-    setFilter(category);
-    setVisibleCount(6); 
-    setAutoLoadCount(0); // Yeni kategoride otomatik yükleme hakkını sıfırla
-  };
-
-  // Sonsuz Kaydırma Sensörü (Intersection Observer)
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        // Sensör ekranda göründüyse, daha fazla proje varsa ve otomatik yükleme limiti (2) dolmadıysa
-        if (entries[0].isIntersecting && hasMore && autoLoadCount < 2) {
-          setVisibleCount((prev) => prev + 6);
-          setAutoLoadCount((prev) => prev + 1);
-        }
-      },
-      { threshold: 0.1 } // Sensörün %10'u ekrana girdiğinde tetikle
-    );
-
-    if (loaderRef.current) {
-      observer.observe(loaderRef.current);
-    }
-
-    return () => {
-      if (loaderRef.current) observer.unobserve(loaderRef.current);
-    };
-  }, [hasMore, autoLoadCount]);
-
-  // Manuel Buton Tıklaması
-  const handleLoadMoreManual = () => {
-    setVisibleCount((prev) => prev + 6);
-  };
-
+function ProjectCard({ project }: { project: Project }) {
   return (
-    <div className="bg-white min-h-screen">
-      
-      {/* Üst Başlık (Hero) Alanı */}
-      <div className="relative isolate bg-slate-50 py-20 sm:py-28 border-b border-slate-200">
-        <div className="absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80 pointer-events-none">
-          <div className="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-[#933c81] to-[#e890d6] opacity-10 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"></div>
+    <Link
+      href={`/referanslar/${project.slug}`}
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-[#933c81]/50 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#933c81]"
+    >
+      <div className="relative aspect-[3/2] overflow-hidden bg-slate-100">
+        <ProjectImage
+          src={project.image}
+          pending={project.imagePending}
+          alt={project.title}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1440px) 33vw, 430px"
+          className="object-cover transition duration-500 group-hover:scale-[1.035] motion-reduce:transform-none"
+        />
+      </div>
+      <div className="flex flex-1 flex-col justify-between gap-4 p-5 sm:p-6">
+        <div>
+          <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-slate-500">
+            <span className="text-[#933c81]">{categoryOf(project)}</span>
+            {project.completionDate && <span>{project.completionDate.slice(0, 4)}</span>}
+          </div>
+          <h3 className="text-lg font-semibold tracking-tight text-slate-950 sm:text-xl">{project.title}</h3>
         </div>
-        
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 text-center">
-          <p className="text-[14px] font-semibold uppercase tracking-widest text-[#933c81] mb-4">
-            PORTFOLYO
-          </p>
-          <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl mb-6">
-            Web Tasarım ve Yazılım <br className="hidden md:block" />
-            <span style={{ color: brandColor }}>Referanslarımız</span>
-          </h1>
-          <p className="max-w-2xl mx-auto text-[17px] leading-8 text-slate-600 font-light">
-            Farklı sektörlerden markalar için Next.js ve modern web teknolojileriyle ürettiğimiz, performansı ve tasarımıyla öne çıkan bazı projelerimizi inceleyin.
-          </p>
+        <div className="flex items-center justify-between border-t border-slate-100 pt-4 text-sm font-medium text-slate-600">
+          <span>Projeyi incele</span>
+          <span aria-hidden="true" className="text-lg leading-none text-[#933c81] transition group-hover:translate-x-1">↗</span>
         </div>
       </div>
+    </Link>
+  );
+}
 
-      {/* Projeler ve Filtreleme Alanı */}
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-16 lg:py-24">
-        
-        {/* Filtre Menüsü */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-16">
-          {categories.map((category) => (
-            <button
-              key={category}
-              onClick={() => handleCategoryChange(category)}
-              className={`px-6 py-2.5 rounded-full text-[14px] font-medium transition-all duration-300 ${
-                filter === category 
-                  ? "bg-[#933c81] text-white shadow-md" 
-                  : "bg-white text-slate-600 border border-slate-200 hover:border-[#933c81] hover:text-[#933c81]"
-              }`}
-            >
-              {category}
-            </button>
-          ))}
-        </div>
+function FeaturedProject({ project, primary = false }: { project: Project; primary?: boolean }) {
+  const description = project.shortDescription || project.description;
+  return (
+    <Link href={`/referanslar/${project.slug}`}
+      className={`group relative isolate flex min-h-0 flex-col overflow-hidden rounded-3xl border border-slate-200 transition hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#933c81] ${primary ? "bg-[#201826] text-white lg:row-span-2" : "bg-white text-slate-950 sm:flex-row"}`}>
+      <div className={`relative overflow-hidden bg-slate-100 ${primary ? "aspect-[3/2] lg:aspect-[16/10]" : "aspect-[3/2] sm:aspect-auto sm:w-[43%] sm:shrink-0"}`}>
+        <ProjectImage
+          src={project.image}
+          pending={project.imagePending}
+          alt={project.title}
+          sizes={primary ? "(max-width: 1024px) 100vw, 55vw" : "(max-width: 640px) 100vw, (max-width: 1024px) 42vw, 20vw"}
+          className="object-cover transition duration-500 group-hover:scale-[1.04] motion-reduce:transform-none"
+        />
+      </div>
+      <div className={`flex flex-1 flex-col justify-center ${primary ? "p-7 sm:p-9" : "p-5 sm:p-6"}`}>
+        <p className={`mb-2 text-xs font-semibold ${primary ? "text-[#edb7e3]" : "text-[#933c81]"}`}>
+          {categoryOf(project)}{project.completionDate ? ` · ${project.completionDate.slice(0, 4)}` : ""}
+        </p>
+        <h3 className={`font-extrabold tracking-tight ${primary ? "text-3xl sm:text-4xl" : "text-xl"}`}>{project.title}</h3>
+        {description && <p className={`mt-3 text-sm leading-relaxed ${primary ? "text-slate-200 sm:text-base" : "text-slate-600"}`}>{description}</p>}
+        <span className={`mt-5 inline-flex items-center gap-2 text-sm font-semibold ${primary ? "text-[#edb7e3]" : "text-[#933c81]"}`}>
+          Projeyi incele <span aria-hidden="true">↗</span>
+        </span>
+      </div>
+    </Link>
+  );
+}
 
-        {/* Projeler Grid Yapısı */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {displayedProjects.map((project: any) => (
-            <Link 
-              href={`/referanslar/${project.slug}`} 
-              key={project.id} 
-              className="group relative block overflow-hidden rounded-2xl bg-[#f8f9fa] border-2 border-transparent hover:border-[#933c81] shadow-sm hover:shadow-2xl hover:shadow-[#933c81]/20 transition-all duration-500 aspect-[3/2]"
-            >
-              
-              {/* Görsel Alanı */}
-              <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-110">
-                <Image 
-                  src={project.image} 
-                  alt={project.title} 
-                  fill 
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                />
-              </div>
+export default function PortfolioClient({ projects }: { projects: Project[] }) {
+  const [filter, setFilter] = useState("Tümü");
+  const [query, setQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(initialCount);
+  const featured = useMemo(() => {
+    const orderOf = (p: Project) => p.featuredOrder ?? 9999;
+    return projects
+      .filter((p) => p.featured === true)
+      .sort((a, b) => orderOf(a) - orderOf(b))
+      .slice(0, 3);
+  }, [projects]);
 
-              {/* Karartma Örtüsü */}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+  const filtered = useMemo(() => {
+    const terms = normalize(query).split(/\s+/).filter(Boolean);
+    return projects.filter((project) => {
+      if (!matchesCategory(project, filter)) return false;
+      const searchable = normalize([
+        project.title, project.client, categoryOf(project), project.industry,
+        project.shortDescription, project.description, project.completionDate,
+        ...(project.technologies ?? []), ...(project.services ?? []),
+      ].filter(Boolean).join(" "));
+      return terms.every((term) => searchable.includes(term));
+    });
+  }, [filter, query, projects]);
 
-              {/* Metin Alanı */}
-              <div className="absolute bottom-0 left-0 right-0 p-8 translate-y-6 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out">
-                <p className="text-[12px] font-semibold tracking-widest text-[#e890d6] uppercase mb-2 transform -translate-y-2 group-hover:translate-y-0 transition-transform duration-300 delay-75">
-                  {project.category}
-                </p>
-                <h3 className="text-xl font-bold text-white transform -translate-y-2 group-hover:translate-y-0 transition-transform duration-300 delay-100">
-                  {project.title}
-                </h3>
-              </div>
-            </Link>
-          ))}
-        </div>
-
-        {/* Görünmez Sensör ve Yükleme Göstergesi (İlk 2 otomatik yükleme için) */}
-        {hasMore && autoLoadCount < 2 && (
-          <div ref={loaderRef} className="h-24 w-full flex justify-center items-center mt-8">
-            <div className="w-8 h-8 border-4 border-[#933c81] border-t-transparent rounded-full animate-spin opacity-50"></div>
+  return (
+    <div className="min-h-screen bg-white">
+      <section className="relative isolate overflow-hidden border-b border-slate-200 bg-[#faf8fb]">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-52 -z-10 h-[34rem] w-[34rem] rounded-full bg-[#933c81]/10 blur-3xl" />
+        <div className="mx-auto grid max-w-[1440px] items-end gap-8 px-6 py-16 sm:py-24 lg:grid-cols-[1.5fr_1fr] lg:px-12">
+          <div>
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-[#933c81]">Referanslarımız</p>
+            <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
+              Tasarım ve yazılımla<br className="hidden sm:block" /> <span className="text-[#933c81]">değer üretiyoruz.</span>
+            </h1>
           </div>
+          <div className="max-w-xl lg:pb-1">
+            <p className="text-base leading-8 text-slate-600 sm:text-lg">
+              Kurumsal web sitelerinden e-ticaret platformlarına ve özel yazılımlara kadar, farklı sektörler için geliştirdiğimiz projeleri keşfedin.
+            </p>
+            <a href="#proje-arsivi" className="mt-6 inline-flex items-center gap-3 text-sm font-semibold text-[#933c81] hover:underline">
+              Tüm referansları incele <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-[1440px] px-6 lg:px-12">
+        {featured.length > 0 && (
+          <section aria-labelledby="featured-heading" className="py-14 sm:py-20">
+            <h2 id="featured-heading" className="mb-7 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Öne çıkan projeler</h2>
+            <div className={`grid gap-5 ${featured.length > 1 ? "lg:grid-cols-[1.2fr_1fr]" : ""}`}>
+              {featured.map((project, index) => <FeaturedProject key={project.id} project={project} primary={index === 0} />)}
+            </div>
+          </section>
         )}
 
-        {/* Daha Fazla Yükle Butonu (Otomatik yükleme hakkı bitince görünür) */}
-        {hasMore && autoLoadCount >= 2 && (
-          <div className="mt-16 text-center">
-            <button 
-              onClick={handleLoadMoreManual}
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-[14px] hover:bg-slate-100 transition-colors"
-            >
-              <svg className="w-5 h-5 text-[#933c81]" fill="none" viewBox="0 0 24 24">
-                <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-              </svg>
-              Daha Fazla Proje Yükle
-            </button>
+        <section id="proje-arsivi" aria-labelledby="archive-heading" className="scroll-mt-28 border-t border-slate-200 py-14 sm:py-20">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <h2 id="archive-heading" className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Tüm projelerimiz</h2>
+            <label className="w-full sm:w-[340px]">
+              <span className="sr-only">Projelerde ara</span>
+              <input type="search" value={query} onChange={(e) => {
+                setQuery(e.target.value);
+                setVisibleCount(initialCount);
+              }} placeholder="Proje ara..." className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-[#933c81] focus:ring-2 focus:ring-[#933c81]/20" />
+            </label>
           </div>
-        )}
+          <div role="group" aria-label="Proje kategorileri" className="mb-5 flex flex-wrap gap-2">
+            {categories.map((category) => (
+              <button key={category} type="button" aria-pressed={filter === category}
+                onClick={() => { setFilter(category); setVisibleCount(initialCount); }}
+                className={`rounded-full border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#933c81] ${filter === category ? "border-[#933c81] bg-[#933c81] text-white" : "border-slate-200 bg-white text-slate-600 hover:border-[#933c81] hover:text-[#933c81]"}`}>
+                {category}
+              </button>
+            ))}
+          </div>
+          <p aria-live="polite" className="mb-6 text-sm text-slate-500">{filtered.length} proje</p>
+          {filtered.length ? (
+            <>
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {filtered.slice(0, visibleCount).map((project) => <ProjectCard key={project.id} project={project} />)}
+              </div>
+              {visibleCount < filtered.length && (
+                <div className="mt-10 flex flex-col items-center gap-3 text-center">
+                  <p className="text-xs text-slate-500">{Math.min(visibleCount, filtered.length)} / {filtered.length} proje gösteriliyor</p>
+                  <button type="button" onClick={() => setVisibleCount((prev) => prev + initialCount)}
+                    className="rounded-full border border-slate-300 px-7 py-3 text-sm font-semibold text-slate-800 transition hover:border-[#933c81] hover:text-[#933c81] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#933c81]">
+                    Daha fazla proje göster <span aria-hidden="true" className="ml-2">+</span>
+                  </button>
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-10 text-center">
+              <p className="text-slate-600">Aramanızla eşleşen proje bulunamadı.</p>
+              <button type="button" onClick={() => { setQuery(""); setFilter("Tümü"); setVisibleCount(initialCount); }} className="mt-4 font-semibold text-[#933c81] hover:underline">Filtreleri temizle</button>
+            </div>
+          )}
+        </section>
 
+        <section className="mb-16 flex flex-col justify-between gap-6 rounded-3xl bg-[#201826] p-8 text-white sm:mb-20 sm:p-12 lg:flex-row lg:items-center">
+          <div>
+            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Bir sonraki projemiz sizin olsun.</h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">İhtiyaçlarınıza özel dijital çözümleri birlikte geliştirelim.</p>
+          </div>
+          <Link href="/teklif" className="inline-flex shrink-0 self-start items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#933c81] transition hover:bg-[#f8e9f5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white lg:self-auto">
+            Projenizi konuşalım <span aria-hidden="true">↗</span>
+          </Link>
+        </section>
       </div>
     </div>
   );

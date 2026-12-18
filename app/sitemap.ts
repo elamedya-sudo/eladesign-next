@@ -1,6 +1,5 @@
 import { MetadataRoute } from 'next';
-import fs from 'fs';
-import path from 'path';
+import { getProjects } from '@/sanity/lib/projects';
 import { client } from '@/app/sanity'; // Sanity bağlantımız eklendi
 
 // GÜVENLİ TARİH FONKSİYONU: Hatalı tarihleri yakalayıp build çökmesini engeller
@@ -70,13 +69,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 3. DİNAMİK REFERANS (PROJE) DETAY SAYFALARI
   let dynamicReferenceRoutes: MetadataRoute.Sitemap = [];
   try {
-    const refFilePath = path.join(process.cwd(), 'data', 'projects.json'); 
-    const refContents = fs.readFileSync(refFilePath, 'utf8');
-    const references = JSON.parse(refContents);
+    const references = await getProjects();
 
-    dynamicReferenceRoutes = references.map((ref: any) => ({
+    dynamicReferenceRoutes = references.map((ref) => ({
       url: `${baseUrl}/referanslar/${ref.slug}`, 
-      lastModified: getSafeDate(ref.date), 
+      lastModified: getSafeDate(ref.updatedAt || ref.completionDate), 
       changeFrequency: 'monthly' as const,
       priority: 0.7, 
     }));

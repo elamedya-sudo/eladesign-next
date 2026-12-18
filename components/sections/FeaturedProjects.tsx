@@ -1,11 +1,12 @@
-import Image from 'next/image';
+import ProjectImage from '@/components/ProjectImage';
 import Link from 'next/link';
-import projects from '@/data/projects.json'; 
+import { getVisibleProjects } from '@/sanity/lib/projects'; 
 
-export default function FeaturedProjects() {
+export default async function FeaturedProjects() {
+  const projects = await getVisibleProjects();
   // En güçlü vaka analizlerini filtreliyoruz (slug adları JSON'dakilerle birebir eşleşmeli)
-  const featuredSlugs = ['atm', 'aygun-tuce-atas-klinik-yazilimi', 'dwt-turkiye'];
-  const featured = projects.filter(p => featuredSlugs.includes(p.slug));
+  const featured = projects.filter(p => p.homepageFeatured).slice(0, 6);
+  if (!featured.length) return null;
 
   return (
     <section className="py-24 bg-white dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800">
@@ -32,10 +33,10 @@ export default function FeaturedProjects() {
             >
               {/* Görsel Alanı */}
               <div className="w-full lg:w-1/2 relative h-[300px] sm:h-[400px] lg:h-[480px] rounded-3xl overflow-hidden shadow-2xl shadow-slate-200/50 dark:shadow-slate-900/50 group">
-                <Image
+                <ProjectImage
                   src={project.image}
+                  pending={project.imagePending}
                   alt={project.title}
-                  fill
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
@@ -60,17 +61,12 @@ export default function FeaturedProjects() {
                   )}
                 </div>
                 
-                {/* Otorite Sağlayan Metrikler */}
-                <div className="grid grid-cols-2 gap-8 py-8 border-y border-slate-100 dark:border-slate-800">
-                  <div>
-                    <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Performans Skoru</p>
-                    <p className="text-3xl font-black text-[#933c81] mt-2">100/100</p>
+                {project.technologies?.length ? (
+                  <div className="border-y border-slate-100 py-6 dark:border-slate-800">
+                    <p className="mb-2 text-xs font-semibold text-slate-500">Kullanılan teknolojiler</p>
+                    <p className="font-semibold text-slate-800 dark:text-slate-200">{project.technologies.join(" · ")}</p>
                   </div>
-                  <div>
-                    <p className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Kullanılan Mimari</p>
-                    <p className="text-xl font-bold text-slate-800 dark:text-slate-200 mt-3">Next.js Edge</p>
-                  </div>
-                </div>
+                ) : null}
 
                 {/* Yönlendirme Butonu */}
                 <div>

@@ -98,7 +98,7 @@ export default function Header() {
                   </Link>
 
                   {hasDropdown && (
-                    <div className="absolute top-[100%] left-0 mt-2 w-64 bg-white border border-slate-100 shadow-xl rounded-2xl opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 z-50 overflow-hidden">
+                    <div className="absolute top-[100%] left-0 mt-2 w-64 bg-white border border-slate-100 shadow-xl rounded-2xl opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-300 z-50 overflow-hidden">
                       <div className="py-2">
                         {link.subLinks?.map((subLink, index) => (
                           <Link key={index} href={subLink.href} className={`block px-6 py-3 text-[14px] font-medium transition-colors ${index === 0 ? 'text-[#933c81] bg-slate-50/50' : 'text-slate-600 hover:text-[#933c81] hover:bg-slate-50'}`}>
@@ -122,8 +122,8 @@ export default function Header() {
           </div>
 
           <div className="xl:hidden flex items-center relative z-[60]">
-            <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="p-2 bg-slate-50 rounded-xl text-slate-800 border border-slate-200 focus:outline-none hover:bg-slate-100 transition-colors">
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <button type="button" aria-label={isMobileMenuOpen ? "Menüyü kapat" : "Menüyü aç"} aria-expanded={isMobileMenuOpen} aria-controls="mobile-navigation" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="p-2 bg-slate-50 rounded-xl text-slate-800 border border-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#933c81] hover:bg-slate-100 transition-colors">
+              <svg aria-hidden="true" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 {isMobileMenuOpen ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /> : <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />}
               </svg>
             </button>
@@ -133,7 +133,7 @@ export default function Header() {
 
       <div className={`fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-40 xl:hidden transition-all duration-300 ${isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`} onClick={() => setIsMobileMenuOpen(false)}></div>
 
-      <div className={`fixed top-0 right-0 h-full w-[85%] max-w-[380px] bg-white z-50 xl:hidden shadow-2xl transform transition-transform duration-500 ease-in-out flex flex-col ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+      <div id="mobile-navigation" inert={!isMobileMenuOpen} className={`fixed top-0 right-0 h-full w-[85%] max-w-[380px] bg-white z-50 xl:hidden shadow-2xl transform transition-transform duration-500 ease-in-out flex flex-col ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
         <div className="flex-1 overflow-y-auto px-6 py-24 space-y-1">
           {navLinks.map((link) => {
             const active = isActive(link.href);
@@ -143,14 +143,14 @@ export default function Header() {
               <div key={link.name} className="border-b border-slate-100/60 pb-1">
                 {hasDropdown ? (
                   <div>
-                    <button onClick={() => toggleMobileDropdown(link.name)} className="w-full flex justify-between items-center py-4 text-[17px] font-bold text-slate-800" style={{ color: active || isDropdownOpen ? brandColor : '#1e293b' }}>
+                    <button type="button" aria-expanded={isDropdownOpen} onClick={() => toggleMobileDropdown(link.name)} className="w-full flex justify-between items-center py-4 text-[17px] font-bold text-slate-800" style={{ color: active || isDropdownOpen ? brandColor : '#1e293b' }}>
                       {link.name}
                       <svg className={`w-5 h-5 transform transition-transform duration-300 ${isDropdownOpen ? 'rotate-180 text-[#933c81]' : 'text-slate-400'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
                       </svg>
                     </button>
                     {/* Hata Düzeltmesi: max-h-[400px] olan değer, uzun menüler için max-h-[1000px] yapıldı */}
-                    <div className={`overflow-hidden transition-all duration-300 ${isDropdownOpen ? 'max-h-[1000px] opacity-100 mb-4' : 'max-h-0 opacity-0'}`}>
+                    <div inert={!isDropdownOpen} className={`overflow-hidden transition-all duration-300 ${isDropdownOpen ? 'max-h-[1000px] opacity-100 mb-4' : 'max-h-0 opacity-0'}`}>
                       <div className="pl-4 py-3 space-y-1 bg-slate-50 rounded-2xl border border-slate-100">
                         {link.subLinks?.map((subLink, index) => (
                           <Link key={index} href={subLink.href} className={`block px-4 py-2.5 text-[15px] rounded-xl ${index === 0 ? 'text-[#933c81] font-bold bg-[#933c81]/5' : 'text-slate-600 font-medium hover:text-[#933c81]'}`}>

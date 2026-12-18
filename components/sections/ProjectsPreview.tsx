@@ -1,8 +1,9 @@
 import Link from "next/link";
-import Image from "next/image";
-import projects from "@/data/projects.json";
+import ProjectImage from "@/components/ProjectImage";
+import { getVisibleProjects } from "@/sanity/lib/projects";
 
-export default function ProjectsPreview() {
+export default async function ProjectsPreview() {
+  const projects = await getVisibleProjects();
   const brandColor = "#933c81";
 
   // JSON'dan sadece ilk 6 projeyi çekiyoruz
@@ -40,10 +41,10 @@ export default function ProjectsPreview() {
             >
               {/* İçerideki gereksiz padding'leri kaldırdık, scale oranını 110 yaptık */}
               <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-110">
-                <Image 
-                  src={project.image} 
+                <ProjectImage 
+                  src={project.image}
+                  pending={project.imagePending} 
                   alt={project.title} 
-                  fill 
                   className="object-cover" 
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />

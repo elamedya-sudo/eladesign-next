@@ -1,7 +1,10 @@
-import type {StructureResolver} from 'sanity/structure'
+import type { StructureResolver } from 'sanity/structure'
 
-// https://www.sanity.io/docs/structure-builder-cheat-sheet
 export const structure: StructureResolver = (S) =>
   S.list()
-    .title('Content')
-    .items(S.documentTypeListItems())
+    .title('İçerik Yönetimi')
+    .items([
+      S.documentTypeListItem('post').title('Blog Yazıları'),
+      S.documentTypeListItem('referenceProject').title('Referans Projeleri'),
+      ...S.documentTypeListItems().filter(item => !['post','referenceProject'].includes(item.getId() || '')),
+    ])

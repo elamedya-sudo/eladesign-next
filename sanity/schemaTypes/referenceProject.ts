@@ -1,0 +1,57 @@
+import { defineArrayMember, defineField, defineType } from 'sanity'
+
+const categories = ['Kurumsal Web', 'E-Ticaret', 'Özel Yazılım', 'Özel Web Yazılım', 'Endüstriyel', 'İnşaat & Mimarlık']
+const services = ['Kurumsal Web', 'E-Ticaret', 'Özel Yazılım', 'Entegrasyon ve Otomasyon', 'Web Uygulamaları', 'Dijital Dönüşüm']
+
+export const referenceProject = defineType({
+  name: 'referenceProject',
+  title: 'Referans Projesi',
+  type: 'document',
+  groups: [
+    { name: 'general', title: 'Proje bilgileri', default: true },
+    { name: 'media', title: 'Görseller' },
+    { name: 'content', title: 'Proje içeriği' },
+    { name: 'display', title: 'Yayın ve sıralama' },
+  ],
+  fields: [
+    defineField({ name: 'title', title: 'Proje adı', type: 'string', group: 'general', validation: R => R.required() }),
+    defineField({ name: 'slug', title: 'Kalıcı URL (slug)', type: 'slug', group: 'general',
+      options: { source: 'title', maxLength: 96, slugify: input => input.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,96) },
+      description: 'Mevcut projelerin URL adresi korunur. Yeni bir projeyi yayınladıktan sonra slug değiştirmeyin.',
+      readOnly: ({ document }) => typeof document?.legacyId === 'number',
+      validation: R => R.required().custom(value => !value?.current || (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value.current) && value.current !== 'tonermasters') ? true : 'Geçerli ve ayrılmış olmayan bir slug girin.'),
+    }),
+    defineField({ name:'legacyId', title:'Eski kayıt numarası', type:'number', readOnly:true, hidden:true }),
+    defineField({ name: 'client', title: 'Müşteri', type: 'string', group: 'general' }),
+    defineField({ name: 'category', title: 'Ana kategori', type: 'string', group: 'general', options: { list: categories }, validation: R => R.required() }),
+    defineField({ name: 'industry', title: 'Sektör', type: 'string', group: 'general' }),
+    defineField({ name: 'services', title: 'Hizmet türleri', type: 'array', group: 'general', of: [defineArrayMember({type:'string'})], options: { list: services } }),
+    defineField({ name: 'firstLaunchYear', title: 'İlk proje yılı', type: 'string', group: 'general', validation: R => R.regex(/^\d{4}$/) }),
+    defineField({ name: 'completionDate', title: 'Yapım / yenileme tarihi', type: 'string', group: 'general', description: 'YYYY veya YYYY-AA. Örnek: 2026-12', validation: R => R.regex(/^\d{4}(-(?:0[1-9]|1[0-2]))?$/) }),
+    defineField({ name: 'country', title: 'Ülke', type: 'string', group: 'general' }),
+    defineField({ name: 'languages', title: 'Diller', type: 'array', group: 'general', of: [defineArrayMember({type:'string'})] }),
+    defineField({ name: 'technologies', title: 'Teknolojiler', type: 'array', group: 'general', of: [defineArrayMember({type:'string'})] }),
+    defineField({ name: 'liveUrl', title: 'Canlı site bağlantısı', type: 'url', group: 'general', validation: R => R.uri({scheme:['http','https']}) }),
+    defineField({ name: 'description', title: 'Proje özeti', type: 'text', rows: 3, group: 'content' }),
+    defineField({ name: 'shortDescription', title: 'Kısa vitrin açıklaması', type: 'text', rows: 2, group: 'content' }),
+    defineField({ name: 'features', title: 'Geliştirilen çözümler', type: 'array', group: 'content', of: [defineArrayMember({type:'string'})] }),
+    defineField({ name: 'body', title: 'Detaylı proje içeriği', type: 'array', group: 'content', of: [
+      defineArrayMember({type:'block', styles:[{title:'Paragraf',value:'normal'},{title:'Başlık',value:'h3'},{title:'Alt başlık',value:'h4'}], lists:[{title:'Madde işaretli',value:'bullet'},{title:'Numaralı',value:'number'}], marks:{decorators:[{title:'Kalın',value:'strong'},{title:'İtalik',value:'em'}],annotations:[]}}),
+      defineArrayMember({type:'image', title:'İçerik görseli', options:{hotspot:true}, fields:[defineField({name:'alt',title:'Görsel açıklaması',type:'string'})]}),
+      defineArrayMember({type:'object', name:'localProjectImage', title:'Mevcut yerel görsel', fields:[defineField({name:'path',title:'Görsel yolu',type:'string',validation:R=>R.required().regex(/^\/projeler\/[a-zA-Z0-9_./-]+$/)}),defineField({name:'alt',title:'Görsel açıklaması',type:'string'})],preview:{select:{title:'alt',subtitle:'path'}}}),
+      defineArrayMember({type:'object', name:'projectDivider', title:'Ayırıcı', fields:[defineField({name:'label',type:'string',title:'Ayırıcı',initialValue:'Ayırıcı',readOnly:true})],preview:{prepare:()=>({title:'Ayırıcı'})}}),
+    ] }),
+    defineField({ name:'coverImage', title:'Referans kapak görseli', type:'image', group:'media', options:{hotspot:true}, description:'Yeni görsel yüklendiğinde mevcut yerel görselin yerine kullanılır.' }),
+    defineField({ name:'detailImage', title:'Detay sayfasına özel görsel', type:'image', group:'media', options:{hotspot:true}, description:'Boş bırakılırsa kapak görseli kullanılır.' }),
+    defineField({ name:'legacyImage', title:'Mevcut kapak dosya yolu', type:'string', group:'media', description:'public klasörü içindeki eski görsel yolu. Yeni kapak yüklediğinizde değiştirmek gerekmez.' }),
+    defineField({ name:'legacyHeroImage', title:'Mevcut detay görseli yolu', type:'string', group:'media' }),
+    defineField({ name:'imagePending', title:'Görsel henüz hazır değil', type:'boolean', group:'media', initialValue:false }),
+    defineField({ name:'sortOrder', title:'Arşiv sırası', type:'number', group:'display', initialValue:9999, validation:R=>R.integer().min(0) }),
+    defineField({ name:'featured', title:'Referans vitrini', type:'boolean', group:'display', initialValue:false }),
+    defineField({ name:'featuredOrder', title:'Vitrin sırası', type:'number', group:'display', initialValue:9999, validation:R=>R.integer().min(0) }),
+    defineField({ name:'homepageFeatured', title:'Anasayfa başarı hikayeleri', type:'boolean', group:'display', initialValue:false }),
+    defineField({ name:'hiddenFromPortfolio', title:'Listelerden gizle', type:'boolean', group:'display', initialValue:false, description:'Proje listelerde görünmez; daha önce yayınlanmış detay adresi çalışmaya devam eder.' }),
+  ],
+  preview: { select: { title:'title',subtitle:'category',media:'coverImage' } },
+  orderings: [{title:'Arşiv sırası',name:'portfolioOrder',by:[{field:'sortOrder',direction:'asc'}]}],
+})

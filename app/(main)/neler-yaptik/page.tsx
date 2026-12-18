@@ -1,44 +1,23 @@
 import PortfolioClient from "./PortfolioClient";
+import { getVisibleProjects } from "@/sanity/lib/projects";
 
-// 1. SAYFAYA ÖZEL METADATA VE CANONICAL (SEO)
 export const metadata = {
   title: "Web Tasarım ve Özel Yazılım Referansları | Portfolyo",
-  description: "Ela Design tarafından Next.js mimarisiyle geliştirilen yüksek performanslı kurumsal web tasarım, e-ticaret ve özel yazılım projesi referanslarımız.",
-  alternates: {
-    canonical: 'https://www.eladesign.org/neler-yaptik',
-  }
+  description: "Ela Teknoloji'nin kurumsal web tasarım, e-ticaret ve özel yazılım projelerini inceleyin.",
+  alternates: { canonical: "https://www.eladesign.org/neler-yaptik" },
 };
 
-export default function PortfolioPage() {
-  // 2. BREADCRUMB (SAYFA YOLU) SCHEMA
+export default async function PortfolioPage() {
+  const projects = (await getVisibleProjects()).map(p => ({...p, body:undefined, content:undefined}));
   const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Anasayfa",
-        "item": "https://www.eladesign.org/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Referanslarımız",
-        "item": "https://www.eladesign.org/neler-yaptik"
-      }
-    ]
+    "@context":"https://schema.org", "@type":"BreadcrumbList",
+    itemListElement:[
+      {"@type":"ListItem",position:1,name:"Anasayfa",item:"https://www.eladesign.org/"},
+      {"@type":"ListItem",position:2,name:"Referanslarımız",item:"https://www.eladesign.org/neler-yaptik"},
+    ],
   };
-
-  return (
-    <>
-      {/* Schema kodunu gömüyoruz */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      {/* İnteraktif arayüzü çağırıyoruz */}
-      <PortfolioClient />
-    </>
-  );
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumbSchema)}} />
+    <PortfolioClient projects={projects} />
+  </>;
 }

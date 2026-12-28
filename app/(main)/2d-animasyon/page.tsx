@@ -1,3 +1,4 @@
+import ServiceDetails from "@/components/ServiceDetails";
 import Link from "next/link";
 
 // 1. SAYFAYA ÖZEL METADATA VE CANONICAL (SEO)
@@ -98,7 +99,7 @@ export default function AnimationPage() {
         <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-20 lg:py-32">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="text-3xl font-bold text-slate-900 mb-4">Neden Video İçerik?</h2>
-            <p className="text-slate-600">Araştırmalar, video içeriklerin statik görsellere göre %1200 daha fazla paylaşım aldığını ve satın alma kararını doğrudan etkilediğini gösteriyor.</p>
+            <p className="text-slate-600">Hareketli görseller karmaşık bilgileri anlaşılır biçimde aktarabilir. Video biçimi, anlatım ve yayın mecrası iletişim hedeflerinize göre planlanır.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -113,6 +114,7 @@ export default function AnimationPage() {
             ))}
           </div>
         </div>
+        <ServiceDetails service="2d-animasyon" />
       </div>
     </>
   );

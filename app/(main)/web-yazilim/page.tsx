@@ -1,3 +1,4 @@
+import ServiceDetails from "@/components/ServiceDetails";
 import Link from "next/link";
 
 // 1. SAYFAYA ÖZEL METADATA, CANONICAL VE OG ETİKETLERİ (CLAUDE SEO ÇÖZÜMÜ)
@@ -205,6 +206,7 @@ export default function WebSoftwarePage() {
           </div>
           <Link href="/teklif" className="inline-flex mt-7 rounded-full bg-[#933c81] text-white px-7 py-3 font-semibold hover:bg-[#7a316a]">Özel yazılım projenizi konuşalım</Link>
         </section>
+        <ServiceDetails service="web-yazilim" />
       </div>
     </>
   );

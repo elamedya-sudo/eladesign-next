@@ -1,3 +1,4 @@
+import ServiceDetails from "@/components/ServiceDetails";
 import Link from 'next/link';
 
 // 1. METADATA: Ela Teknoloji vurgusu ve Ürün Odaklı SEO
@@ -171,6 +172,7 @@ export default function CustomSoftwarePage() {
           </div>
 
         </div>
+        <ServiceDetails service="saas-ve-crm-cozumleri" />
       </div>
     </>
   );

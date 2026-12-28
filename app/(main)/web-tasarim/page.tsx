@@ -1,3 +1,4 @@
+import ServiceDetails from "@/components/ServiceDetails";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -192,8 +193,7 @@ export default function WebDesignServicePage() {
             </svg>
             <h2 className="text-3xl font-bold text-slate-900 mb-6">Bir Web Sitesinin Fiyatı Ne Kadar Olmalıdır?</h2>
             <p className="text-[16px] text-slate-600 leading-relaxed mb-8">
-              Eğer sadece "kartvizitimde web adresim yazsın" diyorsanız 1.500 TL - 3.500 TL gibi rakamlar duyabilirsiniz; ancak harcanan her emeğin bir karşılığı vardır. 20$ domain, 50$ hosting maliyeti olan bir dünyada, ucuz işçilik markanıza zarar verir. <br/><br/>
-              Eğer özgün, benzersiz bir tasarım arıyor ve işinizi büyütmek istiyorsanız; bizim gibi kendi ofisinde, tecrübeli bir butik ajans ile çalışmanın bedeli ortalama <strong>25.000 TL ile 50.000 TL</strong> arasında değişmektedir.
+              2027 kurumsal web tasarım paketlerimiz 22.000 TL’den başlar. Sayfa sayısı, tasarım seviyesi, içerik, dil ve entegrasyonlar teklif kapsamını belirler. Yıllık yenileme koşullarını ve paket detaylarını güncel fiyat rehberimizde inceleyebilirsiniz.
             </p>
             <Link href="/teklif" className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-8 py-4 text-sm font-semibold text-white shadow-lg hover:bg-[#933c81] transition-all">
               Projenizi Anlatın, Fiyatlandıralım
@@ -202,6 +202,7 @@ export default function WebDesignServicePage() {
           </div>
         </div>
 
+        <ServiceDetails service="web-tasarim" />
       </div>
     </>
   );

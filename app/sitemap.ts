@@ -38,6 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/2d-animasyon', 
     '/neler-yaptik', 
     '/kurumsal-web-tasarim-fiyatlari',
+    '/web-sitesi-fiyatlari',
     '/ucretsiz-web-sitesi',
     '/avukatlar-icin-web-sitesi-fiyatlari',
     '/e-ticaret-sitesi-fiyatlari', 
@@ -78,5 +79,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   // Bütün linkleri birleştirip Google'a sunuyoruz
-  return [...staticRoutes, ...dynamicBlogRoutes, ...dynamicReferenceRoutes];
+  return [...new Map([...dynamicBlogRoutes, ...dynamicReferenceRoutes, ...staticRoutes].map(route => [route.url, route])).values()];
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackLeadEvent } from "@/components/ContactEventTracker";
 import Link from "next/link";
 
 export default function AppointmentForm() {
@@ -34,6 +35,8 @@ export default function AppointmentForm() {
 
       // API her halükarda (spam olsa bile) 200 dönecektir
       if (response.ok) {
+        const result = await response.json().catch(() => null);
+        if (result?.leadAccepted === true) trackLeadEvent("generate_lead", "quote_form");
         setIsSuccess(true);
       } else {
         alert("Bir hata oluştu. Lütfen tekrar deneyin.");

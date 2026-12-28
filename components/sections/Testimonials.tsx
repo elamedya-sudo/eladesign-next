@@ -71,13 +71,13 @@ export default function Testimonials() {
   ];
 
   return (
-    <section className="py-24 bg-slate-950 relative overflow-hidden">
+    <section className="py-16 md:py-24 bg-slate-950 relative overflow-hidden">
       {/* Arka Plan Efektleri */}
       <div className="absolute -top-40 -right-40 w-96 h-96 bg-[#933c81] rounded-full mix-blend-multiply filter blur-3xl opacity-20 transition-transform duration-1000 animate-pulse"></div>
       <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-blue-900 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
 
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10 relative z-10">
-        <div className="text-center mb-20">
+        <div className="text-center mb-10 md:mb-20">
           <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-6">
             Müşterilerimiz <span style={{ color: brandColor }}>Ne Diyor?</span>
           </h2>
@@ -86,15 +86,15 @@ export default function Testimonials() {
           </p>
         </div>
 
-        {/* Yorumlar Grid Sistemi */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Mobilde kaydırmalı yorumlar, masaüstünde grid */}
+        <div role="region" aria-label="Müşteri yorumları" tabIndex={0} className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-5 scroll-px-6 focus-visible:outline-2 focus-visible:outline-[#e890d6] md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:pb-0 md:snap-none lg:grid-cols-3">
           {reviews.map((review) => (
             <div 
               key={review.id} 
-              className="bg-slate-900/80 backdrop-blur-sm border border-slate-800 rounded-3xl p-8 relative hover:border-[#933c81]/50 hover:bg-slate-800/50 transition-all duration-500 group shadow-lg hover:shadow-[#933c81]/10 flex flex-col h-full"
+              className="w-[86%] shrink-0 snap-start md:w-auto bg-slate-900/80 backdrop-blur-sm border border-slate-800 rounded-3xl p-6 md:p-8 relative hover:border-[#933c81]/50 hover:bg-slate-800/50 transition-all duration-500 group shadow-lg hover:shadow-[#933c81]/10 flex flex-col md:h-full"
             >
               {/* Alıntı İkonu */}
-              <div className="absolute top-8 right-8 text-slate-800 group-hover:text-[#933c81]/40 transition-colors duration-500">
+              <div className="absolute top-6 right-6 md:top-8 md:right-8 text-slate-800 group-hover:text-[#933c81]/40 transition-colors duration-500">
                 <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                   <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                 </svg>
@@ -129,7 +129,7 @@ export default function Testimonials() {
         </div>
 
         {/* Google Reviews Güven Rozeti */}
-        <div className="mt-16 flex justify-center">
+        <div className="mt-8 md:mt-16 flex justify-center">
           <div className="inline-flex items-center gap-3 bg-slate-900/50 border border-slate-800 px-6 py-3 rounded-full backdrop-blur-sm">
             <svg className="w-6 h-6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>

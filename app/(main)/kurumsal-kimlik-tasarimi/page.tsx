@@ -1,3 +1,4 @@
+import ServiceDetails from "@/components/ServiceDetails";
 import Link from "next/link";
 
 // 1. SAYFAYA ÖZEL METADATA VE CANONICAL (SEO)
@@ -188,6 +189,7 @@ export default function CorporateIdentityPage() {
           </div>
         </div>
 
+        <ServiceDetails service="kurumsal-kimlik-tasarimi" />
       </div>
     </>
   );

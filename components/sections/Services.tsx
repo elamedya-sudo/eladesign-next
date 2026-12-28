@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ReferenceArrow from "@/components/ReferenceArrow";
 
 export default function Services() {
   const brandColor = "#933c81";
@@ -43,10 +44,10 @@ export default function Services() {
   ];
 
   return (
-    <section className="py-24 bg-white relative border-b border-slate-100">
+    <section className="overflow-hidden md:overflow-visible py-16 md:py-24 bg-white relative border-b border-slate-100">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
         
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-16">
           <p className="text-[13px] font-semibold uppercase tracking-widest text-[#933c81] mb-3">
             360° DİJİTAL ÇÖZÜMLER
           </p>
@@ -56,11 +57,11 @@ export default function Services() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div role="region" aria-label="Hizmetlerimiz" tabIndex={0} className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-5 scroll-px-6 focus-visible:outline-2 focus-visible:outline-[#933c81] md:mx-0 md:grid md:grid-cols-2 md:gap-6 lg:gap-8 md:overflow-visible md:px-0 md:pb-0 md:snap-none lg:grid-cols-3">
           {services.map((service, index) => (
             <div 
               key={index} 
-              className="group p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-[#933c81]/30 hover:shadow-xl hover:shadow-[#933c81]/5 transition-all duration-300 transform hover:-translate-y-1"
+              className="group flex w-[86%] shrink-0 snap-start flex-col p-6 md:w-auto md:block md:p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-[#933c81]/30 hover:shadow-xl hover:shadow-[#933c81]/5 transition-all duration-300 transform motion-safe:md:hover:-translate-y-1"
             >
               <div className="w-14 h-14 rounded-2xl bg-white border border-slate-200 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-sm">
                 <svg className="w-7 h-7" style={{ color: brandColor }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -73,8 +74,8 @@ export default function Services() {
               <p className="text-[15px] leading-relaxed text-slate-600 font-light mb-6">
                 {service.desc}
               </p>
-              <Link href={service.link} className="inline-flex items-center text-[14px] font-semibold text-slate-500 group-hover:text-[#933c81] transition-colors">
-                Detaylı Bilgi <span className="ml-1 transition-transform group-hover:translate-x-1">→</span>
+              <Link href={service.link} className="mt-auto self-start inline-flex items-center gap-1.5 text-[14px] font-semibold text-slate-600 group-hover:text-[#933c81] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#933c81]">
+                Detaylı Bilgi <ReferenceArrow className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transform-none" />
               </Link>
             </div>
           ))}

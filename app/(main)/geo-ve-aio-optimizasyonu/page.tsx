@@ -1,10 +1,11 @@
+import ServiceDetails from "@/components/ServiceDetails";
 import Link from 'next/link';
 import Image from 'next/image';
 
 // 1. SAYFAYA ÖZEL METADATA VE CANONICAL (SEO)
 export const metadata = {
   title: "GEO ve AIO Optimizasyonu Ajansı | Yapay Zeka SEO",
-  description: "Google SGE, ChatGPT, Gemini ve Perplexity gibi yapay zeka arama motorları için GEO ve AIO optimizasyonu hizmetlerimizle markanızı geleceğe taşıyın.",
+  description: "Google AI Overviews, ChatGPT, Gemini ve Perplexity gibi yapay zeka arama motorları için GEO ve AIO optimizasyonu hizmetlerimizle markanızı geleceğe taşıyın.",
   alternates: {
     canonical: 'https://www.eladesign.org/geo-ve-aio-optimizasyonu',
   }
@@ -65,7 +66,7 @@ export default function GeoAioOptimizasyonu() {
               Markanızı <span style={{ color: "#e890d6" }}>Yapay Zekanın</span> Referans Kaynağı Yapın
             </h1>
             <p className="text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed font-light">
-              10 mavi link dönemi sona eriyor. Geleneksel SEO'nun ötesine geçerek, markanızı ChatGPT, Google SGE, Gemini ve Perplexity gibi üretken yapay zeka motorları için optimize ediyoruz.
+              10 mavi link dönemi sona eriyor. Geleneksel SEO'nun ötesine geçerek, markanızı ChatGPT, Google AI Overviews, Gemini ve Perplexity gibi üretken yapay zeka motorları için optimize ediyoruz.
             </p>
           </div>
         </div>
@@ -163,7 +164,7 @@ export default function GeoAioOptimizasyonu() {
           <div className="py-20 border-t border-b border-slate-100 my-12">
             <h3 className="text-2xl font-bold text-slate-900 mb-8 text-center">Hangi Yapay Zeka Motorlarını Hedefliyoruz?</h3>
             <div className="flex flex-wrap justify-center gap-4">
-              {['Google SGE (AI Overviews)', 'OpenAI ChatGPT', 'Perplexity AI', 'Microsoft Copilot (Bing)', 'Anthropic Claude', 'Google Gemini'].map((platform, i) => (
+              {['Google AI Overviews', 'OpenAI ChatGPT', 'Perplexity AI', 'Microsoft Copilot (Bing)', 'Anthropic Claude', 'Google Gemini'].map((platform, i) => (
                 <span key={i} className="px-6 py-3 bg-slate-50 border border-slate-200 rounded-full text-slate-700 font-semibold text-[14px] shadow-sm">
                   {platform}
                 </span>
@@ -193,6 +194,7 @@ export default function GeoAioOptimizasyonu() {
           </div>
 
         </div>
+        <ServiceDetails service="geo-ve-aio-optimizasyonu" />
       </div>
     </>
   );

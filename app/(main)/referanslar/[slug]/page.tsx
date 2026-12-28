@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ProjectImage from "@/components/ProjectImage";
 import Link from "next/link";
+import ReferenceArrow from "@/components/ReferenceArrow";
 import { notFound } from "next/navigation";
 import { getProjects, type Project } from "@/sanity/lib/projects";
 import ReferenceBody from "@/components/ReferenceBody";
@@ -86,7 +87,7 @@ function ProjectFacts({ project }: { project: Project }) {
         <div className="mt-5 border-t border-slate-200 pt-5">
           <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#933c81] px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#7a316a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#933c81]">
-            Canlı siteyi incele <span aria-hidden="true">↗</span>
+            Canlı siteyi incele <ReferenceArrow direction="external" />
           </a>
           <p className="mt-2 break-all text-center text-xs text-slate-500">{project.liveUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</p>
         </div>
@@ -134,7 +135,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-48 -z-10 h-[36rem] w-[36rem] rounded-full bg-[#933c81]/10 blur-3xl" />
         <div className="mx-auto max-w-[1440px] px-6 py-12 sm:py-16 lg:px-12 lg:py-20">
           <nav aria-label="Sayfa yolu" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-slate-500">
-            <Link href="/neler-yaptik" className="font-medium text-[#933c81] hover:underline">← Tüm referanslar</Link>
+            <Link href="/neler-yaptik" className="group inline-flex items-center gap-2 font-medium text-[#933c81] hover:underline"><ReferenceArrow direction="left" className="size-4 transition-transform group-hover:-translate-x-1 motion-reduce:transform-none" /> Tüm referanslar</Link>
             <span aria-hidden="true">/</span>
             <span>{categoryOf(project)}</span>
           </nav>
@@ -154,7 +155,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <div className="mt-8 flex flex-wrap gap-3">
                 {project.liveUrl && (
                   <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#933c81] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#7a316a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#933c81]">
-                    Canlı siteyi incele <span aria-hidden="true">↗</span>
+                    Canlı siteyi incele <ReferenceArrow direction="external" />
                   </a>
                 )}
                 <Link href="/teklif" className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 transition hover:border-[#933c81] hover:text-[#933c81]">
@@ -220,7 +221,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <section aria-labelledby="related-heading" className="border-t border-slate-200 py-12 sm:py-16">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
               <h2 id="related-heading" className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">Benzer projeler</h2>
-              <Link href="/neler-yaptik" className="text-sm font-semibold text-[#933c81] hover:underline">Tüm projeler ↗</Link>
+              <Link href="/neler-yaptik" className="group inline-flex items-center gap-2 text-sm font-semibold text-[#933c81] hover:underline">Tüm projeler <ReferenceArrow className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transform-none" /></Link>
             </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (
@@ -244,14 +245,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <p className="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">İhtiyaçlarınızı anlatın, size özel çözümümüzü oluşturalım.</p>
           </div>
           <Link href="/teklif" className="inline-flex shrink-0 self-start items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#933c81] hover:bg-[#f8e9f5] lg:self-auto">
-            Teklif al <span aria-hidden="true">↗</span>
+            Teklif al <ReferenceArrow />
           </Link>
         </section>
       </div>
       <nav aria-label="Proje hızlı erişim" className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 right-20 z-40 flex items-center gap-2 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-lg backdrop-blur lg:hidden">
         <a href="#proje-bilgileri" className="flex flex-1 items-center justify-center rounded-xl px-2 py-3 text-center text-xs font-semibold text-slate-700 hover:text-[#933c81]">Proje bilgileri</a>
         {project.liveUrl ? (
-          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-[#933c81] px-2 py-3 text-center text-xs font-semibold text-white">Canlı site <span aria-hidden="true">↗</span></a>
+          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="flex flex-1 items-center justify-center gap-1 rounded-xl bg-[#933c81] px-2 py-3 text-center text-xs font-semibold text-white">Canlı site <ReferenceArrow direction="external" className="size-3.5" /></a>
         ) : (
           <Link href="/teklif" className="flex flex-1 items-center justify-center rounded-xl bg-[#933c81] px-2 py-3 text-center text-xs font-semibold text-white">Teklif al</Link>
         )}

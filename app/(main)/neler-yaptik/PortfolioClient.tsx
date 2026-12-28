@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import ProjectImage from "@/components/ProjectImage";
 import Link from "next/link";
+import ReferenceArrow from "@/components/ReferenceArrow";
 import type { Project } from "@/sanity/lib/projects";
 const categories = ["Tümü", "Kurumsal Web", "E-Ticaret", "Özel Yazılım", "Endüstriyel", "İnşaat & Mimarlık"];
 
@@ -49,7 +50,7 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
         <div className="flex items-center justify-between border-t border-slate-100 pt-4 text-sm font-medium text-slate-600">
           <span>Projeyi incele</span>
-          <span aria-hidden="true" className="text-lg leading-none text-[#933c81] transition group-hover:translate-x-1">↗</span>
+          <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[#933c81]/10 text-[#933c81] transition-colors group-hover:bg-[#933c81] group-hover:text-white"><ReferenceArrow className="size-[18px] transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none" /></span>
         </div>
       </div>
     </Link>
@@ -77,7 +78,7 @@ function FeaturedProject({ project, primary = false }: { project: Project; prima
         <h3 className={`font-extrabold tracking-tight ${primary ? "text-3xl sm:text-4xl" : "text-xl"}`}>{project.title}</h3>
         {description && <p className={`mt-3 text-sm leading-relaxed ${primary ? "text-slate-200 sm:text-base" : "text-slate-600"}`}>{description}</p>}
         <span className={`mt-5 inline-flex items-center gap-2 text-sm font-semibold ${primary ? "text-[#edb7e3]" : "text-[#933c81]"}`}>
-          Projeyi incele <span aria-hidden="true">↗</span>
+          Projeyi incele <ReferenceArrow className="size-[18px] transition-transform group-hover:translate-x-1 motion-reduce:transform-none" />
         </span>
       </div>
     </Link>
@@ -124,8 +125,8 @@ export default function PortfolioClient({ projects }: { projects: Project[] }) {
             <p className="text-base leading-8 text-slate-600 sm:text-lg">
               Kurumsal web sitelerinden e-ticaret platformlarına ve özel yazılımlara kadar, farklı sektörler için geliştirdiğimiz projeleri keşfedin.
             </p>
-            <a href="#proje-arsivi" className="mt-6 inline-flex items-center gap-3 text-sm font-semibold text-[#933c81] hover:underline">
-              Tüm referansları incele <span aria-hidden="true">↓</span>
+            <a href="#proje-arsivi" className="group mt-6 inline-flex items-center gap-3 text-sm font-semibold text-[#933c81] hover:underline">
+              Tüm referansları incele <span className="inline-flex size-9 items-center justify-center rounded-full border border-[#933c81]/25 transition-colors group-hover:bg-[#933c81] group-hover:text-white"><ReferenceArrow direction="down" className="size-[18px]" /></span>
             </a>
           </div>
         </div>
@@ -172,7 +173,7 @@ export default function PortfolioClient({ projects }: { projects: Project[] }) {
                   <p className="text-xs text-slate-500">{Math.min(visibleCount, filtered.length)} / {filtered.length} proje gösteriliyor</p>
                   <button type="button" onClick={() => setVisibleCount((prev) => prev + initialCount)}
                     className="rounded-full border border-slate-300 px-7 py-3 text-sm font-semibold text-slate-800 transition hover:border-[#933c81] hover:text-[#933c81] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#933c81]">
-                    Daha fazla proje göster <span aria-hidden="true" className="ml-2">+</span>
+                    Daha fazla proje göster <ReferenceArrow direction="plus" className="ml-2 inline-block size-4 align-middle" />
                   </button>
                 </div>
               )}
@@ -191,7 +192,7 @@ export default function PortfolioClient({ projects }: { projects: Project[] }) {
             <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">İhtiyaçlarınıza özel dijital çözümleri birlikte geliştirelim.</p>
           </div>
           <Link href="/teklif" className="inline-flex shrink-0 self-start items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#933c81] transition hover:bg-[#f8e9f5] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white lg:self-auto">
-            Projenizi konuşalım <span aria-hidden="true">↗</span>
+            Projenizi konuşalım <ReferenceArrow />
           </Link>
         </section>
       </div>

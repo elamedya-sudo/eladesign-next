@@ -1,27 +1,12 @@
 "use client";
 
-import { useRef } from "react";
+import { CarouselControls, useCarouselControls } from "@/components/CarouselControls";
 import Link from "next/link";
 import Image from "next/image";
 import postsData from "@/data/posts.json";
 
 export default function LatestArticles() {
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-
-  const scroll = (direction: "left" | "right") => {
-    if (scrollContainerRef.current) {
-      const container = scrollContainerRef.current;
-      const first = container.children[0] as HTMLElement | undefined;
-      const second = container.children[1] as HTMLElement | undefined;
-      const step = first && second ? second.offsetLeft - first.offsetLeft : container.clientWidth;
-      const scrollAmount = window.matchMedia("(min-width: 640px)").matches ? container.clientWidth : step;
-      
-      container.scrollBy({
-        left: direction === "left" ? -scrollAmount : scrollAmount,
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-      });
-    }
-  };
+  const carousel = useCarouselControls(true);
 
   // 1. DÜZELTME: Vitrinde çıkmasını istediğin 9 yazının slug'ını buraya İSTEDİĞİN SIRAYLA yaz.
   const featuredPostSlugs = [
@@ -43,11 +28,11 @@ export default function LatestArticles() {
     .filter(Boolean);
 
   return (
-    <section className="bg-slate-50 border-t border-slate-200 overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-24 relative">
+    <section className="bg-[#f8f7fa] border-t border-[#933c81]/10 overflow-hidden">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-16 md:py-24 relative">
         
         {/* Başlık ve Kontrol Alanı */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-4 md:mb-12 gap-6">
           <div className="max-w-2xl">
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">Ela Akademi</h2>
             <p className="text-slate-600 text-[17px] font-light leading-relaxed">
@@ -56,7 +41,7 @@ export default function LatestArticles() {
           </div>
           
           {/* Yönlendirme ve Slider Butonları */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center justify-end gap-4">
             <Link 
               href="/blog" 
               className="hidden md:inline-flex items-center justify-center px-6 py-3 border-2 border-slate-200 text-slate-700 font-semibold rounded-full hover:border-[#933c81] hover:text-[#933c81] transition-all whitespace-nowrap bg-white"
@@ -64,36 +49,24 @@ export default function LatestArticles() {
               Tüm Yazıları Gör
             </Link>
             
-            {/* Sol - Sağ Ok Butonları */}
-            <div className="flex gap-2">
-              <button 
-                onClick={() => scroll("left")}
-                className="w-12 h-12 flex items-center justify-center rounded-full bg-white border border-slate-200 text-slate-600 hover:text-[#933c81] hover:border-[#933c81] hover:shadow-md transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#933c81]"
-                aria-label="Önceki yazılar"
-              >
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
-              </button>
-              <button 
-                onClick={() => scroll("right")}
-                className="w-12 h-12 flex items-center justify-center rounded-full bg-white border border-slate-200 text-slate-600 hover:text-[#933c81] hover:border-[#933c81] hover:shadow-md transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#933c81]"
-                aria-label="Sonraki yazılar"
-              >
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-              </button>
-            </div>
+            <CarouselControls carousel={carousel} label="Blog yazıları" />
           </div>
         </div>
 
         {/* CSS Scroll Snap Slider Alanı */}
         <div className="relative -mx-6 px-6 lg:-mx-10 lg:px-10">
           <div 
-            ref={scrollContainerRef}
+            ref={carousel.railRef}
+            id={carousel.railId}
+            role="region"
+            aria-label="Blog yazıları"
+            tabIndex={0}
             className="flex gap-4 sm:gap-8 overflow-x-auto snap-x snap-mandatory pb-8 pt-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
           >
             {carouselPosts.map((post: any) => (
               <div 
                 key={post.id} 
-                className="snap-start shrink-0 w-[85%] sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.33rem)]"
+                className="snap-start shrink-0 w-[86%] sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.33rem)]"
               >
                 <Link href={`/${post.slug}`} className="group h-full bg-white rounded-3xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
                   

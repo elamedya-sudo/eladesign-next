@@ -1,3 +1,4 @@
+import MobileCarousel from "@/components/CarouselControls";
 import Link from "next/link";
 
 export default function SuccessStories() {
@@ -29,13 +30,13 @@ export default function SuccessStories() {
   ];
 
   return (
-    <section className="py-24 bg-slate-900 relative overflow-hidden">
+    <section className="py-16 md:py-24 bg-slate-900 relative overflow-hidden">
       {/* Arka plan dekoratif elementleri */}
       <div className="absolute top-0 right-0 -translate-y-12 translate-x-1/3 w-[800px] h-[800px] bg-[#933c81]/10 rounded-full blur-[120px] pointer-events-none"></div>
       
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10 relative z-10">
         
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 md:mb-16 gap-6">
           <div className="max-w-2xl">
             <p className="text-[13px] font-semibold uppercase tracking-widest text-[#e890d6] mb-3">
               KÜRESEL VE YEREL BAŞARILAR
@@ -49,11 +50,11 @@ export default function SuccessStories() {
           </div>
         </div>
 
-        <div role="region" aria-label="Başarı hikayeleri" tabIndex={0} className="flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 scroll-px-6 pb-4 focus-visible:outline-2 focus-visible:outline-[#e890d6] md:mx-0 md:grid md:grid-cols-1 md:gap-8 md:overflow-visible md:snap-none md:px-0 md:pb-0 lg:grid-cols-3">
+        <MobileCarousel label="Başarı hikayeleri" dark className="flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 scroll-px-6 pb-5 focus-visible:outline-2 focus-visible:outline-[#e890d6] md:mx-0 md:grid md:grid-cols-1 md:gap-8 md:overflow-visible md:snap-none md:px-0 md:pb-0 lg:grid-cols-3">
           {stories.map((story, index) => (
             <div 
               key={index} 
-              className="w-[85%] shrink-0 snap-start md:w-auto md:shrink md:snap-align-none bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-3xl p-8 hover:bg-slate-800 transition-colors duration-300 flex flex-col justify-between"
+              className="w-[86%] shrink-0 snap-start md:w-auto md:shrink md:snap-align-none bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-3xl p-6 md:p-8 hover:bg-slate-800 transition-colors duration-300 flex flex-col justify-between"
             >
               <div>
                 <h3 className="text-[15px] font-medium text-slate-400 mb-6 flex items-center gap-3">
@@ -83,7 +84,7 @@ export default function SuccessStories() {
               </div>
             </div>
           ))}
-        </div>
+        </MobileCarousel>
         
       </div>
     </section>

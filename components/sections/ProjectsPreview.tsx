@@ -1,3 +1,4 @@
+import MobileCarousel from "@/components/CarouselControls";
 import Link from "next/link";
 import ReferenceArrow from "@/components/ReferenceArrow";
 import ProjectImage from "@/components/ProjectImage";
@@ -11,10 +12,10 @@ export default async function ProjectsPreview() {
   const homepageProjects = projects.slice(0, 6);
 
   return (
-    <section className="overflow-hidden md:overflow-visible py-16 md:py-24 bg-slate-50 relative">
+    <section className="overflow-hidden md:overflow-visible py-16 md:py-24 bg-white relative">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
         
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-14 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 md:mb-14 gap-6">
           <div className="max-w-2xl">
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">
               Neler <span style={{ color: brandColor }}>Yaptık</span>
@@ -32,7 +33,7 @@ export default async function ProjectsPreview() {
           </Link>
         </div>
 
-        <div role="region" aria-label="Neler yaptık projeleri" tabIndex={0} className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-5 scroll-px-6 focus-visible:outline-2 focus-visible:outline-[#933c81] md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:pb-0 md:snap-none lg:grid-cols-3">
+        <MobileCarousel label="Neler yaptık projeleri" className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-5 scroll-px-6 focus-visible:outline-2 focus-visible:outline-[#933c81] md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:pb-0 md:snap-none lg:grid-cols-3">
           {homepageProjects.map((project) => (
             <Link 
               href={`/referanslar/${project.slug}`} 
@@ -63,7 +64,7 @@ export default async function ProjectsPreview() {
               </div>
             </Link>
           ))}
-        </div>
+        </MobileCarousel>
       </div>
     </section>
   );

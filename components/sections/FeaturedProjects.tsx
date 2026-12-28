@@ -11,15 +11,15 @@ export default async function FeaturedProjects() {
   if (!featured.length) return null;
 
   return (
-    <section className="overflow-hidden md:overflow-visible py-16 md:py-24 bg-gradient-to-b from-[#faf7fb] to-white dark:from-slate-900 dark:to-slate-900 border-y border-[#933c81]/10 dark:border-slate-800">
+    <section className="overflow-hidden md:overflow-visible py-16 md:py-24 bg-white border-y border-slate-200/70">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
         
         {/* Başlık Alanı */}
         <div className="text-center mb-6 md:mb-20">
-          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">
             Dijital Dönüşümde Neler <span className="text-[#933c81]">Başardık?</span>
           </h2>
-          <p className="mt-4 max-w-2xl mx-auto text-[16px] text-slate-600 dark:text-slate-300 font-light leading-relaxed">
+          <p className="mt-4 max-w-2xl mx-auto text-[16px] text-slate-600 font-light leading-relaxed">
             Geleneksel sistemleri geride bıraktık. Next.js ve modern web mimarileriyle markaların dijital operasyonlarını nasıl otomatize ettiğimizi inceleyin.
           </p>
         </div>
@@ -29,12 +29,12 @@ export default async function FeaturedProjects() {
           {featured.map((project, index) => (
             <div 
               key={project.id} 
-              className={`flex w-[86%] shrink-0 snap-start flex-col gap-0 overflow-hidden rounded-3xl border border-[#933c81]/10 bg-white dark:bg-slate-900 dark:border-slate-700 md:bg-transparent md:dark:bg-transparent md:w-full md:gap-12 md:overflow-visible md:rounded-none md:border-0 md:items-center lg:flex-row lg:gap-20 ${
+              className={`flex w-[86%] shrink-0 snap-start flex-col gap-0 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm md:shadow-none md:bg-transparent md:w-full md:gap-12 md:overflow-visible md:rounded-none md:border-0 md:items-center lg:flex-row lg:gap-20 ${
                 index % 2 === 1 ? 'lg:flex-row-reverse' : ''
               }`}
             >
               {/* Görsel Alanı */}
-              <div className="relative aspect-[3/2] w-full shrink-0 overflow-hidden md:shrink md:aspect-auto md:h-[400px] md:rounded-3xl md:shadow-2xl md:shadow-slate-200/50 dark:shadow-slate-900/50 lg:w-1/2 lg:h-[480px] group">
+              <div className="relative aspect-[3/2] w-full shrink-0 overflow-hidden md:shrink md:aspect-auto md:h-[400px] md:rounded-3xl md:shadow-2xl md:shadow-slate-200/50 lg:w-1/2 lg:h-[480px] group">
                 <ProjectImage
                   src={project.image}
                   pending={project.imagePending}
@@ -51,22 +51,33 @@ export default async function FeaturedProjects() {
               </div>
 
               {/* İçerik ve Metrik Alanı */}
-              <div className="flex w-full flex-col gap-4 p-5 md:block md:flex-initial md:space-y-8 md:p-0 lg:w-1/2 lg:pr-8">
+              <div className="flex w-full flex-1 flex-col gap-3 p-5 md:block md:flex-initial md:space-y-8 md:p-0 lg:w-1/2 lg:pr-8">
                 <div>
-                  <h3 className="text-2xl md:text-4xl font-bold text-slate-900 dark:text-white mb-3 md:mb-6 leading-tight">
+                  <h3 className="text-xl md:text-4xl font-bold text-slate-900 mb-2 md:mb-6 leading-tight max-md:line-clamp-2 max-md:h-[3.25rem] max-md:leading-[1.625rem]">
                     {project.title}
                   </h3>
+                  <p className="max-md:line-clamp-3 max-md:h-[4.5rem] text-[15px] leading-6 text-slate-600 md:hidden">
+                    {project.shortDescription || project.description}
+                  </p>
                   {project.description && (
-                    <p className="text-[16px] text-slate-600 dark:text-slate-300 font-light leading-relaxed">
+                    <p className="hidden md:block text-[16px] text-slate-600 font-light leading-relaxed">
                       {project.description}
                     </p>
                   )}
                 </div>
                 
+                <div className="h-[2.75rem] border-t border-slate-100 pt-2 md:hidden">
+                  {project.technologies?.length ? (
+                    <>
+                      <p className="text-[11px] font-semibold leading-4 text-slate-500">Teknolojiler</p>
+                      <p className="truncate text-xs font-semibold leading-4 text-slate-800">{project.technologies.join(" · ")}</p>
+                    </>
+                  ) : null}
+                </div>
                 {project.technologies?.length ? (
-                  <div className="border-y border-slate-100 py-4 md:py-6 dark:border-slate-800">
+                  <div className="hidden border-y border-slate-100 py-6 md:block">
                     <p className="mb-2 text-xs font-semibold text-slate-500">Kullanılan teknolojiler</p>
-                    <p className="font-semibold text-slate-800 dark:text-slate-200">{project.technologies.join(" · ")}</p>
+                    <p className="font-semibold text-slate-800">{project.technologies.join(" · ")}</p>
                   </div>
                 ) : null}
 
@@ -74,7 +85,7 @@ export default async function FeaturedProjects() {
                 <div>
                   <Link 
                     href={`/referanslar/${project.slug}`}
-                    className="group inline-flex items-center gap-x-2 text-[14px] font-semibold text-white bg-slate-900 hover:bg-[#933c81] px-5 py-3 md:px-8 md:py-4 rounded-full transition-all duration-300 motion-safe:hover:-translate-y-1 shadow-lg hover:shadow-xl"
+                    className="group inline-flex w-full min-h-11 items-center justify-center gap-x-2 text-[14px] font-semibold text-white bg-[#933c81] hover:bg-[#7a316a] px-4 py-3 md:w-auto md:px-8 md:py-4 md:bg-slate-900 md:hover:bg-[#933c81] rounded-full transition-all duration-300 motion-safe:hover:-translate-y-1 shadow-sm md:shadow-lg md:hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#933c81]"
                   >
                     Vaka Analizini İncele
                     <ReferenceArrow className="size-[18px] transition-transform group-hover:translate-x-1 motion-reduce:transform-none" />

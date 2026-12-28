@@ -30,7 +30,7 @@ export default function SuccessStories() {
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-slate-900 relative overflow-hidden">
+    <section className="py-16 md:py-24 bg-[#201826] relative overflow-hidden">
       {/* Arka plan dekoratif elementleri */}
       <div className="absolute top-0 right-0 -translate-y-12 translate-x-1/3 w-[800px] h-[800px] bg-[#933c81]/10 rounded-full blur-[120px] pointer-events-none"></div>
       
@@ -54,7 +54,7 @@ export default function SuccessStories() {
           {stories.map((story, index) => (
             <div 
               key={index} 
-              className="w-[86%] shrink-0 snap-start md:w-auto md:shrink md:snap-align-none bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-3xl p-6 md:p-8 hover:bg-slate-800 transition-colors duration-300 flex flex-col justify-between"
+              className="w-[86%] shrink-0 snap-start md:w-auto md:shrink md:snap-align-none bg-white/[0.06] backdrop-blur-sm border border-white/10 rounded-3xl p-6 md:p-8 hover:bg-white/10 transition-colors duration-300 flex flex-col justify-between"
             >
               <div>
                 <h3 className="text-[15px] font-medium text-slate-400 mb-6 flex items-center gap-3">

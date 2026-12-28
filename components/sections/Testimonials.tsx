@@ -1,7 +1,7 @@
+import MobileCarousel from "@/components/CarouselControls";
 import Image from 'next/image';
 
 export default function Testimonials() {
-  const brandColor = "#933c81";
 
   // Yapay zeka ile kurumsal dile rafine edilmiş GERÇEK müşteri yorumları
   const reviews = [
@@ -71,15 +71,15 @@ export default function Testimonials() {
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-slate-950 relative overflow-hidden">
+    <section className="py-16 md:py-24 bg-slate-900 relative overflow-hidden">
       {/* Arka Plan Efektleri */}
       <div className="absolute -top-40 -right-40 w-96 h-96 bg-[#933c81] rounded-full mix-blend-multiply filter blur-3xl opacity-20 transition-transform duration-1000 animate-pulse"></div>
       <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-blue-900 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
 
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10 relative z-10">
-        <div className="text-center mb-10 md:mb-20">
-          <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-6">
-            Müşterilerimiz <span style={{ color: brandColor }}>Ne Diyor?</span>
+        <div className="text-center mb-6 md:mb-20">
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-6">
+            Müşterilerimiz <span style={{ color: "#e890d6" }}>Ne Diyor?</span>
           </h2>
           <p className="text-lg text-slate-400 font-light max-w-2xl mx-auto leading-relaxed">
             Farklı sektörlerden markalar, zorlu dijital dönüşüm süreçlerinde ve altyapı operasyonlarında neden Ela Teknoloji'ye güveniyor?
@@ -87,7 +87,7 @@ export default function Testimonials() {
         </div>
 
         {/* Mobilde kaydırmalı yorumlar, masaüstünde grid */}
-        <div role="region" aria-label="Müşteri yorumları" tabIndex={0} className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-5 scroll-px-6 focus-visible:outline-2 focus-visible:outline-[#e890d6] md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:pb-0 md:snap-none lg:grid-cols-3">
+        <MobileCarousel label="Müşteri yorumları" dark className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-5 scroll-px-6 focus-visible:outline-2 focus-visible:outline-[#e890d6] md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:pb-0 md:snap-none lg:grid-cols-3">
           {reviews.map((review) => (
             <div 
               key={review.id} 
@@ -121,12 +121,12 @@ export default function Testimonials() {
                 </div>
                 <div>
                   <h4 className="text-white font-semibold text-[15px]">{review.name}</h4>
-                  <p className="text-[#933c81] text-[13px] font-medium tracking-wide">{review.company}</p>
+                  <p className="text-[#e890d6] text-[13px] font-medium tracking-wide">{review.company}</p>
                 </div>
               </div>
             </div>
           ))}
-        </div>
+        </MobileCarousel>
 
         {/* Google Reviews Güven Rozeti */}
         <div className="mt-8 md:mt-16 flex justify-center">

@@ -1,3 +1,4 @@
+import MobileCarousel from "@/components/CarouselControls";
 import ProjectImage from '@/components/ProjectImage';
 import Link from 'next/link';
 import ReferenceArrow from '@/components/ReferenceArrow';
@@ -10,11 +11,11 @@ export default async function FeaturedProjects() {
   if (!featured.length) return null;
 
   return (
-    <section className="overflow-hidden md:overflow-visible py-16 md:py-24 bg-white dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800">
+    <section className="overflow-hidden md:overflow-visible py-16 md:py-24 bg-gradient-to-b from-[#faf7fb] to-white dark:from-slate-900 dark:to-slate-900 border-y border-[#933c81]/10 dark:border-slate-800">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
         
         {/* Başlık Alanı */}
-        <div className="text-center mb-10 md:mb-20">
+        <div className="text-center mb-6 md:mb-20">
           <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             Dijital Dönüşümde Neler <span className="text-[#933c81]">Başardık?</span>
           </h2>
@@ -24,11 +25,11 @@ export default async function FeaturedProjects() {
         </div>
 
         {/* Projeler Listesi */}
-        <div role="region" aria-label="Dijital dönüşüm projeleri" tabIndex={0} className="-mx-6 flex items-start snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-5 scroll-px-6 focus-visible:outline-2 focus-visible:outline-[#933c81] md:mx-0 md:block md:space-y-32 md:overflow-visible md:px-0 md:pb-0 md:snap-none">
+        <MobileCarousel label="Dijital dönüşüm projeleri" className="-mx-6 flex items-stretch snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-5 scroll-px-6 focus-visible:outline-2 focus-visible:outline-[#933c81] md:mx-0 md:block md:space-y-32 md:overflow-visible md:px-0 md:pb-0 md:snap-none">
           {featured.map((project, index) => (
             <div 
               key={project.id} 
-              className={`flex w-[86%] shrink-0 snap-start flex-col gap-0 overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-700 md:w-full md:gap-12 md:overflow-visible md:rounded-none md:border-0 md:items-center lg:flex-row lg:gap-20 ${
+              className={`flex w-[86%] shrink-0 snap-start flex-col gap-0 overflow-hidden rounded-3xl border border-[#933c81]/10 bg-white dark:bg-slate-900 dark:border-slate-700 md:bg-transparent md:dark:bg-transparent md:w-full md:gap-12 md:overflow-visible md:rounded-none md:border-0 md:items-center lg:flex-row lg:gap-20 ${
                 index % 2 === 1 ? 'lg:flex-row-reverse' : ''
               }`}
             >
@@ -82,7 +83,7 @@ export default async function FeaturedProjects() {
               </div>
             </div>
           ))}
-        </div>
+        </MobileCarousel>
       </div>
     </section>
   );

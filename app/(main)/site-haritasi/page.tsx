@@ -120,6 +120,7 @@ export default async function SitemapPage() {
               <Link href="/neler-yaptik" className="hover:text-[#933c81] transition-colors">Başarı Hikayeleri</Link>
             </h2>
             <ul className="space-y-3 max-h-[800px] overflow-y-auto pr-4 custom-scrollbar">
+              <li><Link href="/basari-hikayeleri/dietbox" className="font-semibold text-[#933c81] underline underline-offset-4">DietBox · Siparişten mutfağa proje hikâyesi</Link></li>
               {projectsData.map((project) => (
                 <li key={project.id}>
                   <Link href={`/referanslar/${project.slug}`} className="text-slate-600 hover:text-[#933c81] transition-colors flex items-start gap-2">

@@ -24,7 +24,7 @@ export default async function FeaturedProjects() {
         </div>
 
         {/* Projeler Listesi */}
-        <div role="region" aria-label="Dijital dönüşüm projeleri" tabIndex={0} className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-5 scroll-px-6 focus-visible:outline-2 focus-visible:outline-[#933c81] md:mx-0 md:block md:space-y-32 md:overflow-visible md:px-0 md:pb-0 md:snap-none">
+        <div role="region" aria-label="Dijital dönüşüm projeleri" tabIndex={0} className="-mx-6 flex items-start snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-5 scroll-px-6 focus-visible:outline-2 focus-visible:outline-[#933c81] md:mx-0 md:block md:space-y-32 md:overflow-visible md:px-0 md:pb-0 md:snap-none">
           {featured.map((project, index) => (
             <div 
               key={project.id} 
@@ -50,7 +50,7 @@ export default async function FeaturedProjects() {
               </div>
 
               {/* İçerik ve Metrik Alanı */}
-              <div className="flex w-full flex-1 flex-col gap-5 p-5 md:block md:flex-initial md:space-y-8 md:p-0 lg:w-1/2 lg:pr-8">
+              <div className="flex w-full flex-col gap-4 p-5 md:block md:flex-initial md:space-y-8 md:p-0 lg:w-1/2 lg:pr-8">
                 <div>
                   <h3 className="text-2xl md:text-4xl font-bold text-slate-900 dark:text-white mb-3 md:mb-6 leading-tight">
                     {project.title}
@@ -70,7 +70,7 @@ export default async function FeaturedProjects() {
                 ) : null}
 
                 {/* Yönlendirme Butonu */}
-                <div className="max-md:mt-auto">
+                <div>
                   <Link 
                     href={`/referanslar/${project.slug}`}
                     className="group inline-flex items-center gap-x-2 text-[14px] font-semibold text-white bg-slate-900 hover:bg-[#933c81] px-5 py-3 md:px-8 md:py-4 rounded-full transition-all duration-300 motion-safe:hover:-translate-y-1 shadow-lg hover:shadow-xl"

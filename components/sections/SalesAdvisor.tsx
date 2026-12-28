@@ -1,254 +1,141 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { trackLeadEvent } from "@/components/ContactEventTracker";
-import { createClient } from "@supabase/supabase-js";
+import { calculateReport, initialSelection, projectTypes, scopes, designs, languages, extras, type ProjectSelection } from "@/lib/project-pricing";
 
-// Rapor Şablonları (Fiyat bilgisi e-posta için tutuluyor)
-const reportTemplates = {
-  starter: {
-    title: "Hızlı Kurumsal Çıkış Stratejisi",
-    price: "15.000 TL - 25.000 TL",
-    timeline: "1-2 Hafta",
-    features: ["Mobil Uyumlu Modern Tasarım", "SEO Dostu CMS Altyapısı", "Hızlı Açılış Süresi", "Temel Güvenlik Protokolleri"],
-    content: "İşletmenizin dijital dünyadaki ilk adımlarında hız ve verimlilik önceliğimizdir. Optimize edilmiş CMS mimarimiz ile gereksiz kod yükünden arınmış, hızlı açılan, mobil uyumlu ve arama motoru dostu bir altyapı kuruyoruz."
-  },
-  professional: {
-    title: "Premium Kurumsal Mimari Stratejisi",
-    price: "35.000 TL - 60.000 TL",
-    timeline: "3-4 Hafta",
-    features: ["Next.js Headless Mimari", "Özel UI/UX Tasarım", "Gelişmiş Performans Optimizasyonu", "Kurumsal Güvenlik Altyapısı"],
-    content: "Performans odaklı 'Headless' mimari ile sektörde fark yaratın. Marka prestijinizi yansıtan, yüksek güvenlikli, ölçeklenebilir ve kurumsal kimliğinizle tam uyumlu özel bir web deneyimi sunuyoruz."
-  },
-  ecommerce: {
-    title: "Gelişmiş E-Ticaret Stratejisi",
-    price: "50.000 TL +",
-    timeline: "4-6 Hafta",
-    features: ["Yüksek Dönüşümlü Satış Hunisi", "Güvenli Ödeme Entegrasyonları", "Gelişmiş Stok/Sipariş Yönetimi", "Terk Edilmiş Sepet Kurtarma"],
-    content: "Doğrudan satış hacminizi artırmak için tasarlanan yüksek dönüşümlü e-ticaret altyapısı. Güvenli ödeme sistemleri, stok yönetimi ve kullanıcıyı satın almaya yönlendiren akıllı satış hunileri ile kurguluyoruz."
-  },
-  enterprise: {
-    title: "Kurumsal Dijital Dönüşüm Stratejisi",
-    price: "Özel Fiyatlandırma",
-    timeline: "6+ Hafta",
-    features: ["Uçtan Uca Süreç Otomasyonu", "Supabase / Özel API Entegrasyonları", "CRM ve ERP Bağlantıları", "Sınırsız Ölçeklenebilirlik"],
-    content: "Karmaşık iş süreçlerinizi dijitalleştirmek ve otomasyon sağlamak için özel yazılım mimarisi. Supabase ve Next.js tabanlı, veri güvenliği yüksek ve uçtan uca dijital dönüşüm çözümü."
-  }
-};
+const stepTitles = ["Proje türü", "Kapsam", "Tasarım ve dil", "Ek özellikler"];
+const optionClass = (active: boolean) => "rounded-xl border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#933c81] " + (active ? "border-[#933c81] bg-[#933c81]/5 ring-1 ring-[#933c81]" : "border-slate-200 bg-white hover:border-[#933c81]/70");
+const buttonClass = "rounded-xl bg-[#933c81] px-5 py-3 text-white font-semibold hover:bg-[#713063] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#933c81] disabled:opacity-50";
+const mutedButton = "rounded-xl border border-slate-300 px-5 py-3 text-slate-800 font-semibold hover:bg-slate-100";
 
-const questions = [
-  { id: "q1", title: "🎯 Bu projeyle ulaşmak istediğiniz en önemli hedef nedir?", options: [
-      { id: "lead_gen", label: "Daha fazla müşteri ve talep kazanmak", score: 10, segment: "professional" },
-      { id: "ecommerce", label: "İnternetten doğrudan satış yapmak", score: 20, segment: "ecommerce" },
-      { id: "branding", label: "Marka prestijimi ve güvenilirliğimi artırmak", score: 10, segment: "professional" },
-      { id: "automation", label: "İş süreçlerimi dijitalleştirmek (CRM/ERP)", score: 30, segment: "enterprise" },
-  ]},
-  { id: "q2", title: "🏢 İşletmenizi en iyi hangisi tanımlar?", options: [
-      { id: "small", label: "Küçük işletme / Yeni kuruluyor", score: 5, segment: "starter" },
-      { id: "kobi", label: "Büyüyen KOBİ / Yerel ağ", score: 15, segment: "professional" },
-      { id: "enterprise", label: "Kurumsal / Çok Şubeli / Uluslararası", score: 30, segment: "enterprise" },
-  ]},
-  { id: "q3", title: "💰 Projede sizin için en önemli öncelik hangisi?", options: [
-      { id: "budget", label: "En uygun maliyet ve hızlı kurulum", score: 0, segment: "starter" },
-      { id: "balance", label: "Fiyat / Performans dengesi", score: 10, segment: "professional" },
-      { id: "quality", label: "Uzun ömürlü ve premium kalite", score: 20, segment: "professional" },
-      { id: "tech", label: "En gelişmiş teknoloji (Özel Yazılım/API)", score: 30, segment: "enterprise" },
-  ]}
-];
+function Icon({ name, className = "size-5" }: { name: string; className?: string }) {
+  const paths: Record<string, string> = { arrow: "M5 12h14m-6-6 6 6-6 6", back: "M19 12H5m6-6-6 6 6 6", check: "m5 12 4 4L19 6", download: "M12 3v12m-5-5 5 5 5-5M5 19h14", mail: "M3 5h18v14H3zM3 5l9 7 9-7", message: "M21 11a8 8 0 0 1-8 8H5l1.8-3A8 8 0 1 1 21 11Z", refresh: "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" };
+  return <svg aria-hidden="true" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]} /></svg>;
+}
 
 export default function SalesAdvisor() {
-  const brandColor = "#933c81";
-  const [step, setStep] = useState(0); 
-  const [answers, setAnswers] = useState<Record<string, any>>({});
-  const [leadData, setLeadData] = useState({ name: "", email: "", phone: "" });
-  const [isLoading, setIsLoading] = useState(false);
-  const [finalReport, setFinalReport] = useState<any>(null);
+  const [selection, setSelection] = useState<ProjectSelection>(initialSelection);
+  const [step, setStep] = useState(0);
+  const [leadData, setLeadData] = useState({ name: "", email: "", phone: "", website: "" });
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "saved" | "error">("idle");
+  const [message, setMessage] = useState("");
+  const [showForm, setShowForm] = useState(false);
+  const formRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const report = calculateReport(selection);
+  const isResult = step === stepTitles.length;
 
-  const calculateFinalSegment = () => {
-    const answersArr = Object.values(answers);
-    
-    if (answersArr.some(ans => ans.id === 'automation' || ans.id === 'tech')) return { id: "enterprise", title: "Enterprise & Otomasyon" };
-    if (answersArr.some(ans => ans.segment === 'ecommerce')) return { id: "ecommerce", title: "Gelişmiş E-Ticaret" };
-    
-    let totalScore = 0; 
-    answersArr.forEach(ans => totalScore += ans.score);
-    
-    if (totalScore >= 25) return { id: "professional", title: "Premium Kurumsal Mimari" };
-    
-    return { id: "starter", title: "Hızlı Kurumsal Çıkış" };
-  };
-
-  const currentSegment = calculateFinalSegment();
-
-  const handleSelect = (questionId: string, option: any) => {
-    setAnswers(prev => ({ ...prev, [questionId]: option }));
-    if (step < questions.length - 1) setStep(step + 1);
-    else { setStep(step + 1); setTimeout(() => setStep(prev => prev + 1), 1000); }
-  };
-
-  const handleBack = () => {
-    if (step > 0) setStep(step - 1);
-  };
-
-  const handleFormSubmit = async () => {
-    if (!leadData.name || !leadData.email) { alert("Lütfen bilgileri eksiksiz doldurun."); return; }
-    setIsLoading(true);
-    const template = reportTemplates[currentSegment.id as keyof typeof reportTemplates] || reportTemplates.starter;
-    
-    const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
-    const { error: insertError } = await supabase.from('leads').insert([{
-      full_name: leadData.name, email: leadData.email, phone: leadData.phone,
-      segment: currentSegment.id, ai_report: `${template.title} | ${template.price}`
-    }]);
-
-    let emailSent = false;
-    try {
-      const response = await fetch('/api/send-proposal', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: leadData.name,
-          email: leadData.email,
-          phone: leadData.phone,
-          reportTemplate: template // Fiyat bilgisi mail için arka plana gidiyor
-        })
-      });
-      emailSent = response.ok && (await response.json().catch(() => null))?.success === true;
-    } catch (err) {
-      console.error("Mail tetiklenirken hata oluştu:", err);
+  useEffect(() => {
+    const type = new URLSearchParams(window.location.search).get("proje");
+    const preselected = projectTypes.find(item => item.id === type);
+    if (preselected) {
+      setSelection(prev => ({ ...prev, type: preselected.id }));
+      setStep(1);
     }
+  }, []);
 
-    if (!insertError || emailSent) trackLeadEvent("generate_lead", "price_advisor");
-    setFinalReport({...template, ...leadData});
-    setStep(questions.length + 3);
-    setIsLoading(false);
+  const changeStep = (next: number) => {
+    setStep(next);
+    setShowForm(false);
+    setStatus("idle");
+    setMessage("");
+    // Heading is focusable without adding it to normal tab order.
+    requestAnimationFrame(() => headingRef.current?.focus({ preventScroll: true }));
   };
+  const restart = () => { setSelection(initialSelection); changeStep(0); };
+  const chooseType = (type: ProjectSelection["type"]) => {
+    setSelection({ ...initialSelection, type });
+    changeStep(1);
+  };
+  const toggleExtra = (id: ProjectSelection["extras"][number]) => setSelection(prev => ({ ...prev, extras: prev.extras.includes(id) ? prev.extras.filter(x => x !== id) : [...prev.extras, id] }));
+  const whatsapp = "https://wa.me/905072742062?text=" + encodeURIComponent(["Merhaba Ela Teknoloji, proje keşif motorunu kullandım.", "Proje: " + report.title, "Paket bütçesi: " + report.price, "Seçimler: " + report.scope.join(", "), ...(report.separate.length ? ["Ayrıca değerlendirilecek: " + report.separate.join(", ")] : []), "Kesin teklif almak istiyorum."].join("\n"));
+
+  async function submitLead(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (status === "sending" || status === "success" || status === "saved") return;
+    setStatus("sending"); setMessage("");
+    try {
+      const response = await fetch("/api/send-proposal", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...leadData, selection }) });
+      const result = await response.json().catch(() => null);
+      if (result?.leadSaved || result?.emailSent) trackLeadEvent("generate_lead", "price_advisor");
+      if (response.ok && result?.emailSent) {
+        setStatus("success"); setMessage("Raporunuz e-posta adresinize gönderildi. Gelen kutunuzu ve spam klasörünüzü kontrol edebilirsiniz.");
+      } else {
+        setStatus(result?.leadSaved ? "saved" : "error"); setMessage(result?.leadSaved ? "Talebiniz kaydedildi ancak e-posta gönderilemedi. Raporu PDF olarak kaydedebilir veya WhatsApp üzerinden bize ulaşabilirsiniz." : result?.error || "Rapor gönderilemedi. Lütfen tekrar deneyin veya WhatsApp üzerinden iletişim kurun.");
+      }
+    } catch {
+      setStatus("error"); setMessage("Bağlantı kurulamadı. Ekrandaki raporu PDF olarak kaydedebilirsiniz.");
+    }
+  }
 
   return (
-    <div className="bg-white p-6 md:p-10 lg:p-12 max-w-4xl mx-auto rounded-[2rem] shadow-2xl relative">
-      
-      {step < questions.length && (
-         <div className="mb-8">
-            <div className="flex justify-between items-center mb-3">
-              {step > 0 ? (
-                <button onClick={handleBack} className="text-sm font-semibold text-slate-500 hover:text-[#933c81] flex items-center transition-colors">
-                  <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"></path></svg>
-                  Geri
-                </button>
-              ) : <div></div>}
-              <div className="text-xs font-bold text-slate-400">ADIM {step + 1} / {questions.length}</div>
-            </div>
-            <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-              <div className="h-full rounded-full transition-all duration-500" style={{ width: `${((step + 1) / questions.length) * 100}%`, backgroundColor: brandColor }}></div>
-            </div>
-         </div>
-      )}
-
-      {step < questions.length && (
-        <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-          <h3 className="text-2xl md:text-3xl font-extrabold text-slate-900 mb-8">{questions[step].title}</h3>
-          <div className="grid gap-4">
-            {questions[step].options.map((opt, i) => (
-              <button key={i} onClick={() => handleSelect(questions[step].id, opt)} className="p-5 border-2 border-slate-100 rounded-2xl text-left hover:border-[#933c81] hover:bg-[#933c81]/5 transition-all font-medium text-slate-700">
-                {opt.label}
-              </button>
-            ))}
+    <div className="bg-white border border-slate-200 rounded-3xl p-4 sm:p-7 lg:p-10 max-w-5xl mx-auto">
+      <style>{`@media print {
+        body *:not(:has(#ela-project-report)):not(#ela-project-report):not(#ela-project-report *) { display: none !important; }
+        body, body *:has(#ela-project-report) { display: block !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; width: 100% !important; max-width: none !important; position: static !important; overflow: visible !important; }
+        #ela-project-report { position: static !important; width: 100% !important; max-width: none !important; padding: 20px !important; font-size: 12px !important; background: white !important; color: black !important; }
+        #ela-project-report [data-no-print], #ela-project-report [data-no-print] * { display: none !important; visibility: hidden !important; }
+        #ela-project-report h2, #ela-project-report h3 { break-after: avoid; }
+        #ela-project-report li, #ela-project-report .report-tile { break-inside: avoid; }
+      }`}</style>
+      {!isResult ? (
+        <div>
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <button type="button" onClick={() => changeStep(step - 1)} disabled={step === 0} className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 disabled:invisible"><Icon name="back" />Geri</button>
+            <span className="text-sm font-semibold text-slate-600">Adım {step + 1} / {stepTitles.length}</span>
           </div>
+          <div role="progressbar" aria-label="Proje keşfi ilerleme" aria-valuenow={step + 1} aria-valuemin={0} aria-valuemax={stepTitles.length} className="h-2 rounded-full bg-slate-100 overflow-hidden mb-5">
+            <div className="h-full rounded-full bg-[#933c81] transition-[width] duration-300" style={{ width: ((step + 1) / stepTitles.length * 100) + "%" }} />
+          </div>
+          <ol className="grid grid-cols-4 gap-1 mb-8 text-center text-[11px] sm:text-xs font-medium text-slate-600">
+            {stepTitles.map((title, index) => <li key={title} aria-current={index === step ? "step" : undefined} className={index === step ? "text-[#933c81] font-bold" : ""}>{title}</li>)}
+          </ol>
+          {step === 0 && <><h3 ref={headingRef} tabIndex={-1} className="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Ne tür bir proje planlıyorsunuz?</h3><p className="text-slate-600 mb-5">İhtiyacınıza en yakın seçeneği seçin.</p><div className="grid sm:grid-cols-2 gap-3">{projectTypes.map(item => <button type="button" key={item.id} className={optionClass(selection.type === item.id)} onClick={() => chooseType(item.id)}><span className="block font-semibold text-slate-900">{item.label}</span><span className="block text-sm text-slate-600 mt-1">{item.description}</span></button>)}</div></>}
+          {step === 1 && <><h3 ref={headingRef} tabIndex={-1} className="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Proje kapsamı ne kadar geniş?</h3><p className="text-slate-600 mb-5">{selection.type === "crm" || selection.type === "custom" ? "Kapsamı kabaca seçin; özel yazılımda kesin tutar analizle belirlenir." : selection.type === "ecommerce" ? "Ürün yapısı ve operasyon kapsamını düşünerek seçin." : "Tahmini sayfa sayısı ve içerik ihtiyaçlarınızı düşünün."}</p><div className="grid sm:grid-cols-2 gap-3">{scopes.map(item => <button type="button" key={item.id} aria-pressed={selection.scope === item.id} className={optionClass(selection.scope === item.id)} onClick={() => setSelection(prev => ({ ...prev, scope: item.id }))}><span className="block font-semibold text-slate-900">{item.label}</span><span className="block text-sm text-slate-600 mt-1">{item.description}</span></button>)}</div></>}
+          {step === 2 && <><h3 ref={headingRef} tabIndex={-1} className="text-2xl sm:text-3xl font-bold text-slate-900 mb-5">Tasarım ve dil tercihleri</h3><fieldset><legend className="font-semibold text-slate-800 mb-3">Tasarım yaklaşımı</legend><div className="grid sm:grid-cols-3 gap-3">{designs.map(item => <button type="button" key={item.id} aria-pressed={selection.design === item.id} className={optionClass(selection.design === item.id)} onClick={() => setSelection(prev => ({ ...prev, design: item.id }))}><span className="block font-semibold text-slate-900">{item.label}</span><span className="block text-sm text-slate-600 mt-1">{item.description}</span></button>)}</div></fieldset><fieldset className="mt-6"><legend className="font-semibold text-slate-800 mb-3">Dil seçenekleri</legend><div className="grid sm:grid-cols-2 gap-3">{languages.map(item => <button type="button" key={item.id} aria-pressed={selection.language === item.id} className={optionClass(selection.language === item.id)} onClick={() => setSelection(prev => ({ ...prev, language: item.id }))}><span className="block font-semibold text-slate-900">{item.label}</span><span className="block text-sm text-slate-600 mt-1">{item.description}</span></button>)}</div></fieldset></>}
+          {step === 3 && <><h3 ref={headingRef} tabIndex={-1} className="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Hangi ek özelliklere ihtiyaç duyuyorsunuz?</h3><p className="text-slate-600 mb-5">Birden fazla özellik seçebilir veya seçim yapmadan devam edebilirsiniz.</p><div className="grid sm:grid-cols-2 gap-3">{extras.map(item => <label key={item.id} className={optionClass(selection.extras.includes(item.id)) + " flex items-start gap-3 cursor-pointer"}><input type="checkbox" className="mt-1 size-5 shrink-0 accent-[#933c81]" checked={selection.extras.includes(item.id)} onChange={() => toggleExtra(item.id)} /><span><span className="block font-semibold text-slate-900">{item.label}</span><span className="block text-sm text-slate-600 mt-1">{item.description}</span></span></label>)}</div></>}
+          {step > 0 && <div className="flex justify-end mt-7"><button type="button" className={buttonClass + " inline-flex items-center gap-2"} onClick={() => changeStep(step + 1)}>{step === 3 ? "Bütçemi hesapla" : "Devam et"}<Icon name="arrow" /></button></div>}
         </div>
-      )}
-
-      {step === questions.length && (
-        <div className="text-center py-16 animate-pulse">
-           <div className="w-16 h-16 border-4 border-[#933c81] border-t-transparent rounded-full animate-spin mx-auto mb-6"></div>
-           <h3 className="text-2xl font-bold text-slate-900">Yanıtlarınız Analiz Ediliyor...</h3>
-        </div>
-      )}
-
-      {step === questions.length + 1 && (
-        <div className="text-center py-10 animate-in zoom-in-95 duration-500">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-green-100 text-green-700 text-sm font-bold tracking-wide uppercase mb-4">Analiz Tamamlandı</span>
-            <h3 className="text-3xl font-bold mb-4 text-slate-900">İdeal Mimari: <span className="text-[#933c81]">{currentSegment.title}</span></h3>
-            <p className="text-slate-500 mb-8 max-w-lg mx-auto">Size özel hazırlanan maliyet ve strateji raporunu iletebilmemiz için lütfen iletişim bilgilerinizi girin.</p>
-            <div className="flex justify-center gap-4">
-               <button onClick={handleBack} className="px-6 py-3 text-slate-500 font-bold hover:text-slate-900">Geri Dön</button>
-               <button onClick={() => setStep(step + 1)} className="px-8 py-3 bg-[#933c81] text-white rounded-xl font-bold shadow-lg shadow-[#933c81]/30 hover:-translate-y-1 transition-transform">Raporu Hazırla</button>
+      ) : (
+        <div>
+          <article id="ela-project-report" className="space-y-6">
+            <div className="flex justify-between gap-4 items-start">
+              <div><p className="font-semibold text-[#933c81] text-sm">Ela Teknoloji · 2027 Proje Raporu</p><h3 ref={headingRef} tabIndex={-1} className="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">{report.title}</h3><p className="text-slate-600 mt-2 leading-7">{report.content}</p></div>
+              <button type="button" data-no-print onClick={restart} className="text-slate-600 hover:text-[#933c81] shrink-0 flex items-center gap-1 text-sm"><Icon name="refresh" /><span className="hidden sm:inline">Yeni analiz</span><span className="sr-only sm:hidden">Yeni analiz</span></button>
             </div>
-        </div>
-      )}
-
-      {step === questions.length + 2 && (
-        <div className="space-y-5 max-w-md mx-auto animate-in fade-in slide-in-from-right-8 duration-500">
-          <div className="text-center mb-6">
-            <h3 className="text-2xl font-bold text-slate-900">Raporunuz Hazır!</h3>
-            <p className="text-slate-500 text-sm mt-2">Detaylı teklif dosyanızı göndereceğimiz adresi girin.</p>
-          </div>
-          <div>
-            <label className="block text-sm font-bold text-slate-700 mb-1">Adınız Soyadınız</label>
-            <input type="text" className="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#933c81] outline-none transition-all" onChange={e => setLeadData({...leadData, name: e.target.value})} />
-          </div>
-          <div>
-             <label className="block text-sm font-bold text-slate-700 mb-1">E-Posta Adresiniz</label>
-             <input type="email" className="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#933c81] outline-none transition-all" onChange={e => setLeadData({...leadData, email: e.target.value})} />
-          </div>
-          <div>
-             <label className="block text-sm font-bold text-slate-700 mb-1">Telefon Numaranız</label>
-             <input type="tel" className="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#933c81] outline-none transition-all" onChange={e => setLeadData({...leadData, phone: e.target.value})} />
-          </div>
-          <button onClick={handleFormSubmit} disabled={isLoading} className="w-full p-4 bg-slate-900 text-white rounded-xl font-bold text-lg hover:bg-slate-800 transition-colors shadow-xl mt-4 flex justify-center items-center gap-2">
-            {isLoading ? <span className="animate-pulse">Rapor Oluşturuluyor...</span> : "Ücretsiz Raporumu Gönder"}
-          </button>
-        </div>
-      )}
-
-      {step === questions.length + 3 && finalReport && (
-        <div className="animate-in fade-in zoom-in-95 duration-500">
-          
-          <div className="bg-green-50 border border-green-200 rounded-2xl p-4 flex items-start gap-4 mb-8">
-            <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center shrink-0 text-green-600">
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
+            <div className="grid sm:grid-cols-3 gap-3">
+              <div className="report-tile p-5 rounded-2xl bg-[#933c81]/5 border border-[#933c81]/20"><p className="text-sm font-medium text-slate-700">Tahmini paket bütçesi</p><p className="text-xl sm:text-2xl font-bold text-[#933c81] mt-2">{report.price}</p></div>
+              <div className="report-tile p-5 rounded-2xl bg-slate-50 border border-slate-200"><p className="text-sm font-medium text-slate-700">Yıllık yenileme (2. yıl)</p><p className="text-xl font-bold text-slate-900 mt-2">{report.renewal}</p></div>
+              <div className="report-tile p-5 rounded-2xl bg-slate-50 border border-slate-200"><p className="text-sm font-medium text-slate-700">Teslim süresi</p><p className="text-xl font-bold text-slate-900 mt-2">{report.timeline}</p></div>
             </div>
-            <div>
-              <h4 className="font-bold text-green-800">Detaylı Rapor Gönderildi</h4>
-              <p className="text-sm text-green-700 mt-1">Sayın {finalReport.name}, fiyat teklifi ve strateji raporunuzu <strong>{finalReport.email}</strong> adresine başarıyla ilettik. Lütfen gelen kutunuzu (ve spam klasörünü) kontrol edin.</p>
+            <div className="grid md:grid-cols-2 gap-5">
+              <section><h4 className="font-bold text-slate-900 mb-3">Proje seçimleriniz</h4><ul className="list-disc pl-5 text-sm text-slate-700 space-y-1.5">{report.scope.map((item, i) => <li key={i}>{item}</li>)}</ul></section>
+              <section><h4 className="font-bold text-slate-900 mb-3">Önerilen kapsam</h4><ul className="space-y-2 text-sm text-slate-700">{report.features.map(item => <li key={item} className="flex items-center gap-2"><Icon name="check" className="size-4 shrink-0 text-[#933c81]" />{item}</li>)}</ul></section>
             </div>
+            {report.separate.length > 0 && <section className="rounded-xl border border-amber-200 bg-amber-50 p-4"><h4 className="font-semibold text-amber-950">Ayrıca tekliflendirilecek kapsam</h4><ul className="list-disc pl-5 text-amber-950 text-sm mt-2 space-y-1">{report.separate.map(item => <li key={item}>{item}</li>)}</ul></section>}
+            <p className="text-sm text-slate-600 leading-6">{report.note}</p>
+            <p className="text-sm text-slate-600">www.eladesign.org · 0216 576 58 26</p>
+          </article>
+          <div className="grid sm:grid-cols-2 gap-3 mt-6 border-t border-slate-200 pt-6">
+            <button type="button" className={buttonClass + " inline-flex items-center justify-center gap-2"} onClick={() => { setShowForm(true); requestAnimationFrame(() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" })); }}><Icon name="mail" />Detaylı raporu e-posta ile al</button>
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-emerald-700 text-white px-5 py-3 font-semibold flex items-center justify-center gap-2 hover:bg-emerald-800"><Icon name="message" />WhatsApp ile teklif al</a>
+            <button type="button" className={mutedButton + " inline-flex items-center justify-center gap-2"} onClick={() => window.print()}><Icon name="download" />Raporu PDF olarak kaydet</button>
+            <button type="button" className={mutedButton + " inline-flex items-center justify-center gap-2"} onClick={() => changeStep(3)}><Icon name="back" />Seçimleri düzenle</button>
           </div>
-
-          <div className="text-center mb-8">
-             <h3 className="text-sm font-bold text-slate-400 tracking-widest uppercase mb-2">Yönetici Özeti</h3>
-             <h2 className="text-3xl md:text-4xl font-extrabold text-[#933c81]">{finalReport.title}</h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-6 mb-8">
-            <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex flex-col justify-center items-center text-center">
-              <div className="text-slate-500 font-semibold mb-2 text-sm">TAHMİNİ BÜTÇE</div>
-              {/* EKRANDA GÖRÜNMEYEN, E-POSTAYA GİDEN FİYAT ALANI */}
-              <div className="text-lg font-bold text-[#933c81] bg-[#933c81]/10 px-4 py-2 rounded-lg">E-Postanıza İletildi 📩</div>
-            </div>
-            <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex flex-col justify-center items-center text-center">
-              <div className="text-slate-500 font-semibold mb-2 text-sm">PROJE SÜRESİ</div>
-              <div className="text-2xl font-black text-slate-900">{finalReport.timeline}</div>
-            </div>
-          </div>
-
-          <div className="mb-8">
-            <h4 className="font-bold text-slate-900 mb-4 text-lg">Bu Mimari Size Ne Sağlar?</h4>
-            <p className="text-slate-600 leading-relaxed mb-6">{finalReport.content}</p>
-            
-            <ul className="grid sm:grid-cols-2 gap-3">
-              {finalReport.features.map((feature: string, idx: number) => (
-                <li key={idx} className="flex items-center text-sm font-medium text-slate-700 bg-slate-50 p-3 rounded-lg border border-slate-100">
-                  <svg className="w-4 h-4 text-[#933c81] mr-2 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"></path></svg>
-                  {feature}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-4 pt-6 border-t border-slate-100">
-             <button onClick={() => window.location.reload()} className="flex-1 py-4 bg-slate-100 text-slate-700 rounded-xl font-bold hover:bg-slate-200 transition-colors">Yeni Analiz Yap</button>
-             <a href="tel:+905072742062" className="flex-1 py-4 bg-[#933c81] text-white rounded-xl font-bold hover:bg-[#7a316a] transition-colors text-center shadow-lg shadow-[#933c81]/20">Hemen Görüşelim</a>
-          </div>
-
+          {showForm && <div ref={formRef} className="mt-6 rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-7">
+            <h4 className="font-bold text-slate-900 text-lg">Detaylı proje raporunuzu alın</h4><p className="text-sm text-slate-600 mt-2 mb-5">Raporu e-posta adresinize gönderelim. Dilerseniz çıktı alarak PDF olarak saklayabilirsiniz.</p>
+            <form onSubmit={submitLead} className="space-y-4">
+              <div><label htmlFor="price-name" className="block font-medium text-sm mb-1 text-slate-800">Adınız soyadınız</label><input id="price-name" autoComplete="name" required maxLength={100} value={leadData.name} onChange={e => { setLeadData(prev => ({ ...prev, name: e.target.value })); setStatus("idle"); }} className="w-full rounded-xl border border-slate-300 bg-white p-3 focus:ring-2 focus:ring-[#933c81] outline-none" /></div>
+              <div><label htmlFor="price-email" className="block font-medium text-sm mb-1 text-slate-800">E-posta adresiniz</label><input id="price-email" autoComplete="email" type="email" required maxLength={254} value={leadData.email} onChange={e => { setLeadData(prev => ({ ...prev, email: e.target.value })); setStatus("idle"); }} className="w-full rounded-xl border border-slate-300 bg-white p-3 focus:ring-2 focus:ring-[#933c81] outline-none" /></div>
+              <div><label htmlFor="price-phone" className="block font-medium text-sm mb-1 text-slate-800">Telefon numaranız (isteğe bağlı)</label><input id="price-phone" autoComplete="tel" type="tel" maxLength={30} value={leadData.phone} onChange={e => setLeadData(prev => ({ ...prev, phone: e.target.value }))} className="w-full rounded-xl border border-slate-300 bg-white p-3 focus:ring-2 focus:ring-[#933c81] outline-none" /></div>
+              <div className="hidden" aria-hidden="true"><label htmlFor="price-website">Web adresi</label><input id="price-website" tabIndex={-1} autoComplete="off" value={leadData.website} onChange={e => setLeadData(prev => ({ ...prev, website: e.target.value }))} /></div>
+              <label className="flex gap-2 items-start text-sm text-slate-700"><input type="checkbox" required className="mt-1 accent-[#933c81]" /> <span>Raporu almak amacıyla bilgilerimin işlenmesine ilişkin <a href="/yasal" target="_blank" rel="noopener noreferrer" className="text-[#933c81] underline">yasal bilgilendirmeleri</a> okudum.</span></label>
+              <button type="submit" className={buttonClass + " w-full"} disabled={status === "sending" || status === "success" || status === "saved"}>{status === "sending" ? "Gönderiliyor…" : status === "success" ? "Rapor gönderildi" : status === "saved" ? "Talep kaydedildi" : "Raporumu gönder"}</button>
+              {message && <p role="status" className={status === "success" ? "text-sm text-emerald-800" : "text-sm text-red-800"}>{message}</p>}
+            </form>
+            <button type="button" className={mutedButton + " mt-4 inline-flex gap-2 items-center justify-center w-full"} onClick={() => window.print()}><Icon name="download" />Yazdır / PDF olarak kaydet</button>
+          </div>}
         </div>
       )}
     </div>

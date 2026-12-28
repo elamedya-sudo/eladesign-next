@@ -1,9 +1,10 @@
+import ServiceDetails from "@/components/ServiceDetails";
 import Link from "next/link";
 
 // 1. SAYFAYA ÖZEL METADATA VE CANONICAL (SEO)
 export const metadata = {
   title: "Profesyonel E-Ticaret Sitesi Kurulumu ve Web Tasarım",
-  description: "Satışlarınızı katlayacak, sanal POS ve kargo entegrasyonlarına sahip, ultra hızlı ve güvenli e-ticaret siteleri kuruyoruz.",
+  description: "WooCommerce ve özel e-ticaret sitesi kurulumu, sanal POS, kargo ve pazaryeri entegrasyonları. 2027 paketlerini ve gerçek proje örneklerimizi inceleyin.",
   alternates: {
     canonical: 'https://www.eladesign.org/eticaret-sitesi',
   }
@@ -53,12 +54,12 @@ export default function EcommercePage() {
     {
       icon: "📱",
       title: "Mobile-First UX Tasarım",
-      desc: "Günümüzde e-ticaret trafiğinin %80'i mobilden gelir. Parmak dostu, kolay filtreleme ve hızlı ödeme adımlarına sahip mobil arayüzler tasarlıyoruz."
+      desc: "E-ticarette mobil alışveriş deneyimi kritik öneme sahiptir. Parmak dostu, kolay filtreleme ve hızlı ödeme adımlarına sahip mobil arayüzler tasarlıyoruz."
     },
     {
       icon: "⚡",
       title: "Ultra Hızlı Altyapı",
-      desc: "Geç açılan her saniye, ciro kaybı demektir. Modern web mimarileri kullanarak rakiplerinizden çok daha hızlı yüklenen mağazalar inşa ediyoruz."
+      desc: "Hızlı yüklenen ürün ve kategori sayfaları, optimize edilmiş görseller ve sade alışveriş akışıyla kullanıcı deneyimini iyileştirmeyi hedefliyoruz."
     },
     {
       icon: "🔄",
@@ -96,7 +97,7 @@ export default function EcommercePage() {
             {/* 4. H1 Optimizasyonu Yapıldı */}
             <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[64px] mb-6 leading-tight">
               Profesyonel E-Ticaret Sitesi Kurulumu ile <br className="hidden md:block" />
-              <span style={{ color: brandColor }}>Satışlarınızı Katlayın</span>
+              <span style={{ color: brandColor }}>Markanıza Özel Online Mağaza</span>
             </h1>
             <p className="max-w-3xl mx-auto text-[17px] leading-8 text-slate-600 font-light mb-10">
               E-ticaret sadece ürün yüklemekten ibaret değildir. Ziyaretçiyi müşteriye dönüştüren güven verici bir tasarım, kusursuz çalışan ödeme adımları ve saniyeler içinde açılan bir performans gerektirir. Sizi dijital rekabette öne çıkaracak o mağazayı birlikte kuralım.
@@ -106,7 +107,7 @@ export default function EcommercePage() {
                 E-Ticaret Projenizi Başlatın
               </Link>
               <Link href="/web-sitesi-fiyatlari" className="rounded-full bg-white border border-slate-200 px-8 py-4 text-sm font-semibold text-slate-700 hover:border-[#933c81] hover:text-[#933c81] transition-all">
-                Fiyatları İnceleyin
+                Proje Bütçenizi Hesaplayın
               </Link>
             </div>
           </div>
@@ -145,8 +146,8 @@ export default function EcommercePage() {
                      <div className="inline-flex items-center justify-center w-20 h-20 bg-white/10 backdrop-blur-md rounded-2xl mb-4 text-4xl">
                        🛒
                      </div>
-                     <p className="text-2xl font-bold text-white mb-2">%85</p>
-                     <p className="text-sm text-slate-300 uppercase tracking-widest">Sepette Kalma<br/>Oranını Düşürür</p>
+                     <p className="text-2xl font-bold text-white mb-2">Akıcı ödeme</p>
+                     <p className="text-sm text-slate-300 uppercase tracking-widest">Kolay alışveriş<br/>Deneyimi</p>
                    </div>
                 </div>
               </div>
@@ -173,6 +174,7 @@ export default function EcommercePage() {
           </div>
         </div>
 
+        <ServiceDetails service="eticaret-sitesi" />
       </div>
     </>
   );

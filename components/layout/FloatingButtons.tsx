@@ -1,8 +1,61 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 export default function FloatingButtons() {
+  const pathname = usePathname();
+  const progressRef = useRef<HTMLDivElement>(null);
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const root = document.documentElement;
+      const max = Math.max(0, root.scrollHeight - root.clientHeight);
+      const y = Math.max(0, window.scrollY);
+      const ratio = max > 0 ? Math.min(1, y / max) : 0;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${ratio})`;
+      setShowTop(y > 320);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    observer.observe(document.documentElement);
+    schedule();
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      observer.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
+
+  const scrollToTop = () => window.scrollTo({
+    top: 0,
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+  });
+
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-4">
+    <>
+      {/* Sayfa ilerleme göstergesi: sabit, etkileşimleri engellemez. */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[3px] overflow-hidden">
+        <div ref={progressRef} className="h-full w-full origin-left" style={{ transform: "scaleX(0)", background: "linear-gradient(90deg, #f6ad36, #dc7b32, #933c81)" }} />
+      </div>
+      <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-4">
+      <button type="button" aria-label="Sayfanın başına dön" title="Yukarı çık"
+        onClick={scrollToTop} tabIndex={showTop ? 0 : -1}
+        className={`group relative flex size-14 shrink-0 items-center justify-center rounded-full border border-[#933c81]/30 bg-white text-[#933c81] shadow-lg transition-colors hover:bg-[#933c81] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#933c81] ${showTop ? "visible opacity-100" : "invisible pointer-events-none opacity-0"}`}>
+        <svg aria-hidden="true" focusable="false" className="size-6 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 19V5m-6 6 6-6 6 6" />
+        </svg>
+      </button>
       
       {/* WhatsApp Butonu (Mobil Hat) */}
       <Link
@@ -34,6 +87,7 @@ export default function FloatingButtons() {
         </span>
       </Link>
       
-    </div>
+      </div>
+    </>
   );
 }

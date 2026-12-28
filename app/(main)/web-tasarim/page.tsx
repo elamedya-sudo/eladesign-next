@@ -3,8 +3,8 @@ import Image from "next/image";
 
 // 1. SAYFAYA ÖZEL METADATA VE CANONICAL (SEO)
 export const metadata = {
-  title: "İstanbul Kurumsal Web Tasarım Ajansı ve Hizmetleri",
-  description: "Markanızın kurumsal kimliğine %100 uyan, yüksek dönüşümlü, SEO ve mobil uyumlu profesyonel kurumsal web tasarım hizmetleri.",
+  title: "Kurumsal Web Tasarım Ajansı | İstanbul Ataşehir",
+  description: "İstanbul Ataşehir merkezli profesyonel kurumsal web tasarım: mobil uyumlu, SEO altyapılı, markanıza özel web siteleri ve proje örnekleri.",
   alternates: {
     canonical: 'https://www.eladesign.org/web-tasarim',
   },
@@ -114,6 +114,7 @@ export default function WebDesignServicePage() {
               <Link href="/teklif" className="rounded-full bg-[#933c81] px-8 py-3.5 text-sm font-semibold text-white shadow-lg hover:bg-[#7a316a] transition-all">
                 Hemen Teklif Alın
               </Link>
+              <Link href="/kurumsal-web-tasarim-fiyatlari" className="rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold hover:underline">Web tasarım fiyatları</Link>
               <Link href="/neler-yaptik" className="rounded-full bg-slate-800 px-8 py-3.5 text-sm font-semibold text-white hover:bg-slate-700 transition-all border border-slate-700">
                 Referansları İnceleyin
               </Link>

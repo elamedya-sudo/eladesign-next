@@ -4,7 +4,8 @@ import nodemailer from 'nodemailer';
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { fullName, company, email, phone, service, message, honeypot } = body;
+    const { company, email, phone, service, message, honeypot } = body;
+    const fullName = body.fullName || [body.firstName, body.lastName].filter(Boolean).join(" ");
 
     // ----- GÜVENLİK FİLTRELERİ (SPAM KORUMASI) -----
 
@@ -88,7 +89,7 @@ export async function POST(request: Request) {
       html: userHtml,
     });
 
-    return NextResponse.json({ message: "Başarılı" }, { status: 200 });
+    return NextResponse.json({ message: "Başarılı", leadAccepted: true }, { status: 200 });
 
   } catch (error) {
     console.error("Mail hatası:", error);

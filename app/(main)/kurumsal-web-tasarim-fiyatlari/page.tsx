@@ -3,12 +3,12 @@ import Image from 'next/image';
 
 // 1. GLOBAL VİZYONLU METADATA VE CANONICAL (İSTANBUL BAĞIMSIZ)
 export const metadata = {
-  title: "Kurumsal Web Tasarım Fiyatları 2026 | Şirketler İçin Profesyonel Paketler",
-  description: "2026 güncel kurumsal web tasarım fiyatları, profesyonel web sitesi paketleri ve süreç hakkında detaylı bilgilendirme. İşletmenizin dijital dünyadaki prestijini artırın.",
+  title: "Kurumsal Web Tasarım Fiyatları 2027 | Web Sitesi Paketleri",
+  description: "2027 için web sitesi fiyatları: temel, ekonomik ve kurumsal web tasarım paketlerini, yıllık yenileme maliyetlerini ve özel yazılım seçeneklerini karşılaştırın.",
   alternates: { canonical: 'https://www.eladesign.org/kurumsal-web-tasarim-fiyatlari' },
   openGraph: {
-    title: "Kurumsal Web Tasarım Fiyatları 2026 | Ela Design",
-    description: "2026 güncel kurumsal web tasarım fiyatları, profesyonel web sitesi paketleri ve süreç hakkında detaylı bilgilendirme.",
+    title: "Kurumsal Web Tasarım Fiyatları 2027 | Ela Design",
+    description: "2027 güncel kurumsal web tasarım fiyatları, profesyonel web sitesi paketleri ve süreç hakkında detaylı bilgilendirme.",
     url: 'https://www.eladesign.org/kurumsal-web-tasarim-fiyatlari',
   }
 };
@@ -24,6 +24,7 @@ export default function KurumsalWebTasarimFiyatlari() {
   ];
 
   const faqs = [
+    { q: "2027 yılında web sitesi yaptırmak ne kadar tutar?", a: "Mevcut kurumsal paketlerimizde ön bütçe 22.000 TL ile 125.000 TL arasında değişir. Sayfa sayısı, özgün tasarım, dil seçenekleri, yönetim paneli ve entegrasyonlara göre kesin teklif hazırlanır." },
     { q: "Kurumsal web sitesi paketlerine hosting ve domain dahil mi?", a: "Evet, tüm kurumsal paketlerimizde 1 yıllık Hosting (Sunucu), Domain (Alan Adı) ve SSL güvenlik sertifikası fiyatlara dahildir." },
     { q: "Web sitesini yönetim panelinden ben güncelleyebilir miyim?", a: "Kesinlikle. Türkçe ve kullanıcı dostu yönetim paneli sayesinde kod bilmenize gerek kalmadan yazılarınızı, hizmetlerinizi ve görsellerinizi kolayca güncelleyebilirsiniz." },
     { q: "Kurumsal e-posta hesapları açılıyor mu?", a: "Evet, firmanıza kurumsal bir kimlik kazandıran isim@firmaniz.com uzantılı e-posta hesapları paket kapsamında açılmaktadır." },
@@ -81,13 +82,14 @@ export default function KurumsalWebTasarimFiyatlari() {
           <div className="max-w-[1440px] mx-auto px-6 lg:px-10 text-center relative z-10">
             {/* VİZYONER H1 (SNIPPET GÜCÜNÜ KORUYAN FORMAT) */}
             <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl mb-6 leading-tight">
-              Kurumsal Web Tasarım Fiyatları 2026: <br className="hidden md:block" />
+              Kurumsal Web Tasarım Fiyatları 2027: <br className="hidden md:block" />
               <span className="text-[#e890d6]">Şirketler İçin Profesyonel Paketler</span>
             </h1>
             <div className="max-w-3xl mx-auto text-[17px] leading-8 text-slate-300 font-light space-y-4">
               <p>
-                İşletmenizin dijital dünyadaki prestiji, kurumsal web sitenizin kalitesiyle doğru orantılıdır. Aşağıdaki paketler, firmanızı en iyi şekilde yansıtmak için hazırlanmıştır.
+                Web sitesi yaptırmanın maliyeti tasarım, içerik, yönetim paneli ve entegrasyonlara göre değişir. 2027 planlaması için aşağıdaki fiyat aralıkları başlangıç rehberidir; kesin proje bedeli ihtiyaç analizi ve yazılı teklif ile belirlenir.
               </p>
+              <div className="flex flex-wrap justify-center gap-3 pt-2"><Link href="#fiyatlar" className="rounded-full bg-[#933c81] px-6 py-3 text-white font-semibold hover:bg-[#7a316a]">Paket fiyatlarını karşılaştır</Link><Link href="/teklif" className="rounded-full border border-slate-400 px-6 py-3 text-white font-semibold hover:bg-slate-800">Projem için teklif al</Link></div>
               <p className="text-white font-medium bg-[#003300]/20 p-4 rounded-xl border border-[#003300]/30">
                 Eğer satış odaklı bir sistem arıyorsanız <Link href="/e-ticaret-sitesi-fiyatlari" className="text-[#e890d6] font-bold hover:underline">E-Ticaret Fiyatları</Link> rehberimize göz atabilirsiniz.
               </p>
@@ -122,14 +124,15 @@ export default function KurumsalWebTasarimFiyatlari() {
             </div>
             
             <div className="bg-[#933c81]/5 border-l-4 border-[#933c81] p-6 rounded-r-xl my-8">
-              <strong className="text-slate-900">Hemen kurumsal bir web sitesi sahibi olmak için bizi arayın. Kurumsal Müşteri Temsilcisi : 0216 576 58 26</strong>
+              <strong className="text-slate-900">Hemen kurumsal bir web sitesi sahibi olmak için bizi arayın. Kurumsal Müşteri Temsilcisi: <a href="tel:+902165765826" className="text-[#933c81] hover:underline">0216 576 58 26</a></strong>
             </div>
           </div>
 
           {/* DÜZELTİLEN ALAN: Fiyat Tablosu - Overflow Fix */}
-          <div className="bg-white rounded-3xl shadow-xl shadow-slate-200/40 border border-slate-100 overflow-hidden mb-20 w-full max-w-full">
+          <div id="fiyatlar" className="scroll-mt-28 bg-white rounded-3xl shadow-xl shadow-slate-200/40 border border-slate-100 overflow-hidden mb-20 w-full max-w-full">
             <div className="p-6 md:p-10 border-b border-slate-100 bg-slate-50">
-              <h2 className="text-2xl font-bold text-slate-900">Kurumsal Web Tasarım Fiyat Listesi 2026</h2>
+              <h2 className="text-2xl font-bold text-slate-900">Kurumsal Web Tasarım Fiyat Listesi 2027</h2>
+              <p className="mt-3 text-slate-600">Aşağıdaki tutarlar ön bütçe rehberidir. Kapsam, KDV, teslim takvimi ve yenileme koşulları teklif aşamasında netleşir.</p>
             </div>
             <div className="w-full overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[800px]">
@@ -252,8 +255,8 @@ export default function KurumsalWebTasarimFiyatlari() {
               </p>
               <p className="font-medium">Gelelim admin panelin fiyata etkisine:</p>
               <ul>
-                <li>Müşteriye özel olarak kodlanan ve sitenin her alanını yönetebileceğiniz bir admin panelin fiyatı ortalama 3500 ile 5000 TL arasında değişkenlik gösterebilir.</li>
-                <li>Daha standart olarak kodlanmış ve sitenin gerekli görülen alanlarını düzenleyebileceğiniz bir admin panel fiyatı ortalama 1000 ile 2500 TL aralığındadır.</li>
+                <li>Müşteriye özel yönetim paneli, kullanıcı rolleri, raporlama ve entegrasyon ihtiyaçlarına göre ayrıca projelendirilir.</li>
+                <li>Sadece içerik güncellemesi gereken projelerde daha sade bir içerik yönetim sistemi yeterli olabilir.</li>
                 <li>Hazır bir cms ile yapılan admin panel fiyatları genellikle ek ücrete tabi değildir. Çünkü admin panel zaten hazır olduğu için sadece üzerine giydirilecek tasarım için ücret alınmaktadır.</li>
               </ul>
             </div>
@@ -285,6 +288,15 @@ export default function KurumsalWebTasarimFiyatlari() {
             
           </div>
 
+          <section className="bg-white p-8 md:p-12 rounded-3xl border border-slate-200 mb-16">
+            <h2 className="text-2xl font-bold text-slate-900 mb-4">Kurumsal web tasarım mı, özel yazılım mı?</h2>
+            <p className="text-slate-600 leading-7 mb-6">Tanıtım odaklı bir web sitesi ile sipariş, üyelik, ödeme veya CRM içeren bir platform aynı kapsamda değildir. Önce ihtiyaçlarınızı belirleyin; sonra tasarım, yazılım ve işletim maliyetlerini birlikte değerlendirelim.</p>
+            <div className="flex flex-wrap gap-4 text-[#933c81] font-semibold">
+              <Link href="/web-tasarim" className="underline underline-offset-4">Kurumsal web tasarım hizmetimiz</Link>
+              <Link href="/web-yazilim" className="underline underline-offset-4">Özel yazılım çözümleri</Link>
+              <Link href="/neler-yaptik" className="underline underline-offset-4">Tamamladığımız projeler</Link>
+            </div>
+          </section>
           {/* SSS Alanı */}
           <div className="w-full">
             <div className="text-center mb-10">

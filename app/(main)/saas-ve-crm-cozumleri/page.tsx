@@ -2,8 +2,8 @@ import Link from 'next/link';
 
 // 1. METADATA: Ela Teknoloji vurgusu ve Ürün Odaklı SEO
 export const metadata = {
-  title: "B2B SaaS CRM ve Sipariş Portalı | Ela Teknoloji", 
-  description: "Ela Teknoloji'nin yeni nesil B2B CRM sistemiyle kendi sipariş portalınızı kurun, tekliflerinizi saniyeler içinde hazırlayıp müşterilerinize profesyonelce iletin.",
+  title: "Özel CRM Yazılımı, SaaS ve B2B Sipariş Portalı", 
+  description: "İşletmenize özel CRM yazılımı, müşteri takibi, teklif yönetimi, B2B sipariş portalları ve SaaS çözümleri. Ela Teknoloji ile iş akışlarınızı dijitalleştirin.",
   alternates: {
     canonical: 'https://www.eladesign.org/saas-ve-crm-cozumleri',
   }
@@ -139,6 +139,12 @@ export default function CustomSoftwarePage() {
             </div>
           </div>
 
+          <section className="bg-slate-50 border border-slate-200 rounded-3xl p-8 md:p-10 mt-12">
+            <h2 className="text-2xl font-bold text-slate-900 mb-4">CRM ve işletmeye özel süreç yönetimi</h2>
+            <p className="text-slate-600 leading-7 mb-5">CRM yalnızca müşteri listesi değildir. Başvuruların doğru ekibe atanması, tekliflerin takibi, operasyon ve raporlama süreçlerinin aynı sistemde yürütülmesi işletmenin ihtiyaçlarına göre kurgulanır.</p>
+            <p className="text-slate-600 leading-7 mb-5">Amerikan Kültür Ümraniye için web sitesiyle bağlantılı müşteri ve başvuru takibi, danışman atama, teklif süreçleri ve seviye tespit sınavı iş akışları üzerinde çalıştık.</p>
+            <Link href="/web-yazilim" className="text-[#933c81] font-semibold underline underline-offset-4">Özel yazılım hizmetimizi ve diğer proje örneklerini inceleyin</Link>
+          </section>
           {/* AJANS HİZMETİNE YÖNLENDİRME (Özel İstekler İçin) */}
           <div className="mt-16 text-center">
             <div className="bg-gradient-to-r from-slate-900 to-[#933c81] rounded-[40px] p-12 md:p-16 relative overflow-hidden shadow-2xl">

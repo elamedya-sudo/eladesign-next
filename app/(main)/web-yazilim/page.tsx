@@ -2,8 +2,8 @@ import Link from "next/link";
 
 // 1. SAYFAYA ÖZEL METADATA, CANONICAL VE OG ETİKETLERİ (CLAUDE SEO ÇÖZÜMÜ)
 export const metadata = {
-  title: "Özel Web Yazılım Ajansı ve Çözümleri",
-  description: "İşletmenizin ihtiyaçlarına özel, yüksek performanslı ve güvenli web yazılım, API entegrasyonu ve B2B/B2C portal çözümleri üretiyoruz.",
+  title: "Özel Web Yazılım ve CRM Geliştirme Ajansı",
+  description: "İşletmenize özel web yazılım, CRM, SaaS, e-ticaret otomasyonu, API entegrasyonu ve B2B/B2C portalları. Gerçek proje örneklerimizi inceleyin.",
   alternates: { canonical: 'https://www.eladesign.org/web-yazilim' },
   openGraph: {
     title: "Özel Web Yazılım Ajansı | Ela Design",
@@ -112,6 +112,7 @@ export default function WebSoftwarePage() {
               <Link href="/teklif" className="rounded-full bg-[#933c81] px-8 py-4 text-sm font-semibold text-white shadow-lg hover:bg-[#7a316a] transition-all transform hover:-translate-y-1">
                 Projenizi Birlikte Planlayalım
               </Link>
+              <Link href="/saas-ve-crm-cozumleri" className="rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold hover:underline">CRM ve SaaS çözümlerimiz</Link>
             </div>
           </div>
         </div>
@@ -188,6 +189,22 @@ export default function WebSoftwarePage() {
           </div>
         </div>
 
+        <section className="max-w-[1440px] mx-auto px-6 lg:px-10 pb-20">
+          <h2 className="text-3xl font-bold text-slate-900 mb-6">Özel yazılım projelerimiz</h2>
+          <div className="grid gap-5 md:grid-cols-2">
+            <article className="rounded-3xl border border-slate-200 p-7 bg-slate-50">
+              <h3 className="text-xl font-bold text-slate-900 mb-3">Yargı Dünyası — Hukuk teknolojileri</h3>
+              <p className="text-slate-600 leading-7 mb-4">Mahkeme karar arşivlerinde arama, kişisel veri maskeleme ve abonelik altyapısını bir araya getiren özel platform.</p>
+              <Link href="/referanslar/yargi-dunyasi" className="text-[#933c81] font-semibold underline underline-offset-4">Yargı Dünyası projesini inceleyin</Link>
+            </article>
+            <article className="rounded-3xl border border-slate-200 p-7 bg-slate-50">
+              <h3 className="text-xl font-bold text-slate-900 mb-3">DietBox — E-ticaret ve operasyon</h3>
+              <p className="text-slate-600 leading-7 mb-4">Dinamik paket fiyatlandırması, teslimat takvimi, müşteri hesapları ve sevkiyat yönetimiyle işletmeye özel satış altyapısı.</p>
+              <Link href="/referanslar/dietbox" className="text-[#933c81] font-semibold underline underline-offset-4">DietBox projesini inceleyin</Link>
+            </article>
+          </div>
+          <Link href="/teklif" className="inline-flex mt-7 rounded-full bg-[#933c81] text-white px-7 py-3 font-semibold hover:bg-[#7a316a]">Özel yazılım projenizi konuşalım</Link>
+        </section>
       </div>
     </>
   );

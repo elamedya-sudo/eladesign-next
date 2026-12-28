@@ -1,3 +1,4 @@
+import { story } from "@/lib/karyag-story";
 import BlogClient from "./BlogClient";
 import { client } from "@/app/sanity";
 
@@ -63,7 +64,7 @@ export default async function BlogPage() {
     "image": image.asset->url
   }`;
   
-  const posts = await client.fetch(query);
+  const posts = [story, ...(await client.fetch(query)).filter((entry: {slug:string}) => entry.slug !== story.slug)];
 
   posts.sort((a: any, b: any) => parseDateSafe(b.date, b._createdAt) - parseDateSafe(a.date, a._createdAt));
 

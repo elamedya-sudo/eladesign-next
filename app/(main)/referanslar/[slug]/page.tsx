@@ -1,3 +1,4 @@
+import { story } from "@/lib/karyag-story";
 import type { Metadata } from "next";
 import ProjectImage from "@/components/ProjectImage";
 import Link from "next/link";
@@ -188,6 +189,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <div className="grid gap-8 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
           <article className="min-w-0">
             <h2 className="mb-6 text-3xl font-extrabold tracking-tight text-slate-950">Proje hakkında</h2>
+            {project.slug === "karyag-as" && <Link className="mb-6 block font-semibold text-[#933c81] underline underline-offset-4" href={"/"+story.slug}>Hüseyin Yüksel’in kaleminden KARYAĞ’ın marka hikâyesini okuyun</Link>}
 
             {project.body?.length ? (
               <div className="break-words text-[16px] leading-8 text-slate-600 sm:text-[17px] [&_p]:mb-5 [&_strong]:font-semibold [&_strong]:text-slate-900 [&_h3]:mb-3 [&_h3]:mt-9 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:leading-snug [&_h3]:text-slate-950 [&_ul]:mb-6 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_ol]:mb-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_hr]:my-8 [&_hr]:border-slate-200! [&_img]:my-7 [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-xl [&_a]:break-all [&_a]:text-[#933c81] [&_a]:underline"><ReferenceBody body={project.body} /></div>

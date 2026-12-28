@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackLeadEvent } from "@/components/ContactEventTracker";
 import { createClient } from "@supabase/supabase-js";
 
 // Rapor Şablonları (Fiyat bilgisi e-posta için tutuluyor)
@@ -95,13 +96,14 @@ export default function SalesAdvisor() {
     const template = reportTemplates[currentSegment.id as keyof typeof reportTemplates] || reportTemplates.starter;
     
     const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
-    await supabase.from('leads').insert([{
+    const { error: insertError } = await supabase.from('leads').insert([{
       full_name: leadData.name, email: leadData.email, phone: leadData.phone,
       segment: currentSegment.id, ai_report: `${template.title} | ${template.price}`
     }]);
 
+    let emailSent = false;
     try {
-      await fetch('/api/send-proposal', {
+      const response = await fetch('/api/send-proposal', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -111,10 +113,12 @@ export default function SalesAdvisor() {
           reportTemplate: template // Fiyat bilgisi mail için arka plana gidiyor
         })
       });
+      emailSent = response.ok && (await response.json().catch(() => null))?.success === true;
     } catch (err) {
       console.error("Mail tetiklenirken hata oluştu:", err);
     }
 
+    if (!insertError || emailSent) trackLeadEvent("generate_lead", "price_advisor");
     setFinalReport({...template, ...leadData});
     setStep(questions.length + 3);
     setIsLoading(false);

@@ -3,12 +3,12 @@ import Image from 'next/image';
 
 // 1. SAYFAYA ÖZEL METADATA, CANONICAL VE OG ETİKETLERİ (CLAUDE SEO ÇÖZÜMÜ)
 export const metadata = {
-  title: "E-Ticaret Sitesi Fiyatları 2026 | WooCommerce Paket Maliyetleri",
-  description: "2026 güncel e-ticaret sitesi kurulum fiyatları. Sizi platformlara mahkum etmeyen, %100 size ait açık kaynaklı profesyonel e-ticaret paketlerimizi inceleyin.",
+  title: "E-Ticaret Sitesi Fiyatları 2027 | WooCommerce ve Özel Yazılım",
+  description: "2027 e-ticaret sitesi fiyatları: WooCommerce paketleri, özel e-ticaret yazılımı, ödeme, kargo, pazaryeri entegrasyonları ve yıllık maliyetleri karşılaştırın.",
   alternates: { canonical: 'https://www.eladesign.org/e-ticaret-sitesi-fiyatlari' },
   openGraph: {
-    title: "E-Ticaret Sitesi Fiyatları 2026 | Ela Design",
-    description: "2026 güncel e-ticaret sitesi kurulum fiyatları. Sizi platformlara mahkum etmeyen, %100 size ait açık kaynaklı profesyonel e-ticaret paketlerimizi inceleyin.",
+    title: "E-Ticaret Sitesi Fiyatları 2027 | Ela Design",
+    description: "2027 güncel e-ticaret sitesi kurulum fiyatları. Sizi platformlara mahkum etmeyen, %100 size ait açık kaynaklı profesyonel e-ticaret paketlerimizi inceleyin.",
     url: 'https://www.eladesign.org/e-ticaret-sitesi-fiyatlari',
   }
 };
@@ -32,7 +32,7 @@ export default function EcommercePricingPage() {
   ];
 
   const faqs = [
-    { q: "E-ticaret sitesi kurma maliyeti nedir?", a: "Tasarım ve ek özellikler başta olmak üzere isteyeceğiniz özelliklere göre değişir. 2026 standartlarında profesyonel bir e-ticaret sitesi 60.000 TL ile 185.000 TL arasında projelendirilmektedir." },
+    { q: "E-ticaret sitesi kurma maliyeti nedir?", a: "Tasarım ve ek özellikler başta olmak üzere isteyeceğiniz özelliklere göre değişir. Mevcut paketlerde ön bütçe 60.000 TL ile 185.000 TL arasında değişir; özel operasyon, entegrasyon ve yazılım ihtiyaçları ayrı tekliflendirilir." },
     { q: "Kendi sunucumda barındırabilir miyim?", a: "Evet, WooCommerce altyapısı kullandığımız için sistem tamamen size aittir (Open Source). Dilediğiniz zaman sitenizi başka bir sunucuya taşıyabilir ve dosyalarınıza tam erişim sağlayabilirsiniz. Kapalı sistemler gibi kiralama modeline mahkum olmazsınız." },
     { q: "E-ticaret sitesi fiyatlarına yıllık yenileme dahil mi?", a: "Fiyatlarımıza ilk yılın hosting, domain ve SSL hizmetleri dahildir. Sonraki yıllar için sadece sunucu ve lisans yenileme bedeli ödenir." },
     { q: "Sanal POS ve Kargo entegrasyonu fiyata dahil mi?", a: "Tüm paketlerde Iyzico, PayTR gibi popüler ödeme sistemleri mevcuttur. Kurumsal ve Profesyonel paketlerimizde kargo entegrasyonları anahtar teslim olarak kurulur." },
@@ -93,8 +93,8 @@ export default function EcommercePricingPage() {
             </p>
             {/* 3. H1 Optimizasyonu (Lokasyon Eklendi) */}
             <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl mb-6 leading-tight">
-  E-Ticaret Sitesi Fiyatları 2026: <br className="hidden md:block" />
-  <span className="text-[#e890d6]">En İyi WooCommerce Paketleri</span>
+  E-Ticaret Sitesi Fiyatları 2027: <br className="hidden md:block" />
+  <span className="text-[#e890d6]">WooCommerce ve Özel E-Ticaret Çözümleri</span>
 </h1>
             <p className="max-w-3xl mx-auto text-[17px] leading-8 text-slate-300 font-light mb-8">
               "Bir e-ticaret sitesinin maliyeti ne kadar?" kolayca cevap verilebilecek bir soru değildir. Çünkü ilk kurulum maliyetleri buzdağının sadece görünen yüzüdür. İşletmenizi kiralık altyapılara mahkum etmeyen, %100 size ait özgür sistemlerin fiyatlarını inceleyin.
@@ -123,7 +123,7 @@ export default function EcommercePricingPage() {
           <div id="fiyatlar" className="bg-white rounded-3xl shadow-xl shadow-slate-200/40 border border-slate-100 overflow-hidden mb-24 scroll-mt-24">
             <div className="p-6 md:p-10 border-b border-slate-100 bg-slate-50 text-center">
               <h2 className="text-2xl font-bold text-slate-900">E-Ticaret Sitesi Fiyat Listesi</h2>
-              <p className="text-slate-500 mt-2">Düşük maliyetlerin oluşturabileceği riskleri göz önünde bulundurarak, ihtiyacınıza en uygun, ölçeklenebilir paketi seçin.</p>
+              <p className="text-slate-500 mt-2">2027 planlaması için ön bütçe aralıklarıdır. Kesin kapsam, KDV, teslim süresi ve yenileme bedeli yazılı teklif ile netleşir.</p>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[800px]">
@@ -157,6 +157,15 @@ export default function EcommercePricingPage() {
             </div>
           </div>
 
+          <section className="bg-white rounded-3xl p-8 md:p-10 border border-slate-200 mb-16">
+            <h2 className="text-2xl font-bold text-slate-900 mb-4">WooCommerce veya özel e-ticaret yazılımı?</h2>
+            <p className="text-slate-600 leading-7 mb-5">Standart ürün, sepet ve ödeme süreçlerinde WooCommerce uygun bir seçenek olabilir. Teslimat takvimi, dinamik fiyatlandırma, müşteri paneli ve işletmeye özgü operasyonlar gerektiğinde özel yazılım geliştiriyoruz.</p>
+            <div className="flex flex-wrap gap-5 font-semibold text-[#933c81]">
+              <Link href="/referanslar/dietbox" className="underline underline-offset-4">DietBox: özel e-ticaret ve operasyon platformu</Link>
+              <Link href="/eticaret-sitesi" className="underline underline-offset-4">E-ticaret hizmetlerimiz</Link>
+              <Link href="/teklif" className="underline underline-offset-4">Projenize özel teklif alın</Link>
+            </div>
+          </section>
           {/* Ne Tür Bir E-Ticaret Sitesine İhtiyacınız Var? (Paket Detayları) */}
           <div id="paketler" className="mb-24 scroll-mt-24">
             <h2 className="text-3xl font-bold text-slate-900 mb-10 text-center">Hangi Paket Size Uygun?</h2>

@@ -189,6 +189,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <div className="grid gap-8 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
           <article className="min-w-0">
             <h2 className="mb-6 text-3xl font-extrabold tracking-tight text-slate-950">Proje hakkında</h2>
+            {project.slug === "dietbox" && <Link className="mb-6 block font-semibold text-[#933c81] underline underline-offset-4" href="/basari-hikayeleri/dietbox">DietBox’ın hikâyesini okuyun · Biz bir yemek sitesi yapacaktık, mutfaktan çıkamadık</Link>}
             {project.slug === "karyag-as" && <Link className="mb-6 block font-semibold text-[#933c81] underline underline-offset-4" href={"/"+story.slug}>Hüseyin Yüksel’in kaleminden KARYAĞ’ın marka hikâyesini okuyun</Link>}
 
             {project.body?.length ? (

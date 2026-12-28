@@ -1,6 +1,8 @@
 import Link from "next/link";
-import postsData from "@/data/posts.json";
+import { getBlogIndex } from "@/sanity/lib/blog-index";
 import { getProjects } from "@/sanity/lib/projects";
+
+export const revalidate = 60;
 
 export const metadata = {
   title: "Site Haritası | Ela Design",
@@ -11,7 +13,7 @@ export const metadata = {
 };
 
 export default async function SitemapPage() {
-  const projectsData = await getProjects();
+  const [projectsData, postsData] = await Promise.all([getProjects(), getBlogIndex()]);
   const brandColor = "#933c81";
 
   // Statik Ana Sayfalar ve Hizmetler
@@ -135,7 +137,7 @@ export default async function SitemapPage() {
             </h2>
             <ul className="space-y-3 max-h-[800px] overflow-y-auto pr-4 custom-scrollbar">
               {postsData.map((post) => (
-                <li key={post.id}>
+                <li key={post.slug}>
                   <Link href={`/${post.slug}`} className="text-slate-600 hover:text-[#933c81] transition-colors flex items-start gap-2">
                     <span className="text-slate-300 text-xs mt-1">▸</span> 
                     <span className="line-clamp-2 leading-snug">{post.title}</span>

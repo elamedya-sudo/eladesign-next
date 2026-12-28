@@ -1,6 +1,8 @@
 import { MetadataRoute } from 'next';
 import { getProjects } from '@/sanity/lib/projects';
-import { client } from '@/app/sanity'; // Sanity bağlantımız eklendi
+import { getBlogIndex } from '@/sanity/lib/blog-index';
+
+export const revalidate = 60;
 
 // GÜVENLİ TARİH FONKSİYONU: Hatalı tarihleri yakalayıp build çökmesini engeller
 function getSafeDate(dateString: string | undefined): Date {
@@ -40,6 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/avukatlar-icin-web-sitesi-fiyatlari',
     '/e-ticaret-sitesi-fiyatlari', 
     '/blog',
+    '/site-haritasi',
     '/iletisim',
     '/teklif', 
     '/yasal', 
@@ -51,20 +54,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   // 2. DİNAMİK BLOG SAYFALARI (Artık Doğrudan Sanity'den Geliyor)
-  let dynamicBlogRoutes: MetadataRoute.Sitemap = [];
-  try {
-    const query = `*[_type == "post"] { "slug": slug.current, _updatedAt }`;
-    const blogs = await client.fetch(query);
-
-    dynamicBlogRoutes = blogs.map((post: any) => ({
-      url: `${baseUrl}/${post.slug}`, 
-      lastModified: new Date(post._updatedAt), 
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    }));
-  } catch (error) {
-    console.error("Sitemap oluşturulurken Sanity'den veriler okunamadı:", error);
-  }
+  const blogs = await getBlogIndex();
+  const dynamicBlogRoutes: MetadataRoute.Sitemap = blogs.map((post) => ({
+    url: `${baseUrl}/${post.slug}`,
+    lastModified: getSafeDate(post._updatedAt),
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }));
 
   // 3. DİNAMİK REFERANS (PROJE) DETAY SAYFALARI
   let dynamicReferenceRoutes: MetadataRoute.Sitemap = [];

@@ -49,11 +49,11 @@ export default function SuccessStories() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div role="region" aria-label="Başarı hikayeleri" tabIndex={0} className="flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 scroll-px-6 pb-4 focus-visible:outline-2 focus-visible:outline-[#e890d6] md:mx-0 md:grid md:grid-cols-1 md:gap-8 md:overflow-visible md:snap-none md:px-0 md:pb-0 lg:grid-cols-3">
           {stories.map((story, index) => (
             <div 
               key={index} 
-              className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-3xl p-8 hover:bg-slate-800 transition-colors duration-300 flex flex-col justify-between"
+              className="w-[85%] shrink-0 snap-start md:w-auto md:shrink md:snap-align-none bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-3xl p-8 hover:bg-slate-800 transition-colors duration-300 flex flex-col justify-between"
             >
               <div>
                 <h3 className="text-[15px] font-medium text-slate-400 mb-6 flex items-center gap-3">

@@ -4,6 +4,8 @@ export const post = defineType({
   name: 'post',
   title: 'Blog Yazısı',
   type: 'document',
+  // Yeni yayınlar varsayılan olarak ana sayfada gösterilir.
+  initialValue: { homepageVisibility: 'show' },
   fields: [
     defineField({
       name: 'title',
@@ -23,6 +25,27 @@ export const post = defineType({
       name: 'category',
       title: 'Kategori',
       type: 'string',
+    }),
+    defineField({
+      name: 'homepageVisibility',
+      title: 'Ana sayfa vitrini',
+      description: 'Mevcut seçki korunur. Yeni yazılar otomatik gösterilir; istediğiniz yazıyı ekleyebilir veya kaldırabilirsiniz.',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Mevcut varsayılan seçki', value: 'default' },
+          { title: 'Ana sayfada göster', value: 'show' },
+          { title: 'Ana sayfada gizle', value: 'hide' },
+        ],
+        layout: 'radio',
+      },
+    }),
+    defineField({
+      name: 'homepageOrder',
+      title: 'Ana sayfa sıra numarası',
+      description: 'İsteğe bağlı. 1 en ön sıradır; numaralı yazılar önce gösterilir. Boş bırakılırsa mevcut sıra korunur.',
+      type: 'number',
+      validation: Rule => Rule.integer().min(1),
     }),
     defineField({
       name: 'date',

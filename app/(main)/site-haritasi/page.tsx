@@ -45,6 +45,7 @@ export default async function SitemapPage() {
   ];
 
   const pricingPages = [
+    { title: "Web Sitesi Fiyat Hesaplama", url: "/web-sitesi-fiyatlari" },
     { title: "Kurumsal Web Tasarım Fiyatları", url: "/kurumsal-web-tasarim-fiyatlari" },
     { title: "Avukatlar İçin Web Sitesi Fiyatları", url: "/avukatlar-icin-web-sitesi-fiyatlari" },
     { title: "E-Ticaret Sitesi Fiyatları", url: "/e-ticaret-sitesi-fiyatlari" },

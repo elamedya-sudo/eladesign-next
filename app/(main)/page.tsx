@@ -7,7 +7,9 @@ import FeaturedProjects from "@/components/sections/FeaturedProjects";
 import ProjectsPreview from "@/components/sections/ProjectsPreview";
 import Testimonials from "@/components/sections/Testimonials";
 import LatestArticles from "@/components/sections/LatestArticles";
-import postsData from "@/data/posts.json";
+import { getHomepageBlogPosts } from "@/sanity/lib/homepage-blog";
+
+export const revalidate = 60;
 
 // 1. ANASAYFA METADATA VE CANONICAL (SEO)
 export const metadata = {
@@ -20,7 +22,8 @@ export const metadata = {
   }
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const carouselPosts = await getHomepageBlogPosts();
   const brandColor = "#933c81";
 
   // 2. ORGANIZATION VE WEBSITE SCHEMA (Kurumsal Kimlik ve SEO Otoritesi)
@@ -154,7 +157,7 @@ export default function HomePage() {
       <ProjectsPreview />
 
       {/* 7. BÖLÜM: ELA AKADEMİ */}
-      <LatestArticles />
+      <LatestArticles carouselPosts={carouselPosts} />
     </>
   );
 }

@@ -3,29 +3,11 @@
 import { CarouselControls, useCarouselControls } from "@/components/CarouselControls";
 import Link from "next/link";
 import Image from "next/image";
-import postsData from "@/data/posts.json";
+import type { HomepageBlogPost } from "@/sanity/lib/homepage-blog";
 
-export default function LatestArticles() {
+export default function LatestArticles({ carouselPosts }: { carouselPosts: HomepageBlogPost[] }) {
   const carousel = useCarouselControls(true);
-
-  // 1. DÜZELTME: Vitrinde çıkmasını istediğin 9 yazının slug'ını buraya İSTEDİĞİN SIRAYLA yaz.
-  const featuredPostSlugs = [
-    "kizimin-cizgileri-yapay-zeka-ve-kusursuzluk",
-    "yapay-zeka-ile-icerik-uretmek", 
-    "telefonunuz-aslinda-sizi-dinlemiyor", 
-    "dijital-amnezi-aklimizi-cebimizde-mi-tasiyoruz",
-    "dijital-yayincilik-1-7-30-4-2-1-icerik-kurali",
-    "headless-mimari-nedir",
-    "organik-trafiginizi-10-adimda-arttirma",
-    "web-tasarim-fiyatlari-nasil-belirlenir",
-    "sosyal-medya-yonetimi-hakkinda-bilinmesi-gerekenler",
-  ];
-
-  // 2. DÜZELTME: JSON'dan sadece yukarıdaki yazıları, tam olarak belirlediğin sırayla çekiyoruz.
-  // (filter(Boolean) kısmı, eğer yanlışlıkla hatalı bir isim yazarsan sitenin çökmesini engeller)
-  const carouselPosts = featuredPostSlugs
-    .map(slug => postsData.find(post => post.slug === slug))
-    .filter(Boolean);
+  if (!carouselPosts.length) return null;
 
   return (
     <section className="bg-[#f8f7fa] border-t border-[#933c81]/10 overflow-hidden">
@@ -63,9 +45,9 @@ export default function LatestArticles() {
             tabIndex={0}
             className="flex gap-4 sm:gap-8 overflow-x-auto snap-x snap-mandatory pb-8 pt-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
           >
-            {carouselPosts.map((post: any) => (
+            {carouselPosts.map((post) => (
               <div 
-                key={post.id} 
+                key={post.slug} 
                 className="snap-start shrink-0 w-[86%] sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.33rem)]"
               >
                 <Link href={`/${post.slug}`} className="group h-full bg-white rounded-3xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
@@ -78,7 +60,7 @@ export default function LatestArticles() {
                       </span>
                     </div>
                     {post.image ? (
-                      <Image src={post.image} alt={post.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                      <Image src={post.image} alt={post.title} fill sizes="(max-width: 639px) 86vw, (max-width: 1023px) 50vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center text-slate-300">
                         <svg className="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
@@ -90,7 +72,7 @@ export default function LatestArticles() {
                   <div className="p-8 flex flex-col flex-grow">
                     <div className="flex items-center gap-3 text-[13px] font-medium text-slate-600 mb-4">
                       <span>{post.date}</span>
-                      <span className="w-1 h-1 rounded-full bg-slate-300"></span>
+                      {post.date && post.readTime && <span className="w-1 h-1 rounded-full bg-slate-300"></span>}
                       <span>{post.readTime}</span>
                     </div>
                     <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-[#933c81] transition-colors line-clamp-2">

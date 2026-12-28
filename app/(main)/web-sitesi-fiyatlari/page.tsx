@@ -4,13 +4,13 @@ import SalesAdvisor from "@/components/sections/SalesAdvisor";
 
 // 1. GLOBAL VİZYON ODAKLI METADATA & CANONICAL (SEO İÇİN DOKUNULMADI)
 export const metadata = {
-  title: "2026 Web Sitesi Fiyat Hesaplama Motoru & Proje Maliyetleri", 
-  description: "Kurumsal web sitesi, e-ticaret ve özel yazılım maliyetlerinizi interaktif fiyat hesaplama motoruyla hemen öğrenin. 2026 güncel web teknolojileri bütçe rehberi.",
+  title: "2027 Web Sitesi Fiyat Hesaplama Motoru & Proje Maliyetleri", 
+  description: "Kurumsal web sitesi, e-ticaret ve özel yazılım maliyetlerinizi interaktif fiyat hesaplama motoruyla hemen öğrenin. 2027 güncel web teknolojileri bütçe rehberi.",
   alternates: {
     canonical: 'https://www.eladesign.org/web-sitesi-fiyatlari', 
   },
   openGraph: {
-    title: "2026 Web Sitesi Fiyat Hesaplama Motoru | Ela Design",
+    title: "2027 Web Sitesi Fiyat Hesaplama Motoru | Ela Design",
     description: "Kurumsal web sitesi, e-ticaret ve özel yazılım maliyetlerinizi interaktif fiyat hesaplama motoruyla hemen öğrenin.",
     url: 'https://www.eladesign.org/web-sitesi-fiyatlari',
   }
@@ -21,8 +21,8 @@ export default function PricingPage() {
 
   const faqs = [
     {
-      q: "2026 Web sitesi fiyatları ortalama ne kadar?",
-      a: "Projenin kapsamına göre 2026 piyasa koşullarında 22.000 TL ile 185.000 TL arasında değişmektedir. Basit bir tanıtım sitesi ile özel bir e-ticaret yazılımı aynı eksende fiyatlandırılamaz."
+      q: "2027 Web sitesi fiyatları ortalama ne kadar?",
+      a: "Projenin kapsamına göre mevcut paketlerimizde ön bütçe 22.000 TL ile 185.000 TL arasında değişmektedir; özel yazılımlar ayrıca tekliflendirilir. Basit bir tanıtım sitesi ile özel bir e-ticaret yazılımı aynı eksende fiyatlandırılamaz."
     },
     {
       q: "Web sitesi yaptırdıktan sonra yıllık ödeme var mı?",
@@ -90,7 +90,7 @@ export default function PricingPage() {
               DİJİTAL MALİYET VE YATIRIM REHBERİ
             </p>
             <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl mb-6 leading-tight">
-              2026 Web Sitesi Fiyat Hesaplama Motoru ve <br className="hidden md:block" />
+              2027 Web Sitesi Fiyat Hesaplama Motoru ve <br className="hidden md:block" />
               <span className="text-[#e890d6]">Yapay Zeka Destekli Proje Analizi</span>
             </h1>
             <p className="max-w-3xl mx-auto text-[17px] leading-8 text-slate-300 font-light">

@@ -21,7 +21,7 @@ function getPriceTable(content: PriceContentBlock[]) {
     (block.children ?? []).map((span) => span.text ?? "").join("").trim();
   const headingIndex = content.findIndex(
     (block) => block._type === "block" && block.style === "h2" &&
-      /^Ataşehir web tasarım fiyat listesi\s+\d{4}$/i.test(textOf(block))
+      /^(Ataşehir|Kadıköy) web tasarım fiyat listesi\s+\d{4}$/i.test(textOf(block))
   );
   if (headingIndex < 0) return null;
   const start = headingIndex + 1;
@@ -97,7 +97,7 @@ export default async function BlogPostPage({ params }: { params: any }) {
 
   const imageUrl = post.image ? urlFor(post.image).url() : '';
 
-  const priceTable = decodedSlug === "atasehir-web-tasarim-fiyatlari"
+  const priceTable = ["atasehir-web-tasarim-fiyatlari", "kadikoy-web-tasarim-fiyatlari"].includes(decodedSlug)
     ? getPriceTable(post.content) : null;
 
   const jsonLd = [
@@ -211,7 +211,7 @@ export default async function BlogPostPage({ params }: { params: any }) {
                 <PortableText value={post.content.slice(0, priceTable.start)} />
                 <div className="my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white">
                   <table className="w-full border-collapse text-left text-sm sm:text-base">
-                    <caption className="sr-only">Ataşehir web tasarım paketleri ve fiyat aralıkları</caption>
+                    <caption className="sr-only">Web tasarım paketleri ve fiyat aralıkları</caption>
                     <thead className="bg-[#933c81] text-white">
                       <tr>
                         <th scope="col" className="px-4 py-3 font-semibold">Web sitesi paketi</th>

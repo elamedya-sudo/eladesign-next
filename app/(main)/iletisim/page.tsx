@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { trackLeadEvent } from "@/components/ContactEventTracker";
 
 // NOT: "use client" olduğu için statik metadata'yı layout veya ana page yapısından çekmesi önerilir. 
 // Ancak bu haliyle de Google LocalBusiness şemasını okuyacaktır.
@@ -36,6 +37,8 @@ export default function ContactPage() {
       });
 
       if (response.ok) {
+        const result = await response.json().catch(() => null);
+        if (result?.leadAccepted === true) trackLeadEvent("generate_lead", "contact_form");
         setSubmitStatus("success");
         (e.target as HTMLFormElement).reset(); // Formu başarıyla gönderdikten sonra temizle
       } else {

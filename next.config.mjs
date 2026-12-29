@@ -12,6 +12,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/referanslar/artem',
+        destination: '/neler-yaptik',
+        permanent: true,
+      },
+      {
         source: '/sss/:path*',
         destination: '/web-sitesi-fiyatlari',
         permanent: true,

@@ -42,7 +42,7 @@ const fallback: Project[] = (localProjects as Project[]).map((p,index) => ({
   homepageFeatured:p.homepageFeatured ?? homeSlugs.includes(p.slug),
 }))
 
-const query = `*[_type == "referenceProject" && defined(slug.current)] | order(coalesce(sortOrder,9999) asc, _createdAt asc) {
+const query = `*[_type == "referenceProject" && defined(slug.current) && _id != "ela-reference-6" && slug.current != "artem"] | order(coalesce(sortOrder,9999) asc, _createdAt asc) {
   "id":coalesce(legacyId,_id),
   title,"slug":slug.current,category,client,industry,services,firstLaunchYear,completionDate,
   country,languages,technologies,liveUrl,description,shortDescription,features,

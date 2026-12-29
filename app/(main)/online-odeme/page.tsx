@@ -1,5 +1,7 @@
 import { Metadata } from "next";
 
+const paymentUrl = "https://www.paytr.com/link/YBXRBQk";
+
 export const metadata: Metadata = {
   title: "Online Ödeme | Ela Teknoloji ve Tasarım",
   description: "Ela Teknoloji ve Tasarım projeleriniz için PayTR altyapısı ve 3D Secure güvencesiyle kredi kartınızla hızlıca ödeme yapabilirsiniz.",
@@ -30,25 +32,27 @@ export default function OnlineOdemePage() {
       <div className="max-w-[1200px] mx-auto px-4 lg:px-8 -mt-12 relative z-20">
         <div className="bg-white rounded-3xl shadow-2xl shadow-slate-200/50 p-2 md:p-6 lg:p-8 border border-slate-100 flex flex-col items-center">
           
-          {/* Iframe Kapsayıcı */}
-          {/* DİKKAT: Mobilde alt alta bindiği için yükseklik 1100px yapıldı, masaüstünde (md) 750px olarak korundu */}
-          <div className="w-full h-[1100px] md:h-[750px] rounded-2xl overflow-hidden bg-white relative">
-            
-            {/* Yüklenirken arkada görünecek mesaj */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-400 -z-10">
-              <svg className="animate-spin h-8 w-8 mb-4 text-[#933c81]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
-              Güvenli Ödeme Ekranı Yükleniyor...
+          <div className="w-full relative">
+            <div className="mb-4 flex justify-center">
+              <a
+                href={paymentUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-[#933c81] underline underline-offset-4 hover:text-slate-900"
+              >
+                Ödeme formunu yeni sekmede aç
+                <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M14 3h7v7M21 3 10 14M10 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5" />
+                </svg>
+              </a>
             </div>
-            
-            {/* PayTR Iframe */}
+            {/* Taksit seçenekleri formu uzatabilir. Tarayıcının iframe kaydırmasını açık bırak. */}
             <iframe
-              src="https://www.paytr.com/link/YBXRBQk"
-              className="w-full h-full relative z-10"
-              style={{ border: "none", overflow: "hidden" }}
-              scrolling="no"
+              src={paymentUrl}
+              className="block w-full h-[1200px] md:h-[1050px] border-0 rounded-2xl bg-white"
               allowFullScreen
               title="PayTR Güvenli Ödeme Sistemi"
-            ></iframe>
+            />
           </div>
 
           {/* Güvenlik Rozetleri */}

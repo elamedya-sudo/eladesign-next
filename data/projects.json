@@ -138,33 +138,6 @@
     ]
   },
   {
-    "id": 6,
-    "title": "Artem",
-    "category": "Kurumsal Web",
-    "slug": "artem",
-    "image": "/projeler/ref-artem.png",
-    "liveUrl": "https://www.artem.com.tr/",
-    "client": "Deko Koltuk ve Dekorasyon San. ve Tic. A.Ş.",
-    "completionDate": "2026",
-    "technologies": [
-      "Next.js",
-      "Vercel",
-      "Supabase"
-    ],
-    "languages": [
-      "Türkçe",
-      "İngilizce (otomatik çeviri)"
-    ],
-    "industry": "Mobilya ve dekorasyon",
-    "features": [
-      "Özel yönetim paneli"
-    ],
-    "description": "Koltuk ve dekorasyon üreticisi için özel yönetim panelli kurumsal web platformu.",
-    "services": [
-      "Kurumsal Web"
-    ]
-  },
-  {
     "id": 7,
     "title": "Hasan Sever İnşaat",
     "category": "İnşaat & Mimarlık",

@@ -1,3 +1,4 @@
+import { corporate, packageRow, webStart, webEnd } from "@/lib/project-pricing";
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -17,21 +18,21 @@ export default function KurumsalWebTasarimFiyatlari() {
   const brandColor = "#933c81";
 
   const fiyatListesi = [
-    { model: "Temel Düzey Web Sitesi", fiyat: "22.000 - 25.000 TL", yenileme: "6.000 TL + KDV", teslim: "5 İş Günü", icon: "🏢", img: "/kurumsal-web-tasarim-fiyatlari/hazir-web-tasarim-mimari.jpg" },
-    { model: "Ekonomik Web Sitesi", fiyat: "25.000 - 35.000 TL", yenileme: "8.000 TL + KDV", teslim: "5 İş Günü", icon: "🚀", img: "/kurumsal-web-tasarim-fiyatlari/hazir-web-tasarim-hastane.jpg" },
-    { model: "Kurumsal Web Sitesi", fiyat: "35.000 - 75.000 TL", yenileme: "15.000 TL + KDV", teslim: "10 İş Günü", icon: "💼", img: "/kurumsal-web-tasarim-fiyatlari/hazir-web-tasarim-okul.jpg" },
-    { model: "Profesyonel Kurumsal Site", fiyat: "75.000 - 125.000 TL", yenileme: "18.000 TL + KDV", teslim: "15 İş Günü", icon: "👑", img: "/kurumsal-web-tasarim-fiyatlari/hazir-web-tasarim-restourant.jpg" }
+    { ...packageRow(corporate[0]), icon: "🏢", img: "/kurumsal-web-tasarim-fiyatlari/hazir-web-tasarim-mimari.jpg" },
+    { ...packageRow(corporate[1]), icon: "🚀", img: "/kurumsal-web-tasarim-fiyatlari/hazir-web-tasarim-hastane.jpg" },
+    { ...packageRow(corporate[2]), icon: "💼", img: "/kurumsal-web-tasarim-fiyatlari/hazir-web-tasarim-okul.jpg" },
+    { ...packageRow(corporate[3]), icon: "👑", img: "/kurumsal-web-tasarim-fiyatlari/hazir-web-tasarim-restourant.jpg" }
   ];
 
   const faqs = [
-    { q: "Kurumsal web sitesi ücreti tek seferlik mi, yıllık mı?", a: "İlk kurulum bedeli ile yıllık yenileme ücreti farklıdır. Mevcut fiyat listemizde başlangıç paketleri 22.000 TL’den başlar; ikinci yıl yenileme bedelleri pakete göre ayrı olarak gösterilir. Ek lisans ve destek koşulları teklifte netleşir." },
+    { q: "Kurumsal web sitesi ücreti tek seferlik mi, yıllık mı?", a: `İlk kurulum bedeli ile yıllık yenileme ücreti farklıdır. Mevcut fiyat listemizde başlangıç paketleri ${webStart}’den başlar; ikinci yıl yenileme bedelleri pakete göre ayrı olarak gösterilir. Ek lisans ve destek koşulları teklifte netleşir.` },
     { q: "5 sayfalık veya 10 sayfalık bir web sitesi ne kadar tutar?", a: "Sayfa sayısı önemli bir kriterdir ancak tek başına kesin fiyatı belirlemez. Sayfaların özgün tasarım gerektirip gerektirmediği, içerik, dil seçenekleri ve yönetim ihtiyaçları birlikte değerlendirilir." },
     { q: "Mevcut web sitemi yenilemek yeni site yaptırmaktan daha mı ucuz?", a: "Mevcut tasarım, altyapı ve içeriklerin ne ölçüde kullanılabileceğine bağlıdır. Bazı projelerde kısmi yenileme yeterli olurken eski altyapının değiştirilmesi gereken projelerde kapsam daha geniş olabilir." },
     { q: "WordPress web sitesi mi, Next.js ile özel geliştirilen bir site mi tercih edilmeli?", a: "İşletmenin kullanım ve içerik yönetimi ihtiyacına bağlıdır. Standart içerik yönetimi ile özel iş akışlarına ve entegrasyonlara sahip projeler farklı kapsam ve bakım ihtiyaçları doğurur." },
     { q: "Web tasarım fiyatlarına SEO çalışması dahil mi?", a: "Teknik SEO altyapısı ile düzenli içerik üretimi, anahtar kelime araştırması, rakip analizi ve uzun vadeli SEO danışmanlığı farklı çalışma kalemleridir. Hangi hizmetlerin teklife dahil olduğu yazılı olarak belirlenir." },
     { q: "Web sitesi kaç günde teslim edilir?", a: "Mevcut paketlerimizde öngörülen teslim süresi 5, 10 veya 15 iş günüdür. Proje kapsamı, içerik hazırlığı, müşteri onayları ve özel entegrasyonlar takvimi etkileyebilir. Projeye özel sitelerde ayrıca teslim planı hazırlanır." },
     { q: "Fiyat teklifi almak için hangi bilgileri vermeliyim?", a: "Firmanızın sektörü, site adresiniz varsa mevcut adres, hedef kitleniz, istediğiniz sayfalar, dil ve yönetim ihtiyaçları ilk değerlendirme için yeterli bir başlangıçtır." },
-    { q: "2027 yılında web sitesi yaptırmak ne kadar tutar?", a: "Mevcut kurumsal paketlerimizde ön bütçe 22.000 TL ile 125.000 TL arasında değişir. Sayfa sayısı, özgün tasarım, dil seçenekleri, yönetim paneli ve entegrasyonlara göre kesin teklif hazırlanır." },
+    { q: "2027 yılında web sitesi yaptırmak ne kadar tutar?", a: `Mevcut kurumsal paketlerimizde ön bütçe ${webStart} ile ${webEnd} arasında değişir. Sayfa sayısı, özgün tasarım, dil seçenekleri, yönetim paneli ve entegrasyonlara göre kesin teklif hazırlanır.` },
     { q: "Kurumsal web sitesi paketlerine hosting ve domain dahil mi?", a: "Evet, tüm kurumsal paketlerimizde 1 yıllık Hosting (Sunucu), Domain (Alan Adı) ve SSL güvenlik sertifikası fiyatlara dahildir." },
     { q: "Web sitesini yönetim panelinden ben güncelleyebilir miyim?", a: "Kesinlikle. Türkçe ve kullanıcı dostu yönetim paneli sayesinde kod bilmenize gerek kalmadan yazılarınızı, hizmetlerinizi ve görsellerinizi kolayca güncelleyebilirsiniz." },
     { q: "Kurumsal e-posta hesapları açılıyor mu?", a: "Evet, firmanıza kurumsal bir kimlik kazandıran isim@firmaniz.com uzantılı e-posta hesapları paket kapsamında açılmaktadır." },
@@ -96,7 +97,7 @@ export default function KurumsalWebTasarimFiyatlari() {
               <p>
                 Web sitesi yaptırmanın maliyeti tasarım, içerik, yönetim paneli ve entegrasyonlara göre değişir. 2027 planlaması için aşağıdaki fiyat aralıkları başlangıç rehberidir; kesin proje bedeli ihtiyaç analizi ve yazılı teklif ile belirlenir.
               </p>
-              <p className="text-white"><strong>Ela Teknoloji’nin 2027 kurumsal web sitesi paketleri 22.000 TL ile 125.000 TL arasındadır.</strong> Projeye özel yazılım ve gelişmiş entegrasyonlar için ayrı teklif hazırlanır.</p>
+              <p className="text-white"><strong>Ela Teknoloji’nin 2027 kurumsal web sitesi paketleri {webStart} ile {webEnd} arasındadır.</strong> Projeye özel yazılım ve gelişmiş entegrasyonlar için ayrı teklif hazırlanır.</p>
               <div className="flex flex-wrap justify-center gap-3 pt-2"><Link href="#fiyatlar" className="rounded-full bg-[#933c81] px-6 py-3 text-white font-semibold hover:bg-[#7a316a]">Paket fiyatlarını karşılaştır</Link><Link href="/teklif" className="rounded-full border border-slate-400 px-6 py-3 text-white font-semibold hover:bg-slate-800">Projem için teklif al</Link></div>
               <p className="text-white font-medium bg-[#003300]/20 p-4 rounded-xl border border-[#003300]/30">
                 Eğer satış odaklı bir sistem arıyorsanız <Link href="/e-ticaret-sitesi-fiyatlari" className="text-[#e890d6] font-bold hover:underline">E-Ticaret Fiyatları</Link> rehberimize göz atabilirsiniz.

@@ -1,3 +1,4 @@
+import { webStart } from "@/lib/project-pricing";
 import ServiceDetails from "@/components/ServiceDetails";
 import Link from "next/link";
 import Image from "next/image";
@@ -193,7 +194,7 @@ export default function WebDesignServicePage() {
             </svg>
             <h2 className="text-3xl font-bold text-slate-900 mb-6">Bir Web Sitesinin Fiyatı Ne Kadar Olmalıdır?</h2>
             <p className="text-[16px] text-slate-600 leading-relaxed mb-8">
-              2027 kurumsal web tasarım paketlerimiz 22.000 TL’den başlar. Sayfa sayısı, tasarım seviyesi, içerik, dil ve entegrasyonlar teklif kapsamını belirler. Yıllık yenileme koşullarını ve paket detaylarını güncel fiyat rehberimizde inceleyebilirsiniz.
+              2027 kurumsal web tasarım paketlerimiz {webStart}’den başlar. Sayfa sayısı, tasarım seviyesi, içerik, dil ve entegrasyonlar teklif kapsamını belirler. Yıllık yenileme koşullarını ve paket detaylarını güncel fiyat rehberimizde inceleyebilirsiniz.
             </p>
             <Link href="/teklif" className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-8 py-4 text-sm font-semibold text-white shadow-lg hover:bg-[#933c81] transition-all">
               Projenizi Anlatın, Fiyatlandıralım

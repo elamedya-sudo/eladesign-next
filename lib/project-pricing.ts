@@ -42,18 +42,32 @@ export type ProjectSelection = {
 };
 export const initialSelection: ProjectSelection = { type: "corporate", scope: "small", design: "standard", language: "single", extras: [] };
 
-const corporate = [
-  { name: "Temel Düzey Web Sitesi", min: 22000, max: 25000, renewal: 6000, days: 5 },
-  { name: "Ekonomik Web Sitesi", min: 25000, max: 35000, renewal: 8000, days: 5 },
-  { name: "Kurumsal Web Sitesi", min: 35000, max: 75000, renewal: 15000, days: 10 },
-  { name: "Profesyonel Kurumsal Site", min: 75000, max: 125000, renewal: 18000, days: 15 },
+export const corporate = [
+  { name: "Temel Düzey Web Sitesi", min: 27500, max: 32000, renewal: 7500, days: 5 },
+  { name: "Ekonomik Web Sitesi", min: 32000, max: 44000, renewal: 10000, days: 5 },
+  { name: "Kurumsal Web Sitesi", min: 44000, max: 95000, renewal: 19000, days: 10 },
+  { name: "Profesyonel Kurumsal Site", min: 95000, max: 155000, renewal: 22500, days: 15 },
 ];
-const commerce = [
-  { name: "Temel Düzey E-Ticaret", min: 60000, max: 60000, renewal: 8000, days: 7 },
-  { name: "Kurumsal Düzey E-Ticaret", min: 60000, max: 125000, renewal: 12000, days: 15 },
-  { name: "Profesyonel Düzey E-Ticaret", min: 125000, max: 185000, renewal: 18000, days: 30 },
+export const commerce = [
+  { name: "Temel Düzey E-Ticaret", min: 75000, max: 75000, renewal: 10000, days: 7 },
+  { name: "Kurumsal Düzey E-Ticaret", min: 75000, max: 155000, renewal: 15000, days: 15 },
+  { name: "Profesyonel Düzey E-Ticaret", min: 155000, max: 230000, renewal: 22500, days: 30 },
 ];
-const tl = (n: number) => new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 }).format(n) + " TL";
+export const tl = (n: number) => new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 }).format(n) + " TL";
+export function packageRow(pkg: typeof corporate[number]) {
+  const { name, min, max, renewal, days } = pkg;
+  return {
+    model: name,
+    fiyat: min === max ? tl(min) : min.toLocaleString("tr-TR") + " – " + tl(max),
+    yenileme: tl(renewal) + " + KDV",
+    teslim: days + " İş Günü",
+  };
+}
+
+export const webStart = tl(corporate[0].min);
+export const shopStart = tl(commerce[0].min);
+export const webEnd = tl(corporate[corporate.length - 1].max);
+export const shopEnd = tl(commerce[commerce.length - 1].max);
 const getLabel = (list: readonly { id: string; label: string }[], id: string) => list.find(x => x.id === id)?.label ?? "";
 const valid = (list: readonly { id: string }[], id: unknown) => typeof id === "string" && list.some(x => x.id === id);
 

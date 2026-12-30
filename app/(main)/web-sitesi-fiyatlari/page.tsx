@@ -1,3 +1,4 @@
+import { webStart, webEnd, shopStart, shopEnd } from "@/lib/project-pricing";
 import Link from "next/link";
 // YENİ DANIŞMAN BİLEŞENİMİZİ İÇE AKTARIYORUZ
 import SalesAdvisor from "@/components/sections/SalesAdvisor";
@@ -22,7 +23,7 @@ export default function PricingPage() {
   const faqs = [
     {
       q: "2027 Web sitesi fiyatları ortalama ne kadar?",
-      a: "Projenin kapsamına göre mevcut paketlerimizde ön bütçe 22.000 TL ile 185.000 TL arasında değişmektedir; özel yazılımlar ayrıca tekliflendirilir. Basit bir tanıtım sitesi ile özel bir e-ticaret yazılımı aynı eksende fiyatlandırılamaz."
+      a: `Projenin kapsamına göre mevcut paketlerimizde ön bütçe ${webStart} ile ${shopEnd} arasında değişmektedir; özel yazılımlar ayrıca tekliflendirilir. Basit bir tanıtım sitesi ile özel bir e-ticaret yazılımı aynı eksende fiyatlandırılamaz.`
     },
     {
       q: "Web sitesi yaptırdıktan sonra yıllık ödeme var mı?",
@@ -106,10 +107,10 @@ export default function PricingPage() {
         <section aria-label="Proje türleri" className="max-w-[1440px] mx-auto px-6 lg:px-10 py-12 relative">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
-              { id: "corporate", title: "Kurumsal Web Sitesi", text: "Şirketler, KOBİ’ler ve markalar için kurumsal vitrin.", price: "22.000 TL’den başlayan", icon: "M3 21h18M5 21V3h10v18m0-12h4v12M8 7h4M8 11h4M8 15h4" },
-              { id: "ecommerce", title: "E-Ticaret Sitesi", text: "Ürün, ödeme ve sipariş süreçleri için satış altyapısı.", price: "60.000 TL’den başlayan", icon: "M3 4h2l2 11h11l3-8H6M9 20h.01M17 20h.01" },
-              { id: "law", title: "Hukuk / Avukat Sitesi", text: "Hukuk bürolarına uygun kurumsal tanıtım.", price: "22.000 TL’den başlayan ön bütçe", icon: "M12 3v18M5 21h14M3 7h18M5 7l-3 7h6L5 7ZM19 7l-3 7h6l-3-7Z" },
-              { id: "personal", title: "Kişisel / Blog Sitesi", text: "Danışmanlar, uzmanlar ve içerik üreticileri için.", price: "22.000 TL’den başlayan", icon: "M4 5h16v14H4zM8 9h8M8 13h8M8 16h4" },
+              { id: "corporate", title: "Kurumsal Web Sitesi", text: "Şirketler, KOBİ’ler ve markalar için kurumsal vitrin.", price: `${webStart}’den başlayan`, icon: "M3 21h18M5 21V3h10v18m0-12h4v12M8 7h4M8 11h4M8 15h4" },
+              { id: "ecommerce", title: "E-Ticaret Sitesi", text: "Ürün, ödeme ve sipariş süreçleri için satış altyapısı.", price: `${shopStart}’den başlayan`, icon: "M3 4h2l2 11h11l3-8H6M9 20h.01M17 20h.01" },
+              { id: "law", title: "Hukuk / Avukat Sitesi", text: "Hukuk bürolarına uygun kurumsal tanıtım.", price: `${webStart}’den başlayan ön bütçe`, icon: "M12 3v18M5 21h14M3 7h18M5 7l-3 7h6L5 7ZM19 7l-3 7h6l-3-7Z" },
+              { id: "personal", title: "Kişisel / Blog Sitesi", text: "Danışmanlar, uzmanlar ve içerik üreticileri için.", price: `${webStart}’den başlayan`, icon: "M4 5h16v14H4zM8 9h8M8 13h8M8 16h4" },
               { id: "crm", title: "CRM ve İş Otomasyonu", text: "Müşteri takibi, raporlama ve süreç yönetimi.", price: "Projeye özel teklif", icon: "M3 4h7v6H3zM14 4h7v6h-7zM8 16h8v5H8zM6 10v3h12v-3m-6 3v3" },
               { id: "custom", title: "Özel Yazılım", text: "API, üyelik ve işletmeye özgü uygulamalar.", price: "Projeye özel teklif", icon: "m8 7-5 5 5 5m8-10 5 5-5 5m-2-14-4 18" },
             ].map(item => (
@@ -149,7 +150,7 @@ export default function PricingPage() {
                 {/* STRATEJİK İÇ LİNKLEME ALANI - Backlink gücünü snippet sayfasına aktarıyoruz */}
                 <div className="bg-[#933c81]/5 border-l-4 border-[#933c81] p-6 rounded-r-2xl mb-6">
                   <p className="text-[15px] text-slate-700 leading-relaxed font-medium">
-                    <strong>2027 güncel fiyat rehberi:</strong> Kurumsal paketlerimizde ilk kurulum 22.000 TL ile 125.000 TL arasındadır. Paketleri, yıllık yenileme bedellerini ve teslim sürelerini karşılaştırmak için <Link href="/kurumsal-web-tasarim-fiyatlari" className="text-[#933c81] font-bold underline underline-offset-4">Kurumsal Web Tasarım Fiyatları 2027</Link> rehberimizi inceleyebilirsiniz.
+                    <strong>2027 güncel fiyat rehberi:</strong> Kurumsal paketlerimizde ilk kurulum {webStart} ile {webEnd} arasındadır. Paketleri, yıllık yenileme bedellerini ve teslim sürelerini karşılaştırmak için <Link href="/kurumsal-web-tasarim-fiyatlari" className="text-[#933c81] font-bold underline underline-offset-4">Kurumsal Web Tasarım Fiyatları 2027</Link> rehberimizi inceleyebilirsiniz.
                   </p>
                 </div>
 

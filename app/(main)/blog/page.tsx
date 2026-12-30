@@ -1,3 +1,4 @@
+import { guideExcerpt } from "@/lib/regional-pricing";
 import { story } from "@/lib/karyag-story";
 import BlogClient from "./BlogClient";
 import { client } from "@/app/sanity";
@@ -94,7 +95,7 @@ export default async function BlogPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       
-      <BlogClient initialPosts={posts} />
+      <BlogClient initialPosts={posts.map((post: typeof posts[number]) => ({ ...post, excerpt: guideExcerpt(post.slug, post.excerpt) }))} />
     </>
   );
 }

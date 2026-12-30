@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next"
-import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Poppins } from "next/font/google";
-import { GoogleAnalytics } from '@next/third-parties/google';
 import CookieBanner from "@/components/ui/CookieBanner"; // ÇEREZ BİLEŞENİ EKLENDİ
 import "./globals.css";
 
@@ -100,16 +97,6 @@ export default function RootLayout({
         {/* 3. ÇEREZ UYARISI BİLEŞENİ */}
         <CookieBanner />
       </body>
-      
-      {/* 4. GOOGLE ANALYTICS BAĞLANTISI */}
-      <GoogleAnalytics gaId="G-1SV7XN3NRY" />
-      
-      {/* 5. VERCEL ANALYTICS BAĞLANTISI */}
-      <Analytics />
-
-      {/* 6. VERCEL SPEED INSIGHTS BAĞLANTISI */}
-      <SpeedInsights />
-      
     </html>
   );
 }

@@ -1,14 +1,15 @@
+import { commerce, packageRow, shopStart, shopEnd } from "@/lib/project-pricing";
 import Link from 'next/link';
 import Image from 'next/image';
 
 // 1. SAYFAYA ÖZEL METADATA, CANONICAL VE OG ETİKETLERİ (CLAUDE SEO ÇÖZÜMÜ)
 export const metadata = {
   title: "E-Ticaret Sitesi Fiyatları 2027 | WooCommerce ve Özel Yazılım",
-  description: "2027 e-ticaret sitesi fiyatları: WooCommerce paketleri, özel e-ticaret yazılımı, ödeme, kargo, pazaryeri entegrasyonları ve yıllık maliyetleri karşılaştırın.",
+  description: "2027 e-ticaret sitesi fiyatlarını, WooCommerce paketlerini ve Next.js, Python, Supabase ve Cloudflare R2 ile geliştirilen özel mağazaların teslim kapsamını karşılaştırın.",
   alternates: { canonical: 'https://www.eladesign.org/e-ticaret-sitesi-fiyatlari' },
   openGraph: {
     title: "E-Ticaret Sitesi Fiyatları 2027 | Ela Design",
-    description: "2027 güncel e-ticaret sitesi kurulum fiyatları. Sizi platformlara mahkum etmeyen, %100 size ait açık kaynaklı profesyonel e-ticaret paketlerimizi inceleyin.",
+    description: "WooCommerce ve Next.js e-ticaret projelerinde kurulum, kaynak kodu teslimi, yıllık yenileme ve işletme giderleri.",
     url: 'https://www.eladesign.org/e-ticaret-sitesi-fiyatlari',
   }
 };
@@ -16,9 +17,9 @@ export const metadata = {
 export default function EcommercePricingPage() {
   
   const fiyatListesi = [
-    { model: "Temel Düzey E-Ticaret", fiyat: "60.000 TL", yenileme: "8.000 TL + KDV", teslim: "7 İş Günü", icon: "🚀" },
-    { model: "Kurumsal Düzey E-Ticaret", fiyat: "60.000 - 125.000 TL", yenileme: "12.000 TL + KDV", teslim: "15 İş Günü", icon: "💼" },
-    { model: "Profesyonel Düzey E-Ticaret", fiyat: "125.000 - 185.000 TL", yenileme: "18.000 TL + KDV", teslim: "30 İş Günü", icon: "👑" }
+    { ...packageRow(commerce[0]), icon: "🚀" },
+    { ...packageRow(commerce[1]), icon: "💼" },
+    { ...packageRow(commerce[2]), icon: "👑" }
   ];
 
   // WPBakery ID'lerine göre güncellenmiş resim yolları
@@ -32,9 +33,10 @@ export default function EcommercePricingPage() {
   ];
 
   const faqs = [
-    { q: "E-ticaret sitesi kurma maliyeti nedir?", a: "Tasarım ve ek özellikler başta olmak üzere isteyeceğiniz özelliklere göre değişir. Mevcut paketlerde ön bütçe 60.000 TL ile 185.000 TL arasında değişir; özel operasyon, entegrasyon ve yazılım ihtiyaçları ayrı tekliflendirilir." },
-    { q: "Kendi sunucumda barındırabilir miyim?", a: "Evet, WooCommerce altyapısı kullandığımız için sistem tamamen size aittir (Open Source). Dilediğiniz zaman sitenizi başka bir sunucuya taşıyabilir ve dosyalarınıza tam erişim sağlayabilirsiniz. Kapalı sistemler gibi kiralama modeline mahkum olmazsınız." },
-    { q: "E-ticaret sitesi fiyatlarına yıllık yenileme dahil mi?", a: "Fiyatlarımıza ilk yılın hosting, domain ve SSL hizmetleri dahildir. Sonraki yıllar için sadece sunucu ve lisans yenileme bedeli ödenir." },
+    { q: "E-ticaret sitesi kurma maliyeti nedir?", a: `Tasarım ve ek özellikler başta olmak üzere isteyeceğiniz özelliklere göre değişir. Mevcut paketlerde ön bütçe ${shopStart} ile ${shopEnd} arasında değişir; özel operasyon, entegrasyon ve yazılım ihtiyaçları ayrı tekliflendirilir.` },
+    { q: "Kendi sunucumda barındırabilir miyim?", a: "Evet. WooCommerce, Next.js ve Python projelerinde kaynak kodunu, verileri ve kurulum belgelerini teslim ediyoruz. Başka bir sunucuya geçerken veritabanı, dosya depolama ve ödeme bağlantıları yeni ortama göre yapılandırılır." },
+    { q: "E-ticaret sitemin kaynak kodunu alacak mıyım?", a: "Evet. Tüm projelerde projenize özel geliştirdiğimiz tüm kaynak kodunu, yönetici erişimlerini, veritabanını, ürün görsellerini ve kurulum belgelerini size teslim ediyoruz. Üçüncü taraf ürünlerinin kendi lisans ve kullanım koşulları geçerlidir." },
+    { q: "E-ticaret sitesi fiyatlarına yıllık yenileme dahil mi?", a: "Standart paketlerimize ilk yılın barındırma, alan adı ve SSL hizmetleri dahildir. İkinci yılın yenileme bedellerini tabloda görebilirsiniz. Özel yazılım ve harici servis giderlerini proje teklifinde belirtiriz." },
     { q: "Sanal POS ve Kargo entegrasyonu fiyata dahil mi?", a: "Tüm paketlerde Iyzico, PayTR gibi popüler ödeme sistemleri mevcuttur. Kurumsal ve Profesyonel paketlerimizde kargo entegrasyonları anahtar teslim olarak kurulur." },
     { q: "Muhasebe Programım ile entegrasyon yapabilir misiniz?", a: "Evet. Paket fiyatından hariç olarak başta Logo Tiger, Mikro, Paraşüt olmak üzere birçok popüler muhasebe programı ile entegrasyon sağlıyoruz. Ürün/cari sayısı, ürün varyasyonları gibi ek özellikler incelenerek fiyatlandırılır." },
     { q: "Pazaryerleri ile Entegrasyon var mı?", a: "Trendyol, Hepsiburada, N11, Amazon ve ETSY başta olmak üzere tüm popüler pazaryerleri ile ürün/stok ve sipariş entegrasyonu yapabilmekteyiz." }
@@ -94,10 +96,10 @@ export default function EcommercePricingPage() {
             {/* 3. H1 Optimizasyonu (Lokasyon Eklendi) */}
             <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl mb-6 leading-tight">
   E-Ticaret Sitesi Fiyatları 2027: <br className="hidden md:block" />
-  <span className="text-[#e890d6]">WooCommerce ve Özel E-Ticaret Çözümleri</span>
+  <span className="text-[#e890d6]">WooCommerce, Next.js ve Python ile E-Ticaret</span>
 </h1>
             <p className="max-w-3xl mx-auto text-[17px] leading-8 text-slate-300 font-light mb-8">
-              "Bir e-ticaret sitesinin maliyeti ne kadar?" kolayca cevap verilebilecek bir soru değildir. Çünkü ilk kurulum maliyetleri buzdağının sadece görünen yüzüdür. İşletmenizi kiralık altyapılara mahkum etmeyen, %100 size ait özgür sistemlerin fiyatlarını inceleyin.
+              WooCommerce paketlerimiz {shopStart}’den başlıyor. Siparişten sevkiyata kendi iş akışınıza göre bir mağaza istiyorsanız Next.js ve Python ile özel e-ticaret yazılımı geliştiriyoruz.
             </p>
             
             {/* Sayfa İçi Yönlendirme Linkleri */}
@@ -113,9 +115,15 @@ export default function EcommercePricingPage() {
 
           {/* Vurgulu Uyarı Alanı (Kiralama vs Açık Kaynak) */}
           <div className="bg-white p-8 border-l-4 border-amber-500 rounded-r-2xl mb-20 shadow-lg relative overflow-hidden">
-            <h3 className="font-bold text-2xl text-slate-900 mb-3">⚠️ Kiralık Sistemlere Mahkum Olmayın!</h3>
+            <h2 className="font-bold text-2xl text-slate-900 mb-3">Kiralık e-ticaret sisteminden farkımız ne?</h2>
             <p className="text-slate-600 leading-relaxed text-[16px]">
-              Piyasadaki hazır e-ticaret platformlarını (Ticimax, Ideasoft, Shopify vb.) kullandığınızda <strong>e-ticaret sistemini kiralamış olursunuz.</strong> Yıldan yıla fahiş kiralama ücretleri ödemek zorundasınızdır. En önemlisi; sitenin telif hakları size ait olmaz ve şirketten ayrılamazsınız. Bizim sunduğumuz <strong>Açık Kaynak (WooCommerce)</strong> altyapılarında ise sistem ömür boyu size aittir, dilediğiniz sunucuya taşıyabilir ve kaynak kodlarına tam erişim sağlayabilirsiniz.
+              Hazır platformlarda abonelik size mağazayı kullanma hakkı verir. Başka bir altyapıya geçerken hangi verileri taşıyabileceğiniz sağlayıcının sunduğu imkânlara bağlıdır. Biz WooCommerce, Next.js ve Python projelerinde <strong>açık kaynaklı altyapılar kullanıyor ve projeniz için geliştirdiğimiz tüm kaynak kodunu size teslim ediyoruz.</strong>
+            </p>
+            <p className="mt-4 text-slate-600 leading-7">
+              Teslimde kod deposunu, veritabanını, ürün ve sipariş verilerini, görselleri, yönetici erişimlerini ve kurulum belgelerini alırsınız. Böylece yarın başka bir ekiple çalışmak isterseniz o ekip mevcut proje üzerinden devam edebilir.
+            </p>
+            <p className="mt-4 text-slate-600 leading-7">
+              Alan adı, barındırma, depolama, bakım ve varsa ücretli eklentilerin devam eden giderlerini teklifte ayrıca belirtiriz. Üçüncü taraf yazılım ve bulut hizmetlerinin kendi lisans ve kullanım koşulları geçerlidir.
             </p>
           </div>
 
@@ -158,8 +166,25 @@ export default function EcommercePricingPage() {
           </div>
 
           <section className="bg-white rounded-3xl p-8 md:p-10 border border-slate-200 mb-16">
-            <h2 className="text-2xl font-bold text-slate-900 mb-4">WooCommerce veya özel e-ticaret yazılımı?</h2>
-            <p className="text-slate-600 leading-7 mb-5">Standart ürün, sepet ve ödeme süreçlerinde WooCommerce uygun bir seçenek olabilir. Teslimat takvimi, dinamik fiyatlandırma, müşteri paneli ve işletmeye özgü operasyonlar gerektiğinde özel yazılım geliştiriyoruz.</p>
+            <h2 className="text-2xl font-bold text-slate-900 mb-4">WooCommerce mi, Next.js ve Python ile özel e-ticaret yazılımı mı?</h2>
+            <p className="text-slate-600 leading-7 mb-5">Ürünleri listeleyip stok takibi yapmak, kupon tanımlamak ve kargoyla satışa başlamak istiyorsanız WooCommerce ile hızlıca ilerleyebiliriz. Peki müşteriniz beş günlük bir yemek paketi alıyor, teslimat ücretini mahallesi belirliyor ve mutfağınız pazar günü çalışmıyorsa?</p>
+            <p className="text-slate-600 leading-7 mb-6">DietBox için paket süresini, bölgeye göre teslimat ücretini ve sevkiyat takvimini aynı sipariş akışında birleştirdik. Böyle bir projede müşterinin ödeme ekranı kadar mutfağın ertesi sabah alacağı hazırlık listesi de önemlidir.</p>
+            <div className="grid gap-4 md:grid-cols-2 mb-6">
+              {[
+                ["Next.js", "Ürün sayfalarını, sepeti ve ödeme adımlarını size özel tasarlıyoruz. Müşteri adresini değiştirdiğinde teslimat seçeneklerini ve toplam tutarı yeniden hesaplayabiliyoruz."],
+                ["Python", "Python ile e-ticaret siteleri ve mağazanıza özel sunucu uygulamaları geliştiriyoruz. Örneğin tedarikçinin XML dosyasını okuyup stokları güncelliyor, fiyat kurallarınızı uyguluyor ve sonuçları pazaryerlerine aktarıyoruz."],
+                ["Supabase", "Ürün, stok, müşteri ve sipariş kayıtlarını PostgreSQL veritabanında tutuyoruz. Satış ve depo ekiplerine görevlerine uygun erişim yetkileri tanımlıyoruz."],
+                ["Cloudflare R2", "Görsel sayısı yüksek mağazalarda ürün fotoğraflarını ve katalog dosyalarını uygulamadan ayrı saklıyoruz. Yeni ürün eklediğinizde görselleri yönetim panelinden güncelleyebiliyorsunuz."],
+              ].map(([name, detail]) => (
+                <div key={name} className="rounded-2xl bg-slate-50 p-5">
+                  <h3 className="text-lg font-bold text-[#933c81] mb-2">{name}</h3>
+                  <p className="text-sm leading-6 text-slate-700">{detail}</p>
+                </div>
+              ))}
+            </div>
+            <h3 className="text-xl font-bold text-slate-900 mb-3">Next.js ve Python aynı mağazada nasıl çalışır?</h3>
+            <p className="text-slate-600 leading-7 mb-5">Örneğin bir yedek parça mağazasında müşteriniz Next.js ile hazırladığımız ekranda araç modeline göre ürün ararken Python tarafında tedarikçi kayıtlarını ürün kodlarıyla eşleştirebiliriz. Hatalı fiyatları yayına almadan incelemeye ayırabilir, gün sonunda hangi ürünlerin güncellenemediğini raporlayabiliriz. Hangi teknolojileri birlikte kullanacağımıza kataloğunuzu ve sipariş sürecinizi inceleyerek karar veririz.</p>
+            <p className="text-slate-600 leading-7 mb-5"><strong>Özel yazılımın fiyatı nasıl belirlenir?</strong> Tablodaki paketler standart mağaza ihtiyaçları için ön bütçe sunar. Özel teslimat kuralları, bayi fiyatları, ERP bağlantıları ve mevcut siparişlerin taşınması gibi işleri inceleyip geliştirme bedelini ve aylık altyapı giderlerini ayrı ayrı teklif ederiz.</p>
             <div className="flex flex-wrap gap-5 font-semibold text-[#933c81]">
               <Link href="/referanslar/dietbox" className="underline underline-offset-4">DietBox: özel e-ticaret ve operasyon platformu</Link>
               <Link href="/eticaret-sitesi" className="underline underline-offset-4">E-ticaret hizmetlerimiz</Link>

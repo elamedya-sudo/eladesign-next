@@ -1,3 +1,4 @@
+import { guideExcerpt } from "@/lib/regional-pricing";
 import { client } from "@/app/sanity";
 import postsData from "@/data/posts.json";
 
@@ -51,7 +52,7 @@ export function selectHomepagePosts(posts: SanityPost[]): HomepageBlogPost[] {
     if (ai !== bi) return ai - bi;
     return b._createdAt.localeCompare(a._createdAt) || a.slug.localeCompare(b.slug);
   }).map(({ title, slug, category, date, readTime, excerpt, image }) => ({
-    title, slug, category, date, readTime, excerpt, image,
+    title, slug, category, date, readTime, excerpt: guideExcerpt(slug, excerpt), image,
   }));
 }
 
@@ -71,7 +72,7 @@ export async function getHomepageBlogPosts(): Promise<HomepageBlogPost[]> {
       const post = postsData.find(item => item.slug === slug);
       return post ? [{
         title: post.title, slug: post.slug, category: post.category, date: post.date,
-        readTime: post.readTime, excerpt: post.excerpt, image: post.image,
+        readTime: post.readTime, excerpt: guideExcerpt(slug, post.excerpt), image: post.image,
       }] : [];
     });
   }

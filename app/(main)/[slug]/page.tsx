@@ -1,47 +1,9 @@
+import { regionalGuide, guideExcerpt } from "@/lib/regional-pricing";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PortableText } from "@portabletext/react";
 import { client, urlFor } from "@/app/sanity";
-
-// Fiyat rehberindeki sade listeyi, aynı Sanity verisini kullanarak erişilebilir
-// HTML tablosuna dönüştürür. Biçim değişirse normal içeriğe geri döner.
-type PriceContentBlock = {
-  _type?: string;
-  style?: string;
-  listItem?: string;
-  level?: number;
-  markDefs?: unknown[];
-  children?: { _type?: string; text?: string; marks?: string[] }[];
-};
-
-function getPriceTable(content: PriceContentBlock[]) {
-  if (!Array.isArray(content)) return null;
-  const textOf = (block: PriceContentBlock) =>
-    (block.children ?? []).map((span) => span.text ?? "").join("").trim();
-  const headingIndex = content.findIndex(
-    (block) => block._type === "block" && block.style === "h2" &&
-      /^(Ataşehir|Kadıköy) web tasarım fiyat listesi\s+\d{4}$/i.test(textOf(block))
-  );
-  if (headingIndex < 0) return null;
-  const start = headingIndex + 1;
-  let end = start;
-  while (content[end]?._type === "block" && content[end]?.listItem === "bullet") end++;
-  const rows = content.slice(start, end).map((block) => {
-    if ((block.level ?? 1) !== 1 || block.markDefs?.length ||
-        block.children?.some((span) => span._type !== "span" ||
-          span.marks?.some((mark) => mark !== "strong"))) return null;
-    const value = textOf(block);
-    const colonIndex = value.indexOf(":");
-    if (colonIndex < 1) return null;
-    const label = value.slice(0, colonIndex).trim();
-    const price = value.slice(colonIndex + 1).trim();
-    if (!price || !label) return null;
-    return { label, price };
-  });
-  if (rows.length < 2 || rows.some((row) => row === null)) return null;
-  return { start, end, rows: rows.filter((row) => row !== null) };
-}
 
 export const revalidate = 60; 
 export const dynamicParams = true;
@@ -67,13 +29,13 @@ export async function generateMetadata({ params }: { params: any }) {
 
   return {
     title: `${post.title} | Ela Akademi`,
-    description: post.excerpt,
+    description: guideExcerpt(decodedSlug, post.excerpt),
     alternates: {
       canonical: `https://www.eladesign.org/${post.slug.current}`,
     },
     openGraph: {
       title: post.title,
-      description: post.excerpt,
+      description: guideExcerpt(decodedSlug, post.excerpt),
       url: `https://www.eladesign.org/${post.slug.current}`,
       type: "article",
       publishedTime: post.date,
@@ -97,8 +59,9 @@ export default async function BlogPostPage({ params }: { params: any }) {
 
   const imageUrl = post.image ? urlFor(post.image).url() : '';
 
-  const priceTable = ["atasehir-web-tasarim-fiyatlari", "kadikoy-web-tasarim-fiyatlari"].includes(decodedSlug)
-    ? getPriceTable(post.content) : null;
+  const guide = regionalGuide(decodedSlug, post.content);
+  const content = guide?.content ?? post.content;
+  const priceTable = guide?.table;
 
   const jsonLd = [
     {
@@ -129,7 +92,7 @@ export default async function BlogPostPage({ params }: { params: any }) {
       "@context": "https://schema.org",
       "@type": "Article",
       "headline": post.title,
-      "description": post.excerpt,
+      "description": guideExcerpt(decodedSlug, post.excerpt),
       "image": imageUrl ? [imageUrl] : [],
       "datePublished": post.date,
       "author": [{
@@ -208,29 +171,33 @@ export default async function BlogPostPage({ params }: { params: any }) {
           >
             {priceTable ? (
               <>
-                <PortableText value={post.content.slice(0, priceTable.start)} />
+                <PortableText value={content.slice(0, priceTable.start)} />
                 <div className="my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white">
                   <table className="w-full border-collapse text-left text-sm sm:text-base">
                     <caption className="sr-only">Web tasarım paketleri ve fiyat aralıkları</caption>
                     <thead className="bg-[#933c81] text-white">
                       <tr>
                         <th scope="col" className="px-4 py-3 font-semibold">Web sitesi paketi</th>
-                        <th scope="col" className="px-4 py-3 font-semibold">Fiyat aralığı</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">İlk kurulum</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Yıllık yenileme (2. yıl)</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Teslim</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-200">
-                      {priceTable.rows.map(({ label, price }, index) => (
+                      {priceTable.rows.map(({ model, fiyat, yenileme, teslim }, index) => (
                         <tr key={index} className="odd:bg-white even:bg-slate-50">
-                          <th scope="row" className="px-4 py-3 font-medium text-slate-900">{label}</th>
-                          <td className="px-4 py-3 font-medium text-slate-800">{price}</td>
+                          <th scope="row" className="px-4 py-3 font-medium text-slate-900">{model}</th>
+                          <td className="px-4 py-3 font-medium text-slate-800">{fiyat}</td>
+                          <td className="px-4 py-3">{yenileme}</td>
+                          <td className="px-4 py-3">{teslim}</td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
-                <PortableText value={post.content.slice(priceTable.end)} />
+                <PortableText value={content.slice(priceTable.end)} />
               </>
-            ) : <PortableText value={post.content} />}
+            ) : <PortableText value={content} />}
           </div>
 
           <div className="mt-16 pt-8 border-t border-slate-200">

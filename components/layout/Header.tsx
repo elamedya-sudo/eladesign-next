@@ -15,12 +15,14 @@ const DownArrow = ({ className = "" }) => (
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openMobileDropdown, setOpenMobileDropdown] = useState<string | null>(null);
+  const [desktopMenu, setDesktopMenu] = useState<string | null>(null);
   const pathname = usePathname();
 
   const brandColor = "#933c81";
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
+    setDesktopMenu(null);
   }, [pathname]);
 
   const navLinks = [
@@ -86,20 +88,41 @@ export default function Header() {
               const hasDropdown = link.subLinks && link.subLinks.length > 0;
               
               return (
-                <div key={link.name} className="relative group">
+                <div
+                  key={link.name}
+                  className="relative"
+                  onMouseEnter={() => setDesktopMenu(hasDropdown ? link.name : null)}
+                  onMouseLeave={() => setDesktopMenu(null)}
+                  onFocus={(event) => {
+                    if (hasDropdown && event.target.matches(":focus-visible")) setDesktopMenu(link.name);
+                  }}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) {
+                      setDesktopMenu(current => current === link.name ? null : current);
+                    }
+                  }}
+                  onClick={() => setDesktopMenu(null)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape" && desktopMenu === link.name) {
+                      event.currentTarget.querySelector("a")?.focus();
+                      setDesktopMenu(null);
+                    }
+                  }}
+                >
                   <Link
                     href={link.href}
+                    aria-expanded={hasDropdown ? desktopMenu === link.name : undefined}
                     className="flex items-center px-4 py-2 text-[14px] font-semibold tracking-tight transition-colors duration-200 relative"
                     style={{ color: active ? brandColor : '#444' }}
                   >
                     {link.name}
-                    {hasDropdown && <DownArrow className="group-hover:rotate-180" />}
+                    {hasDropdown && <DownArrow className={desktopMenu === link.name ? "rotate-180" : ""} />}
                     {active && <span className="absolute bottom-[-10px] left-4 right-4 h-0.5" style={{ backgroundColor: brandColor }}></span>}
                   </Link>
 
                   {hasDropdown && (
-                    <div className="absolute top-[100%] left-0 mt-2 w-64 bg-white border border-slate-100 shadow-xl rounded-2xl opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-300 z-50 overflow-hidden">
-                      <div className="py-2">
+                    <div className={`absolute top-full left-0 w-64 pt-2 z-50 transition-opacity duration-150 ${desktopMenu === link.name ? "visible opacity-100" : "invisible pointer-events-none opacity-0"}`}>
+                      <div className="py-2 bg-white border border-slate-100 shadow-xl rounded-2xl overflow-hidden">
                         {link.subLinks?.map((subLink, index) => (
                           <Link key={index} href={subLink.href} className={`block px-6 py-3 text-[14px] font-medium transition-colors ${index === 0 ? 'text-[#933c81] bg-slate-50/50' : 'text-slate-600 hover:text-[#933c81] hover:bg-slate-50'}`}>
                             {subLink.name}

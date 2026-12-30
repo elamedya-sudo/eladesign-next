@@ -1,10 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 
 export default function YasalIcerik() {
   const [activeTab, setActiveTab] = useState("kvkk");
+
+  useEffect(() => {
+    const selectPolicy = () => {
+      const tab = window.location.hash.slice(1);
+      if (["kvkk", "gizlilik", "cerez"].includes(tab)) setActiveTab(tab);
+    };
+    selectPolicy();
+    window.addEventListener("hashchange", selectPolicy);
+    return () => window.removeEventListener("hashchange", selectPolicy);
+  }, []);
 
   const companyInfo = {
     title: "Ela Teknoloji ve Tasarım San. Tic. Ltd. Şti.",
@@ -142,6 +152,14 @@ export default function YasalIcerik() {
               [&>p]:text-slate-600 [&>p]:leading-relaxed [&>p]:mb-4 [&>p]:text-[16px]
               [&>ul]:text-slate-600 [&>ul]:mb-6 [&>ul>li]:mb-2 [&>ul]:list-disc [&>ul]:pl-5">
               <h2>Çerez (Cookie) Politikası</h2>
+              <button type="button" className="text-[#933c81] underline underline-offset-4 font-semibold"
+                onClick={() => {
+                  try { localStorage.removeItem("cookie-consent"); } catch { /* Storage disabled */ }
+                  window.location.hash = "cerez";
+                  window.location.reload();
+                }}>
+                Çerez tercihlerini değiştir
+              </button>
               <p>
                 Daha hızlı ve kişiselleştirilmiş bir web deneyimi sunabilmek adına, çoğu modern web sitesi gibi <strong>eladesign.org</strong> da çerezler (cookies) kullanmaktadır.
               </p>

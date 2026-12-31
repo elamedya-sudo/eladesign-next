@@ -1,4 +1,4 @@
-import { altitude, GROUND, HEIGHT, WIDTH, START_X, type Run } from "./runner-engine";
+import { starts, pilotX, altitude, GROUND, HEIGHT, WIDTH, START_X, type Run } from "./runner-engine";
 type Ctx = CanvasRenderingContext2D;
 
 function rect(c: Ctx, x: number, y: number, w: number, h: number, r: number, color: string, line?: string, lw = 2) {
@@ -79,6 +79,12 @@ function dog(c: Ctx, x: number, y: number, run: boolean, t: number, caught: bool
 }
 
 export function drawScene(c: Ctx, run: Run, running: boolean, caught: boolean, reduced = false) {
+  if (run.mode !== "run") {
+    if (run.mode === "road") drawRoad(c,run,reduced);
+    else drawFlight(c,run,reduced);
+    speedBadge(c,run);
+    return;
+  }
   c.clearRect(0,0,WIDTH,HEIGHT);
   const sky=c.createLinearGradient(0,0,WIDTH,HEIGHT);sky.addColorStop(0,"#f4e6f3");sky.addColorStop(.55,"#f7e1d6");sky.addColorStop(1,"#f9d7ad");
   c.fillStyle=sky;c.fillRect(0,0,WIDTH,HEIGHT);
@@ -128,8 +134,8 @@ export function drawScene(c: Ctx, run: Run, running: boolean, caught: boolean, r
       polygon(c,[-22,-8,-37,1,-22,6],"#e58339");
       rect(c,-25,-11,24,15,7,"#231e39");
       ellipse(c,-17,-4,4,4,"#ff715d");
-      polygon(c,[0,-5,21,-34+flap,32,-32+flap,19,-3],"#885da1");
-      line(c,[5,-6,24,-28+flap],"#d9c7f6",4);
+      polygon(c,[0,-5,19,-49+flap,32,-47+flap,19,-3],"#885da1");
+      line(c,[5,-6,23,-41+flap],"#d9c7f6",4);
       ellipse(c,6,-3,7,7,"#c6caeb");ellipse(c,6,-3,3,3,"#60557e");
       line(c,[-6,16,-6,21,-11,21],"#614167",4);
       c.restore();
@@ -163,7 +169,85 @@ export function drawScene(c: Ctx, run: Run, running: boolean, caught: boolean, r
       line(c,[x+7,yy+17,x+obstacle.width-7,GROUND-7],"#ebc7dc",2);line(c,[x+obstacle.width-7,yy+17,x+7,GROUND-7],"#ebc7dc",2);
     }
   }
-  if(!running&&!caught){
+  if (running || caught) speedBadge(c,run);
+  else {
     c.save();c.font="700 13px Arial";c.fillStyle="#78466b";c.fillText("ELA ATÖLYESİ",22,28);c.restore();
   }
+}
+
+function speedBadge(c:Ctx,r:Run) {
+  c.save();
+  rect(c,12,9,120,30,15,"#261c3ee6");
+  c.fillStyle="#fff"; c.font="bold 19px Arial"; c.textAlign="center";
+  c.fillText("HIZ "+(r.speed/starts[r.mode]).toFixed(2).replace(".",",")+"×",72,31,104);
+  c.restore();
+}
+
+function drawRoad(c:Ctx,r:Run,reduced:boolean) {
+  const d=reduced ? 0 : r.distance;
+  c.fillStyle="#24796e"; c.fillRect(0,0,WIDTH,HEIGHT);
+  c.fillStyle="#383752"; c.fillRect(0,40,WIDTH,270);
+  for (const y of [40,303]) {
+    for(let i=0;i<20;i++) {
+      const x=i*40-d%80;
+      c.fillStyle=i%2 ? "#fa706c" : "#fff1d9";c.fillRect(x,y,40,7);
+    }
+  }
+  for (const y of [130,220]) for(let i=0;i<11;i++)
+    rect(c,i*82-d%82,y,45,4,2,"#ccc9e1");
+  for(let i=0;i<9;i++){
+    const x=i*106-d%106;
+    for(const y of [13,337]){
+      ellipse(c,x,y,25,20,"#135a58");ellipse(c,x-4,y-5,19,16,"#50ab80");
+      ellipse(c,x-10,y-9,8,5,"#89ce85");
+    }
+  }
+  const blocks=r.elapsed ? r.gates : [{x:446,y:175},{x:650,y:85}];
+  for (const {x,y} of blocks) {
+    rect(c,x-26,y-23,56,54,8,"#19192e");
+    rect(c,x-27,y-27,54,54,7,"#f76642","#ffdf99",3);
+    for(const dy of [-14,0,14]) line(c,[x-12,y+dy+4,x,y+dy-4,x+12,y+dy+4],"#fff4da",5);
+  }
+  c.save();c.translate(pilotX,r.y);
+  rect(c,-41,-21,82,51,17,"#19192e");
+  for(const y of [-25,15]) for(const x of [-29,13]) rect(c,x,y,18,10,4,"#18172a");
+  rect(c,-40,-21,80,42,14,"#ffb73e","#ffdb83",2);
+  rect(c,-19,-17,39,34,10,"#223254");
+  rect(c,-13,-17,19,34,5,"#ffcf55");
+  line(c,[12,-10,14,6],"#88cce1",3);
+  for(const y of [-13,9]) {
+    rect(c,32,y,6,8,3,"#fffbe9");
+    rect(c,-39,y,6,8,3,"#c43e51");
+    if(!reduced) line(c,[-47,y+4,-66,y+4],"#ffcd8277",3);
+  }
+  c.restore();
+}
+
+function drawFlight(c:Ctx,r:Run,reduced:boolean) {
+  const sky=c.createLinearGradient(0,0,0,HEIGHT);
+  sky.addColorStop(0,"#262453");sky.addColorStop(.65,"#704c91");sky.addColorStop(1,"#e4959a");
+  c.fillStyle=sky;c.fillRect(0,0,WIDTH,HEIGHT);
+  const d=reduced ? 0 : r.distance;
+  for(let i=0;i<70;i++) {
+    const x=(i*127+WIDTH-d*.12%WIDTH)%WIDTH;
+    ellipse(c,x,(i*i*47)%350,i%3===0?2:1,1.5,"#ffeace");
+  }
+  ellipse(c,570,78,46,46,"#ffe3ad");
+  ellipse(c,581,68,42,42,"#574080");
+  const gates=r.elapsed ? r.gates : [{x:438,y:180,size:96},{x:665,y:123,size:90}];
+  for(const {x,y,size} of gates) for(const side of [-1,1]){
+    c.save();c.translate(x,y+size*side);c.scale(1,side);
+    rect(c,-17,4,34,350,5,"#292548","#a585d4",3);
+    rect(c,-9,10,5,320,2,"#60538b");
+    rect(c,-24,0,48,24,7,"#473965","#d9b3fa",2);
+    rect(c,-17,5,34,6,3,"#65efe5");
+    c.restore();
+  }
+  c.save();c.translate(pilotX,r.y);c.rotate(r.velocity*.0011);
+  polygon(c,[-17,-6,-39-(reduced?0:5*Math.sin(r.elapsed*26)),0,-17,6],"#ffc34c");
+  polygon(c,[-13,-6,-22,-19,-8,-16,6,-6,6,6,-8,16,-22,19,-13,6],"#ff7291");
+  ellipse(c,0,0,25,13,"#fff4dd");
+  ellipse(c,9,-3,9,8,"#4ebac8");ellipse(c,11,-5,3,2,"#d8ffff");
+  rect(c,-24,-8,8,16,3,"#b795dc");
+  c.restore();
 }

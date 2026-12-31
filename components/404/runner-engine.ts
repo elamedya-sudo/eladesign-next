@@ -2,32 +2,50 @@ export const WIDTH = 720;
 export const HEIGHT = 350;
 export const GROUND = 271;
 export const START_X = 207;
-export const BIRD_CLEARANCE = 48;
-const JUMP_SPEED = 510;
-const GRAVITY = 1420;
+export const BIRD_CLEARANCE = 55;
+const JUMP_SPEED = 515;
+export const GRAVITY = 1120;
+export type Mode = "run" | "road" | "sky";
+export const starts = { run:245, road:260, sky:175 };
 
-const hazards = {
+export const hazards = {
   cone: [31, 36], box: [38, 43], barrier: [56, 48],
-  wheel: [46, 46], double: [68, 36], bird: [66, 52],
+  wheel: [46, 46], double: [68, 36], bird: [66, 72],
 } as const;
-type Kind = keyof typeof hazards;
+export type Kind = keyof typeof hazards;
 export type Obstacle = { x: number; width: number; height: number; kind: Kind };
 export type Run = {
+  mode: Mode; buffer: number; y: number; lane: number;
+  gates: {x:number; y:number; size:number}[];
   elapsed: number; distance: number; speed: number; jumpY: number; velocity: number;
   obstacles: Obstacle[]; nextGap: number; count: number; caught: boolean;
   ducking: boolean; lastKind?: Kind; sinceBird: number;
 };
 
-export function newRun(): Run {
-  return { elapsed: 0, distance: 0, speed: 245, jumpY: 0, velocity: 0,
+export function newRun(mode: Mode = "run"): Run {
+  return { mode, buffer:0, y:175, lane:1, gates:[], elapsed: 0, distance: 0, speed: starts[mode], jumpY: 0, velocity: 0,
     obstacles: [], nextGap: 135, count: 0, caught: false, ducking: false, sinceBird: 0 };
 }
 
 export function jump(run: Run) {
-  if (!run.caught && !run.ducking && run.jumpY === 0 && run.velocity === 0) run.velocity = JUMP_SPEED;
+  if (run.caught) return;
+  if (run.mode === "sky") { run.velocity = -260; return; }
+  if (run.mode === "road") { run.lane = Math.max(0, run.lane - 1); return; }
+  run.buffer = .16;
+  tryJump(run);
+}
+
+export function tryJump(run: Run) {
+  if (run.buffer > 0 && !run.ducking && !run.jumpY && !run.velocity) {
+    run.velocity = JUMP_SPEED;
+    run.buffer = 0;
+  }
 }
 
 export function duck(run: Run, held: boolean) {
+  if (run.mode === "road" && held && !run.caught) run.lane = Math.min(2,run.lane+1);
+  if (run.mode !== "run") return;
+  if (held) run.buffer = 0;
   run.ducking = held && !run.caught;
   if (run.ducking && run.jumpY > 0) run.velocity = Math.min(run.velocity, -370);
 }
@@ -39,53 +57,7 @@ export function altitude(o: Obstacle) {
   return BIRD_CLEARANCE + 108 * u * u * (3 - 2 * u);
 }
 
-function nextKind(run: Run): Kind {
-  const intro: Kind[] = ["cone", "box", "cone", "barrier", "wheel", "box", "bird", "double"];
-  if (run.count < intro.length) return intro[run.count];
-  if (run.sinceBird >= 4 || (run.sinceBird >= 2 && Math.random() < .45)) return "bird";
-  const ground: Kind[] = ["cone", "box", "wheel", "barrier", "double"];
-  const choices = ground.filter(k => k !== run.lastKind);
-  return choices[Math.floor(Math.random() * choices.length)];
-}
-
-function step(run: Run, dt: number) {
-  run.elapsed += dt;
-  run.speed = Math.min(540, 245 + run.elapsed * 5.6);
-  const travel = run.speed * dt;
-  run.distance += travel;
-  if (run.velocity !== 0 || run.jumpY > 0) {
-    run.jumpY += run.velocity * dt - GRAVITY * dt * dt / 2;
-    run.velocity -= GRAVITY * dt;
-    if (run.jumpY <= 0 && run.velocity < 0) { run.jumpY = 0; run.velocity = 0; }
-  }
-  run.nextGap -= travel;
-  if (run.nextGap <= 0) {
-    const kind = nextKind(run);
-    const [width, height] = hazards[kind];
-    run.obstacles.push({ x: WIDTH + 6, width, height, kind });
-    run.lastKind = kind;
-    run.sinceBird = kind === "bird" ? 0 : run.sinceBird + 1;
-    run.count++;
-    // Use time-based spacing so a full jump and recovery always fit.
-    const gap = Math.max(1.06, 1.69 - run.elapsed * .014) + Math.random() * .22;
-    run.nextGap += run.speed * gap + width * .5;
-  }
-  for (const o of run.obstacles) {
-    o.x -= travel;
-    if (o.x + o.width - 4 <= START_X - 30 || o.x + 4 >= START_X + 37) continue;
-    const bottom = altitude(o);
-    const dogHeight = run.ducking && run.jumpY === 0 ? 39 : 66;
-    if (run.jumpY < bottom + o.height - 4 && run.jumpY + dogHeight > bottom) run.caught = true;
-  }
-  run.obstacles = run.obstacles.filter(o => o.x + o.width > -30);
-}
-
-export function advance(run: Run, delta: number) {
-  for (let left = Math.min(delta, .1); left > 0 && !run.caught; ) {
-    const dt = Math.min(left, 1 / 120);
-    step(run, dt);
-    left -= dt;
-  }
-}
-
 export function scoreOf(run: Run) { return Math.floor(run.distance / 18); }
+
+export const laneY = (lane:number) => 85 + lane * 90;
+export const pilotX = 142;

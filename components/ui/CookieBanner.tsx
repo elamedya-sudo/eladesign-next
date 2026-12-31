@@ -33,7 +33,6 @@ export default function CookieBanner() {
   return (
     <section aria-labelledby="cookie-title"
       className="fixed z-[9999] left-3 bottom-[max(12px,env(safe-area-inset-bottom))] sm:bottom-6 sm:left-6 w-[min(510px,calc(100vw-24px))] max-h-[85dvh] overflow-y-auto rounded-2xl border border-white/15 bg-[#201927] p-5 text-white shadow-[0_12px_48px_rgba(30,15,40,0.24)] print:hidden">
-      <style>{`button[aria-label="Kar yağışını kapat"] { visibility: hidden; }`}</style>
       <div className="flex items-center gap-2 pr-7">
         <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0 text-[#f4b6e3]" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 2a10 10 0 1 0 10 10 5 5 0 0 1-5-5 5 5 0 0 1-5-5Z"/>

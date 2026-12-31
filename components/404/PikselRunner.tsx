@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { advance, HEIGHT, jump, newRun, scoreOf, WIDTH } from "./runner-engine";
+import { useEffect, useRef, useState } from "react";
+import { advance, duck, HEIGHT, jump, newRun, scoreOf, WIDTH } from "./runner-engine";
 import { drawScene } from "./runner-art";
 import styles from "./not-found.module.css";
 
@@ -63,12 +63,35 @@ export default function PikselRunner() {
       paint();
       raf = requestAnimationFrame(frame);
     };
+    const key = (event: KeyboardEvent) => {
+      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        duck(run.current, event.type === "keydown");
+      } else if (event.type === "keydown" && (event.key === "ArrowUp" || event.code === "Space")) {
+        if (event.code === "Space" && event.target instanceof HTMLButtonElement) return;
+        event.preventDefault();
+        if (!event.repeat) jump(run.current);
+      } else if (event.key === "Escape") setPhase("paused");
+    };
+    const pause = () => setPhase("paused");
+    const game = run.current;
+    window.addEventListener("keydown", key);
+    window.addEventListener("keyup", key);
+    window.addEventListener("blur", pause);
     const visibility = () => {
       if (document.hidden) setPhase("paused");
     };
     document.addEventListener("visibilitychange", visibility);
     raf = requestAnimationFrame(frame);
-    return () => { cancelAnimationFrame(raf); document.removeEventListener("visibilitychange", visibility); };
+    return () => {
+      cancelAnimationFrame(raf);
+      duck(game, false);
+      window.removeEventListener("keydown", key);
+      window.removeEventListener("keyup", key);
+      window.removeEventListener("blur", pause);
+      document.removeEventListener("visibilitychange", visibility);
+    };
   }, [phase]);
 
   const start = () => {
@@ -86,18 +109,10 @@ export default function PikselRunner() {
     else if (phase === "paused") resume();
     else start();
   };
-  const keys = (event: KeyboardEvent<HTMLCanvasElement>) => {
-    if (event.code === "Space" || event.key === "ArrowUp") {
-      event.preventDefault();
-      if (!event.repeat) act();
-    } else if (event.key === "Escape" && phase === "running") {
-      event.preventDefault(); setPhase("paused");
-    }
-  };
-  const status = phase === "caught" ? "Eyvah, dostumuz yakaladı! Bir daha dene."
+  const status = phase === "caught" ? "Robotlar seni yakaladı! Bir daha dene."
     : phase === "paused" ? "Oyun duraklatıldı."
-    : phase === "running" ? "Koş! Kutuların ve konilerin üzerinden atla."
-    : "Ela'nın iki küçük robotu kayboldu. Peşlerine bir köpek takıldı!";
+    : phase === "running" ? "Engelleri aş, robot kuş gelince eğil!"
+    : "Piksel’i iki robot kovalıyor. Kaçmasına yardım et!";
 
   return (
     <section className={styles.game} aria-labelledby="piksel-title">
@@ -110,8 +125,14 @@ export default function PikselRunner() {
       </div>
       <div className={styles.scene}>
         <canvas ref={canvas} width={WIDTH} height={HEIGHT} tabIndex={0}
-          aria-label="Piksel Koşusu oyun alanı. Boşluk veya yukarı ok ile zıpla. Escape ile duraklat."
-          onPointerDown={act} onKeyDown={keys}>
+          aria-label="Piksel Koşusu oyun alanı. Boşluk veya yukarı ok ile zıpla. Aşağı oka basılı tutarak eğil. Escape ile duraklat."
+          onPointerDown={act}
+          onKeyDown={event => {
+            if (phase !== "running" && [" ", "ArrowUp", "Enter"].includes(event.key)) {
+              event.preventDefault();
+              if (!event.repeat) act();
+            }
+          }}>
           Oyun için JavaScript ve Canvas destekli bir tarayıcı gerekir.
         </canvas>
         {phase === "caught" && <div className={styles.endLabel} aria-hidden="true">Yakalandınız!</div>}
@@ -120,10 +141,30 @@ export default function PikselRunner() {
       <div className={styles.gameBottom}>
         <div className={styles.gameInstruction}>
           <p aria-live="polite">{status}</p>
-          <span><kbd>Boşluk</kbd> / <kbd>↑</kbd> veya oyun alanına dokun</span>
+          <span><kbd>↑</kbd> / <kbd>Boşluk</kbd> Zıpla · <kbd>↓</kbd> Basılı tut ve eğil</span>
         </div>
         <div className={styles.gameControls}>
-          {phase === "running" ? <><button type="button" className={styles.pause} onClick={() => setPhase("paused")} aria-label="Oyunu duraklat">Ⅱ</button><button type="button" className={styles.play} onClick={() => jump(run.current)}>Zıpla ↑</button></>
+          {phase === "running" ? <>
+            <button type="button" className={styles.pause} onClick={() => setPhase("paused")} aria-label="Oyunu duraklat">Ⅱ</button>
+            <button type="button" className={styles.duck} aria-label="Eğilmek için basılı tut"
+              onPointerDown={event => {
+                event.preventDefault();
+                event.currentTarget.setPointerCapture(event.pointerId);
+                duck(run.current, true);
+              }}
+              onPointerUp={() => duck(run.current, false)}
+              onPointerCancel={() => duck(run.current, false)}
+              onLostPointerCapture={() => duck(run.current, false)}
+              onContextMenu={event => event.preventDefault()}
+              onKeyDown={event => {
+                if (event.key === " " || event.key === "Enter") duck(run.current, true);
+              }}
+              onKeyUp={() => duck(run.current, false)}
+              onBlur={() => duck(run.current, false)}>↓ Eğil</button>
+            <button type="button" className={styles.play}
+              onPointerDown={event => { event.preventDefault(); jump(run.current); }}
+              onClick={event => { if (event.detail === 0) jump(run.current); }}>↑ Zıpla</button>
+          </>
           : <button type="button" className={styles.play} onClick={act}>{phase === "paused" ? "Devam et" : phase === "caught" ? "Tekrar oyna" : "Oyuna başla"} <span aria-hidden="true">▶</span></button>}
         </div>
       </div>

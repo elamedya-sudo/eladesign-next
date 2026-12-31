@@ -1,4 +1,4 @@
-import { GROUND, HEIGHT, WIDTH, START_X, type Run } from "./runner-engine";
+import { altitude, GROUND, HEIGHT, WIDTH, START_X, type Run } from "./runner-engine";
 type Ctx = CanvasRenderingContext2D;
 
 function rect(c: Ctx, x: number, y: number, w: number, h: number, r: number, color: string, line?: string, lw = 2) {
@@ -39,9 +39,23 @@ function robot(c: Ctx, x: number, y: number, scale: number, running: boolean, t:
   line(c,[0,-62,0,-72],"#7f3d70",2.5);ellipse(c,0,-75,4.5,4.5,alternate?"#8f387d":"#df784e");
   c.restore();
 }
-function dog(c: Ctx, x: number, y: number, run: boolean, t: number, caught: boolean) {
-  const s = run ? Math.sin(t*20)*10 : 0;
+function dog(c: Ctx, x: number, y: number, run: boolean, t: number, caught: boolean, low: boolean, air: boolean) {
+  const s = air ? 9 : run ? Math.sin(t*20)*10 : 0;
   c.save();c.translate(x,y);
+  if (low) {
+    line(c,[-29,-18,-47,-20,-53,-15],"#b46e40",9);
+    line(c,[-20,-10,-30-s,0,-36-s,0],"#a86438",7);
+    line(c,[8,-11,19+s,0,26+s,0],"#ca8954",7);
+    ellipse(c,-7,-17,37,15,"#be7c49");
+    ellipse(c,25,-20,23,18,"#d99a63");
+    polygon(c,[20,-35,-6,-40,4,-24],"#a35d37");
+    ellipse(c,37,-15,17,9,"#fff0d6");
+    ellipse(c,50,-20,5,4,"#382b39");
+    ellipse(c,31,-27,3,3,"#382b39");
+    line(c,[6,-27,5,-11],"#943d82",5);
+    c.restore(); return;
+  }
+  if (air) c.rotate(-.11);
   // Expressive, friendly corgi-like dog with an original design.
   line(c,[-30,-30,-44,-42,-42,-51],"#b46e40",11);
   line(c,[-21,-17,-20-s,-4,-26-s,0],"#a86438",8);
@@ -84,21 +98,65 @@ export function drawScene(c: Ctx, run: Run, running: boolean, caught: boolean, r
   c.fillStyle="#7f4d77";c.fillRect(0,GROUND,WIDTH,4);
   c.fillStyle="#ce9dc2";c.fillRect(0,GROUND+6,WIDTH,2);
   for(let i=-1;i<12;i++){ const x=i*74-(offset%74);rect(c,x,GROUND+42,34,4,2,"#e5c0db"); }
-  const t=run.elapsed;
-  // Dog is behind the pair, and moves closer when a collision ends the round.
-  const dx = caught?130:65+Math.min(12,run.elapsed*.25);
-  ellipse(c,dx,GROUND+2,45,7,"#75416950");dog(c,dx,GROUND-1,running,t,caught);
-  const y=GROUND-run.jumpY;
-  ellipse(c,START_X-23,GROUND+2,23,5,"#75416950");ellipse(c,START_X+23,GROUND+2,24,5,"#75416950");
-  robot(c,START_X-23,y,.82,running,t+.18,true);robot(c,START_X+23,y,1,running,t,false);
-  if(running && !reduced) for(let i=0;i<3;i++) ellipse(c,32-i*12,GROUND-14-i*4,5-i,3-i*.5,"#fff1db8c");
+  const t=run.distance / 285;
+  // The pursuers vault the road obstacles after the player clears them.
+  for (let i=0;i<2;i++) {
+    const x=(i ? 102 : 46)+(caught?37:0);
+    let lift=0;
+    for(const o of run.obstacles) {
+      if(o.kind==="bird") continue;
+      const d=(o.x+o.width/2-x)/100;
+      lift=Math.max(lift,76*(1-d*d));
+    }
+    ellipse(c,x,GROUND+2,22,5,"#75416950");
+    robot(c,x,GROUND-lift,i ? .91 : .76,running,t+i*.18,!i);
+  }
+  ellipse(c,START_X,GROUND+2,43-run.jumpY*.18,6,"#75416950");
+  dog(c,START_X,GROUND-run.jumpY-2,running,t,caught,run.ducking && !run.jumpY,!!run.jumpY);
+  if(running && !reduced && !run.jumpY) for(let i=0;i<3;i++) ellipse(c,156-i*10,GROUND-6-i*3,5-i,3-i*.5,"#fff1dbba");
   for(const obstacle of run.obstacles){
     const x=obstacle.x;const yy=GROUND-obstacle.height;
     ellipse(c,x+obstacle.width/2,GROUND+2,obstacle.width*.65,4,"#75416950");
-    if(obstacle.kind==="cone"){
-      polygon(c,[x+obstacle.width/2,yy,x+obstacle.width-4,GROUND-4,x+4,GROUND-4],"#e07c46");
-      polygon(c,[x+8,GROUND-16,x+obstacle.width-8,GROUND-16,x+obstacle.width-11,GROUND-23,x+11,GROUND-23],"#fff2d1");
-      rect(c,x,GROUND-6,obstacle.width,6,2,"#743b5f");
+    if(obstacle.kind==="bird"){
+      const by=GROUND-altitude(obstacle)-24;
+      c.save(); c.translate(x+32,by);
+      const flap = reduced ? 0 : Math.sin(t*14)*10;
+      line(c,[25,-7,47,-7],"#fff7dc",3);
+      line(c,[30,4,58,4],"#fff7dc",2);
+      polygon(c,[11,-5,32,-18,29,-2,36,6,11,7],"#64426b");
+      rect(c,-24,-16,48,33,14,"#435177","#352843",3);
+      polygon(c,[-22,-8,-37,1,-22,6],"#e58339");
+      rect(c,-25,-11,24,15,7,"#231e39");
+      ellipse(c,-17,-4,4,4,"#ff715d");
+      polygon(c,[0,-5,21,-34+flap,32,-32+flap,19,-3],"#885da1");
+      line(c,[5,-6,24,-28+flap],"#d9c7f6",4);
+      ellipse(c,6,-3,7,7,"#c6caeb");ellipse(c,6,-3,3,3,"#60557e");
+      line(c,[-6,16,-6,21,-11,21],"#614167",4);
+      c.restore();
+      if (x>START_X-15) {
+        const hint=Math.min(x+30,WIDTH-51);
+        rect(c,hint-42,17,84,32,15,"#43283f");
+        c.fillStyle="#fff";c.font="bold 18px Arial";c.textAlign="center";c.fillText("↓ EĞİL",hint,39,72);
+      }
+    }else if(obstacle.kind==="wheel"){
+      c.save();c.translate(x+23,GROUND-23);c.rotate(-run.distance/23);
+      ellipse(c,0,0,23,23,"#362d49");ellipse(c,0,0,14,14,"#b9b6d2");
+      for(let i=0;i<8;i++){c.rotate(Math.PI/4);rect(c,-2,-22,4,5,1,"#655574");}
+      ellipse(c,0,0,8,8,"#534b66");ellipse(c,0,0,4,4,"#ffbd46");c.restore();
+    }else if(obstacle.kind==="barrier"){
+      for(const dx of [6,43])rect(c,x+dx,yy+10,7,38,2,"#58405d");
+      rect(c,x,yy,56,24,4,"#fff4dc","#65395d");
+      for(let j=0;j<3;j++) {
+        const u=x+4+j*16;
+        polygon(c,[u,yy+22,u+8,yy+2,u+17,yy+2,u+9,yy+22],"#de5934");
+      }
+    }else if(obstacle.kind==="cone" || obstacle.kind==="double"){
+      for(let j=0;j<(obstacle.kind==="double"?2:1);j++){
+      const x=obstacle.x+37*j;
+      polygon(c,[x+15.5,yy,x+31-4,GROUND-4,x+4,GROUND-4],"#e07c46");
+      polygon(c,[x+8,GROUND-16,x+31-8,GROUND-16,x+31-11,GROUND-23,x+11,GROUND-23],"#fff2d1");
+      rect(c,x,GROUND-6,31,6,2,"#743b5f");
+      }
     }else{
       rect(c,x,yy,obstacle.width,obstacle.height,5,"#98528a","#6c3d68");
       rect(c,x+3,yy+3,obstacle.width-6,8,2,"#be82ad");

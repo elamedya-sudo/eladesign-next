@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { type Mode, duck, HEIGHT, jump, newRun, scoreOf, WIDTH } from "./runner-engine";
 import { drawScene } from "./runner-art";
+import { useGameSound, type PlaySound } from "./game-sound";
 import styles from "./not-found.module.css";
 
 const StarBlocks=dynamic(()=>import("./StarBlocks"),{loading:()=> <p role="status">Bloklar yükleniyor…</p>});
@@ -15,6 +16,7 @@ const games = {
 };
 
 export default function PikselRunner() {
+  const {enabled,toggleSound,play}=useGameSound();
   const [mode,setMode] = useState<Mode | "blocks">("run");
   const [full,setFull] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
@@ -53,17 +55,22 @@ export default function PikselRunner() {
       {(["run","road","sky"] as const).map(id=>
         <button key={id} type="button" aria-pressed={mode===id} onClick={()=>setMode(id)}>{games[id].label}</button>)}
       <button type="button" aria-pressed={mode==="blocks"} onClick={e=>{if(e.isTrusted)setMode("blocks");}}>Blok</button>
+      <button className={styles.sound} type="button" aria-label={enabled?"Sesi kapat":"Sesi aç"} title={enabled?"Sesi kapat":"Sesi aç"} aria-pressed={enabled} onClick={e=>{toggleSound();if(e.detail)panel.current?.querySelector("canvas")?.focus({preventScroll:true});}}>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/><path d={enabled?"M16 8q4 4 0 8 M19 5q7 7 0 14":"M16 9l6 6m0-6-6 6"}/>
+        </svg>
+      </button>
       <button type="button" onClick={toggle} aria-label={full?"Tam ekrandan çık":"Tam ekran"}>
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d={full?"M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6":"M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"}/>
         </svg><span>{full?"Çık":"Tam ekran"}</span>
       </button>
     </div>
-    {mode==="blocks" ? <StarBlocks/> : <Game key={mode} mode={mode}/>}
+    {mode==="blocks" ? <StarBlocks play={play}/> : <Game play={play} key={mode} mode={mode}/>}
   </div>;
 }
 
-function Game({mode}:{mode:Mode}) {
+function Game({mode,play}:{mode:Mode;play:PlaySound}) {
   const gameInfo=games[mode];
   const recordKey=mode==="run"?"ela-piksel-kosu-rekor":"ela-piksel-"+mode+"-rekor";
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -101,10 +108,19 @@ function Game({mode}:{mode:Mode}) {
     const paint = () => drawScene(ctx, run.current, phase === "running", phase === "caught", reduced);
     paint();
     if (phase !== "running") return;
+    let lane=run.current.lane, velocity=run.current.velocity, low=run.current.ducking;
     const frame = (now: number) => {
       const dt = last ? (now - last) / 1000 : 0;
       last = now;
-      motion.current?.advance(run.current, dt);
+      const r=run.current;
+
+      const lifting=mode==="sky" && r.velocity < velocity;
+      motion.current?.advance(r, dt);
+      if (mode==="road" && r.lane!==lane) play("shift");
+      if (lifting) play("lift");
+      if (mode==="run" && r.velocity>0 && velocity<=0) play("jump");
+      if (!low && r.ducking) play("duck");
+      lane=r.lane;velocity=r.velocity;low=r.ducking;
       const nextScore = scoreOf(run.current);
       if (nextScore !== displayedScore) {
         displayedScore = nextScore;
@@ -117,6 +133,7 @@ function Game({mode}:{mode:Mode}) {
           try { localStorage.setItem(recordKey, String(nextScore)); } catch { /* Optional storage. */ }
         }
         drawScene(ctx, run.current, false, true, reduced);
+        play("end");
         setPhase("caught");
         return;
       }
@@ -153,7 +170,7 @@ function Game({mode}:{mode:Mode}) {
       window.removeEventListener("blur", pause);
       document.removeEventListener("visibilitychange", visibility);
     };
-  }, [phase, mode, recordKey]);
+  }, [phase, mode, recordKey, play]);
 
   const start = async () => {
     if (loading) return;

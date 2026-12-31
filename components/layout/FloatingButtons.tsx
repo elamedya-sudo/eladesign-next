@@ -45,10 +45,10 @@ export default function FloatingButtons() {
   return (
     <>
       {/* Sayfa ilerleme göstergesi: sabit, etkileşimleri engellemez. */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[3px] overflow-hidden">
+      <div data-ela-floating="" aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[3px] overflow-hidden">
         <div ref={progressRef} className="h-full w-full origin-left" style={{ transform: "scaleX(0)", background: "linear-gradient(90deg, #f6ad36, #dc7b32, #933c81)" }} />
       </div>
-      <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-4">
+      <div data-ela-floating="" className="fixed bottom-6 right-6 z-40 flex flex-col gap-4">
       <button type="button" aria-label="Sayfanın başına dön" title="Yukarı çık"
         onClick={scrollToTop} tabIndex={showTop ? 0 : -1}
         className={`group relative flex size-14 shrink-0 items-center justify-center rounded-full border border-[#933c81]/30 bg-white text-[#933c81] shadow-lg transition-colors hover:bg-[#933c81] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#933c81] ${showTop ? "visible opacity-100" : "invisible pointer-events-none opacity-0"}`}>

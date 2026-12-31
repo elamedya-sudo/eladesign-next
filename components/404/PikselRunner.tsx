@@ -1,10 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { type Mode, duck, HEIGHT, jump, newRun, scoreOf, WIDTH } from "./runner-engine";
 import { drawScene } from "./runner-art";
 import styles from "./not-found.module.css";
 
+const StarBlocks=dynamic(()=>import("./StarBlocks"),{loading:()=> <p role="status">Bloklar yükleniyor…</p>});
 type Phase = "idle" | "running" | "paused" | "caught";
 const games = {
   run: { label:"Koşu", title:"Piksel Koşusu", tip:"Piksel’i iki robot kovalıyor. Robot kuş gelince eğil!", keys:"↑ / Boşluk Zıpla · ↓ Basılı tut ve eğil", action:"↑ Zıpla" },
@@ -13,7 +15,7 @@ const games = {
 };
 
 export default function PikselRunner() {
-  const [mode,setMode] = useState<Mode>("run");
+  const [mode,setMode] = useState<Mode | "blocks">("run");
   const [full,setFull] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -50,13 +52,14 @@ export default function PikselRunner() {
     <div className={styles.switches} role="group" aria-label="Oyun seç">
       {(["run","road","sky"] as const).map(id=>
         <button key={id} type="button" aria-pressed={mode===id} onClick={()=>setMode(id)}>{games[id].label}</button>)}
+      <button type="button" aria-pressed={mode==="blocks"} onClick={e=>{if(e.isTrusted)setMode("blocks");}}>Blok</button>
       <button type="button" onClick={toggle} aria-label={full?"Tam ekrandan çık":"Tam ekran"}>
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d={full?"M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6":"M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"}/>
         </svg><span>{full?"Çık":"Tam ekran"}</span>
       </button>
     </div>
-    <Game key={mode} mode={mode}/>
+    {mode==="blocks" ? <StarBlocks/> : <Game key={mode} mode={mode}/>}
   </div>;
 }
 

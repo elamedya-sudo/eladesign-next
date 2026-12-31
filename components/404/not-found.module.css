@@ -79,3 +79,11 @@
   .scene { border-radius:11px; }
 }
 @media(prefers-reduced-motion:reduce){.page *{transition:none!important;}}
+
+.gameBottom { flex-direction:column;align-items:stretch;gap:12px; }
+.gameControls { display:flex;align-items:stretch; }
+.gameControls button { touch-action:none;user-select:none;-webkit-touch-callout:none;min-height:48px;padding:10px 12px; }
+.duck,.gameControls .play { flex:1;white-space:nowrap; }
+.duck { border:1px solid #dec3da;background:#f8eff6;color:#782966;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer; }
+.duck:active { background:#e8c6df;transform:translateY(2px); }
+.gameControls .play:active { transform:translateY(2px); }
